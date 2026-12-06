@@ -159,7 +159,7 @@ finding, because some of these will be wrong within a year.
 
 | surface | why there is no path | what to do instead |
 |---------|----------------------|--------------------|
-| Public TLS certificates | no WebPKI CA issues ML-DSA certificates today; Let's Encrypt aims at general availability of ML-DSA Merkle Tree Certificates in early February 2027, and Cloudflare at Q1 | keep RSA-4096 or ECDSA on the public side; track MTC root-programme support |
+| Public TLS certificates | no WebPKI CA issues ML-DSA certificates today; Let's Encrypt aims at ML-DSA Merkle Tree Certificates in early February 2027, Cloudflare at Q1, and GTS revokes its P-256 intermediates within 90 days | keep RSA-4096 on the public side, avoid pinning intermediates, track MTC root-programme support |
 | OIDC ID and access tokens | no mainstream identity provider signs ML-DSA, so no JWKS advertises one | keep RS256 or ES256 with a pinned algorithm allowlist; revoke on rotation |
 | Session cookies holding signed tokens | 4 KB per-cookie browser limit against a roughly 5 KB ML-DSA-65 JWT | keep HMAC or ES256 cookies, or hold the token server side |
 | Bearer tokens in HTTP headers | 8 KB header buffers in nginx, 8,190 bytes per field in Apache, plus gateway and WAF ceilings | prefer opaque references over self-contained tokens |
@@ -243,11 +243,11 @@ checked.
 | Cloudflare | ready to issue ML-DSA Merkle Tree Certificates, then post-quantum JWT, TLS and SSH across interfaces, then fully post-quantum | Q1 2027, Q2 2027, 2027 [[R24]](references.html#r24) |
 | Let's Encrypt | ML-DSA Merkle Tree Certificates generally available, aimed at | early February 2027 [[R27]](references.html#r27) |
 | Mozilla | prefer `X25519MLKEM768`, promote P-384 ahead of X25519 and P-256 where hybrid is unavailable; post-quantum authentication already in Firefox for private CAs | rolling, from December 2026 [[R28]](references.html#r28) |
+| Google Trust Services | pauses ECDSA issuance until P-384 or stronger intermediates are deployed, revokes all P-256 intermediates within 90 days, MTC test endpoint | by early March 2027, January 2027 [[R30]](references.html#r30) |
 | OpenAI and Anthropic | their own migrations brought forward from several years out to | first half of 2027 [[R29]](references.html#r29) |
 
-Two claims circulating this week could not be confirmed from a primary source and are not
-repeated here: Google Trust Services suspending ECDSA issuance, and Okta accelerating a
-post-quantum roadmap. Neither has an announcement we could find.
+One claim circulating this week could not be confirmed from a primary source and is not repeated
+here: Okta accelerating a post-quantum roadmap. We found no announcement.
 
 **What actually changed.** Nobody named a broken algorithm. Mozilla says the nature of the
 discoveries was not disclosed to it, and that it understands there has been a substantial advance
@@ -478,6 +478,12 @@ certificate being unforgeable.
 
 An ECDSA certificate is a scenario 1 fix. Under scenario 2 the RSA-4096 half of the pair is the
 safer interim, which is why both are configured above rather than one.
+
+If you use Google Trust Services, the order has already been set for you: ECDSA issuance is paused
+until P-384 intermediates are deployed, and every P-256 intermediate is revoked within 90 days of
+3 December 2026. Their RSA issuing CAs are unchanged. Two practical consequences: do not pin an
+intermediate certificate, because the one you pinned is being retired, and make sure your ACME
+client can carry an ML-DSA account key, since GTS asks for that ahead of Merkle Tree Certificates.
 
 **Tools.** `openssl` 3.5 or later. `surface/audit_fleet.py` for many hosts at once.
 
