@@ -277,5 +277,14 @@
   "date": "3 Dec 2026",
   "url": "https://sec.okta.com/articles/2026/12/Oktas-response-to-the-2-December-joint-statement-on-post-quantum-cryptography/",
   "used": "Okta states it is rapidly advancing its post-quantum roadmap through a Cryptography Taskforce. It commits to acceleration, not to a date."
+ },
+ {
+  "id": "r32",
+  "group": "Community analysis",
+  "title": "PQ Atlas: Awesome Post-Quantum Support",
+  "publisher": "Alpha Omega Security (community catalogue)",
+  "date": "reviewed 5 Dec 2026",
+  "url": "https://alpha-omega-security.github.io/awesome-post-quantum-support/",
+  "used": "Release-level detail for 59 projects and 106 release records, each linked to upstream sources. Community-maintained and self-flagged as pre-release, so cited as an index to those sources rather than as the authority."
  }
 ]

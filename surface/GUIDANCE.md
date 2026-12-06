@@ -772,19 +772,28 @@ psql "host=db sslmode=verify-full" -c 'select 1'
 
 Pick by primitive, not by language.
 
-| stack | use | gives you | check |
-|-------|-----|-----------|-------|
-| C, general | OpenSSL 3.5 or later | ML-KEM [[R12]](references.html#r12), ML-DSA, SLH-DSA | `openssl list -kem-algorithms` |
-| C, TLS | BoringSSL or aws-lc | `X25519MLKEM768` | build version |
-| Rust | rustls with `aws-lc-rs` | hybrid KEX by default | provider in use |
-| Go | 1.24 or later | `crypto/mlkem`, hybrid group | `go version` |
-| Java | JDK 24 or 25 | ML-KEM, ML-DSA | `KeyPairGenerator.getInstance("ML-KEM")` |
-| .NET | .NET 10 | `System.Security.Cryptography.MLKem` | `MLKem.IsSupported` |
-| Node | 24 or later | OpenSSL 3.5 underneath | `process.versions.openssl` |
-| Python | `cryptography` 44 or later | ML-KEM key generation | `cryptography.__version__` |
+| stack | first release with support | gives you | check |
+|-------|----------------------------|-----------|-------|
+| C, general | OpenSSL 3.5.0 | ML-KEM [[R12]](references.html#r12), ML-DSA, SLH-DSA primitives | `openssl list -kem-algorithms` |
+| C, TLS | BoringSSL `0.20240913.0`; aws-lc 1.35 for ML-KEM, 1.41 for all ML-DSA sizes | `X25519MLKEM768` and PQ signature APIs | build version |
+| Rust | rustls 0.23.22 with `aws-lc-rs`, preferred by default from 0.23.27 | hybrid KEX in the default provider | the `ring` provider has no PQ support |
+| Go | 1.24 for ML-KEM, 1.27 for ML-DSA | `crypto/mlkem`, `crypto/mldsa`, hybrid group in the TLS client | `go version` |
+| Java | JDK 24 for ML-KEM (JEP 496) and ML-DSA (JEP 497), JDK 27 for hybrid TLS | primitives first, TLS later | `KeyPairGenerator.getInstance("ML-KEM")` |
+| .NET | 10.0.0 | `MLKem`, `MLDsa`, `SlhDsa` APIs, subject to the OS backend | `MLKem.IsSupported` |
+| Node | 24.6 for ML-DSA, 24.7 for ML-KEM, 24.8 for SLH-DSA | `node:crypto` and WebCrypto, on a supporting OpenSSL | `process.versions.openssl` |
+| Python | `cryptography` 44 | ML-KEM key generation | `cryptography.__version__` |
 
 Do not use for anything new: OpenSSL 1.0.2 or 1.1.1, pycrypto, `ssh-rsa` signatures, TLS 1.1,
 RSA key transport, MD5 or SHA-1 signatures.
+
+Those are first-supporting releases, and release-level detail for 59 projects with links to the
+upstream notes is in the PQ Atlas catalogue [[R32]](references.html#r32). It is community-maintained
+and flags itself as pre-release, so use it to find the upstream source and then read that, which is
+the rule this site applies everywhere.
+
+Linux distributions lag these versions by a release cycle or two, so the library you have is often
+older than the library you need. That is the argument for building from source or for a vendored
+toolchain in the services that matter.
 
 Symmetric choices are a policy decision rather than a broken primitive. Where a policy asks for
 192-bit security or higher, use AES-256 and SHA-384 or SHA-512. AES-128 and SHA-256 remain
