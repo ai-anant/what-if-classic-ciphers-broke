@@ -172,6 +172,12 @@ What this means in practice: the transport can be post-quantum now, the things c
 cannot. Plan around confidentiality first, because that is the part the ecosystem already
 delivers.
 
+There is no symmetric fallback at organisational scale. Exchanging keys out of band works for a
+handful of channels, and stops working the moment the people who need to talk are on different
+continents, which is the normal case. If authentication falls, the only real path is post-quantum
+signatures, and until a CA or an identity provider ships them the register above is the honest
+answer rather than a workaround.
+
 ## What governments require
 
 Four public positions, read on 3 December 2026. They agree on the algorithms and disagree on
@@ -305,6 +311,7 @@ anywhere on this site.
 | Thread, 6 December | 256-bit elliptic curves are in trouble, and the cause is quantum circuit optimisation rather than a classical algorithm | unverified: no paper, no identifier, and the author is asking for an arXiv endorsement to publish |
 | Thread, 5 December | `secp256r1` is in trouble, and the move to P-384 implies a classical break rather than a quantum one, because P-384 would not survive Shor | contradicted by the author's own follow-up, which argues the opposite; the classical reading does match what Mozilla published |
 | Thread, 4 December | post-quantum tokens do not fit in cookies or header limits, and certificate chains grow by kilobytes | checkable, and we checked it: the sizes are in [Ecosystem limits](#ecosystem-limits) |
+| [John D. Cook, 2 December](https://www.johndcook.com/blog/2026/12/02/prepper-cryptography/) | pre-shared symmetric keys exchanged out of band are a fallback if all public-key cryptography fails | **not adopted as guidance**: a courier exchange works for a handful of channels inside one organisation and does not survive contact with a distributed team, and a key list that cannot be rotated is a liability. There is no symmetric substitute at organisational scale |
 
 The rule this section follows: a claim earns a reference only when it comes from the organisation
 that made the decision, the standards body that wrote the algorithm, or a document with a date and
