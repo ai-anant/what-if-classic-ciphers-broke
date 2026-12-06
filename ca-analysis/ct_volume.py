@@ -407,7 +407,7 @@ def main() -> int:
         """An entry with failed or truncated child fetches is a bad number, so retry it sooner."""
         if not entry:
             return True
-        limit = 12.0 if (entry.get("children_failed") or entry.get("children_truncated")) else args.max_age_hours
+        limit = 0.0 if (entry.get("children_failed") or entry.get("children_truncated")) else args.max_age_hours
         return age_hours(entry) > limit
 
     due = [c for c in pool if args.refresh or args.recheck or stale(store["cas"].get(c["sha256"], {}))]
@@ -469,7 +469,7 @@ def main() -> int:
         f"Generated {now()} · source bundle `{inv['bundle_sha256'][:16]}…` · {len(rows)}/{len(pool)} CAs measured",
         "",
         "`direct` = certificates the CA signed itself (for a root: mostly intermediates).",
-        "A CA whose child fetches failed is retried within 12 hours and its subtree is a floor.",
+        "A CA whose child fetches failed is retried on the next run, and its subtree is a floor.",
         "`subtree` = direct + everything its child CAs signed (one level down).",
         "",
         "| CA | key | CA ID | child CAs | direct | via child CAs | subtree | expired |",

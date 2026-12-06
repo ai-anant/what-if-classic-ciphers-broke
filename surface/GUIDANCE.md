@@ -245,9 +245,10 @@ checked.
 | Mozilla | prefer `X25519MLKEM768`, promote P-384 ahead of X25519 and P-256 where hybrid is unavailable; post-quantum authentication already in Firefox for private CAs | rolling, from December 2026 [[R28]](references.html#r28) |
 | Google Trust Services | pauses ECDSA issuance until P-384 or stronger intermediates are deployed, revokes all P-256 intermediates within 90 days, MTC test endpoint | by early March 2027, January 2027 [[R30]](references.html#r30) |
 | OpenAI and Anthropic | their own migrations brought forward from several years out to | first half of 2027 [[R29]](references.html#r29) |
+| Okta | roadmap accelerated through a Cryptography Taskforce | no date given [[R31]](references.html#r31) |
 
-One claim circulating this week could not be confirmed from a primary source and is not repeated
-here: Okta accelerating a post-quantum roadmap. We found no announcement.
+Every claim in the list that circulated this week now resolves to a primary source. Where a
+vendor gave a date it is in the table; where it gave only a direction, the table says so.
 
 **What actually changed.** Nobody named a broken algorithm. Mozilla says the nature of the
 discoveries was not disclosed to it, and that it understands there has been a substantial advance

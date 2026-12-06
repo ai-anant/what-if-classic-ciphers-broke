@@ -268,5 +268,14 @@
   "date": "3 Dec 2026",
   "url": "https://developers.google.com/public-key-infrastructure/updates/december2026-issuing-ca-defaults",
   "used": "GTS pauses ECDSA issuance until P-384 or stronger intermediates are deployed, revokes all P-256 intermediates within 90 days, and plans an MTC test endpoint in January 2027."
+ },
+ {
+  "id": "r31",
+  "group": "Community analysis",
+  "title": "Okta's Response to the 2 December Joint Statement on Post-Quantum Cryptography",
+  "publisher": "Okta Security",
+  "date": "3 Dec 2026",
+  "url": "https://sec.okta.com/articles/2026/12/Oktas-response-to-the-2-December-joint-statement-on-post-quantum-cryptography/",
+  "used": "Okta states it is rapidly advancing its post-quantum roadmap through a Cryptography Taskforce. It commits to acceleration, not to a date."
  }
 ]
