@@ -416,8 +416,9 @@ consequence the P-384 roots do not. They are flagged in the table.</p>
 <p>Several systems carry P-256 with no browser root programme to set a date for them: caller ID,
 mobile driving licences, PIV badges, passkeys and device boot keys. They are inventoried with
 their replacement paths in <a href="guidance.html#where-else-p-256-sits-and-who-can-set-a-date">Guidance</a>.</p>
-<p>Bitcoin and Ethereum sign with secp256k1, a different 256-bit curve. A generic advance at 256
-bits would apply to it; a weakness specific to P-256 would not. Nothing measured here covers it.</p>
+<p>Bitcoin and Ethereum sign with secp256k1, a 256-bit prime-field curve distinct from P-256. This
+site does not measure crypto-asset exposure, and nothing here says whether an unpublished attack
+reaches that curve.</p>
 
 <h2>Not measured yet</h2>
 <p>Code signing, package repository keys, UEFI, TPM, IPsec, EAP-TLS, PKINIT, smart cards and document signatures. The map is <a href="https://github.com/ai-anant/what-if-classic-ciphers-broke/blob/main/surface/SURFACE.md">SURFACE.md</a>.</p>
