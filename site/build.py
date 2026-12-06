@@ -246,6 +246,9 @@ forgeable, what would break?</p>
 <tr><td><b>S2</b></td><td>P-256, X25519 and Ed25519</td><td>an elliptic-curve discrete-log advance at 256 bits</td></tr>
 <tr><td><b>S3</b></td><td>all of it, at any deployed size</td><td>both of the above, or a quantum machine</td></tr>
 </tbody></table>
+<p>Scenario 2 already has a dated consequence: from 15 March 2027 Chrome intends to stop
+trusting CA keys on ECDSA P-256, which covers three roots in the store measured here. That is a
+trust-store decision rather than a break, and it is the first date attached to either scenario.</p>
 <p><a href="hypothesis.html">Why those three, and what would falsify each</a></p>
 
 <p>Some of the migration is blocked by the ecosystem rather than by intent: PQC signatures do
@@ -328,13 +331,17 @@ listed them, and the surfaces with no upgrade path at all are dated and listed s
  <div class="card hot"><div class=n>{ec_cas}/{counts.get('total_unique', 0)}</div><div class=l>elliptic-curve roots (scenario 2), 3 of them P-256</div></div>
 </div>
 
+<h2>RSA-2048 roots (scenario 1)</h2>
 <table><thead><tr><th>CA</th><th>key</th><th class=num>child CAs</th><th class=num>direct</th>
 <th class=num>via children</th><th class=num>subtree</th><th></th></tr></thead><tbody>{rows}</tbody></table>
 
-<h2>Elliptic-curve CAs</h2>
-<p>These are the scenario 2 roots. Issuance behind them has not been measured with crt.sh, so the
-table carries identity and key facts rather than a certificate count. The three P-256 roots are
-the ones Chrome stops trusting as CA keys from 15 March 2027.</p>
+<h2>Elliptic-curve roots (scenario 2)</h2>
+<p>These are the scenario 2 roots, listed with the same detail as the RSA ones wherever the data
+exists. Issuance behind them has not been measured with crt.sh, so the table carries identity and
+key facts rather than a certificate count.</p>
+<p>Three of the 39 are P-256: Amazon Root CA 3, GlobalSign ECC Root CA R4 and e-Szigno Root CA.
+Chrome stops trusting CA keys on P-256 from 15 March 2027, so those three carry a dated
+consequence the P-384 roots do not. They are flagged in the table.</p>
 <table><thead><tr><th>CA</th><th>curve</th><th>not after</th><th>note</th></tr></thead><tbody>
 {ec_rows}
 </tbody></table>

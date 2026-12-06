@@ -19,6 +19,18 @@ plan that survives S1 and S2 and collapses under S3 is not a plan, it is a delay
 The three scenarios share one property that matters for measurement: each is falsifiable, and
 each has a different set of affected keys.
 
+## S2 already has a date, and it did not come from a break
+
+Chrome announced on 3 December 2026 that from 15 March 2027 it intends to stop trusting CA keys
+that use ECDSA P-256 (secp256r1), with a full-page interstitial for sites that still chain to one
+[[R23]](references.html#r23). That is a trust-store decision, not a cryptanalytic result, and it is the first entry in
+this repository that puts a date on scenario 2.
+
+Two things follow for the hypothesis. A scenario can arrive by policy before it arrives by
+mathematics, so "has anyone broken it" is the wrong only question to ask of a key. And the three
+P-256 roots in curl's bundle, Amazon Root CA 3, GlobalSign ECC Root CA R4 and e-Szigno Root CA,
+carry that dated consequence while the P-384 roots do not.
+
 ## H1. Both key families protect most of the trust store
 
 **Claim.** RSA and elliptic-curve keys each dominate a large share of the certificates a client
