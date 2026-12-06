@@ -27,7 +27,16 @@ git add ca-analysis/data ca-analysis/reports surface/data reports 2>/dev/null ||
 if git diff --cached --quiet; then
   echo "refresh: no data changes"
 else
-  git commit -q -m "data: RSA-2048 surface snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
-  git push -q
-  echo "refresh: committed and pushed"
+  git commit -q -m "data: snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
+  # someone else may have pushed while the measurement ran; rebase and retry
+  for attempt in 1 2 3 4; do
+    if git pull -q --rebase --autostash origin main && git push -q; then
+      echo "refresh: committed and pushed on attempt $attempt"
+      exit 0
+    fi
+    git rebase --abort 2>/dev/null || true
+    sleep $((attempt * 10))
+  done
+  echo "refresh: push failed after 4 attempts" >&2
+  exit 1
 fi
