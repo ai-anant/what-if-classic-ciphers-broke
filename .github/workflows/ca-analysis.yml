@@ -96,10 +96,21 @@ jobs:
           git add ca-analysis/data ca-analysis/reports reports
           if git diff --cached --quiet; then
             echo "no changes"
-          else
-            git commit -m "data: CA snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
-            git push
+            exit 0
           fi
+          git commit -m "data: CA snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
+          # A concurrent push to main rejects a plain push, and the run that took
+          # ninety minutes then loses its snapshot. Rebase onto whatever landed and retry.
+          for attempt in 1 2 3 4; do
+            if git pull --rebase --autostash origin main && git push; then
+              echo "pushed on attempt ${attempt}"
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((attempt * 10))
+          done
+          echo "push failed after 4 attempts" >&2
+          exit 1
 
       - name: Upload artifacts
         if: always()
