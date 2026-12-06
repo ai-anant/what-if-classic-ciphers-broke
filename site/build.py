@@ -31,6 +31,14 @@ NAV = [("index.html", "Overview"), ("hypothesis.html", "Hypothesis"),
        ("check.html", "Check"), ("guidance.html", "Guidance"), ("references.html", "References"),
        ("tools.html", "Tools"), ("hygiene.html", "Hygiene"), ("method.html", "Method")]
 
+ANALYTICS = '''<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-sjpKwHVg4d1VODUkOil7t.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+'''
+
 REPO = "https://github.com/ai-anant/what-if-classic-ciphers-broke/blob/main/"
 
 CSS = """
@@ -117,7 +125,7 @@ def page(title: str, body: str, active: str, generated: str, data_dates: str = "
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} · what-if-classic-ciphers-broke</title>
 <link rel="stylesheet" href="style.css">
-</head><body>
+{ANALYTICS}</head><body>
 <header><div class="wrap">
 <div class="brand">classic<span>-</span>ciphers</div>
 <nav>{nav}</nav>
