@@ -394,12 +394,22 @@ def main() -> int:
             return 1e9
         return (datetime.now(timezone.utc) - datetime.fromisoformat(ts)).total_seconds() / 3600
 
-    due = [c for c in pool if args.refresh or args.recheck or age_hours(store["cas"].get(c["sha256"], {})) > args.max_age_hours]
+    def stale(entry: dict) -> bool:
+        """An entry with failed or truncated child fetches is a bad number, so retry it sooner."""
+        if not entry:
+            return True
+        limit = 12.0 if (entry.get("children_failed") or entry.get("children_truncated")) else args.max_age_hours
+        return age_hours(entry) > limit
+
+    due = [c for c in pool if args.refresh or args.recheck or stale(store["cas"].get(c["sha256"], {}))]
+    retry = [c for c in pool if stale(store["cas"].get(c["sha256"], {})) and not age_hours(store["cas"].get(c["sha256"], {})) > args.max_age_hours]
     if args.limit:
         due = due[: args.limit]
 
     print(f"inventory      : {args.inventory} ({len(inv['cas'])} CAs, {len(pool)} in scope)")
-    print(f"already fresh  : {len(pool) - len([c for c in pool if args.refresh or age_hours(store['cas'].get(c['sha256'], {})) > args.max_age_hours])}")
+    print(f"already fresh  : {len(pool) - len(due)}")
+    if retry:
+        print(f"retrying early : {len(retry)} with failed or truncated child fetches")
     print(f"due this run   : {len(due)}")
     if args.dry_run:
         for c in due:
@@ -450,6 +460,7 @@ def main() -> int:
         f"Generated {now()} · source bundle `{inv['bundle_sha256'][:16]}…` · {len(rows)}/{len(pool)} CAs measured",
         "",
         "`direct` = certificates the CA signed itself (for a root: mostly intermediates).",
+        "A CA whose child fetches failed is retried within 12 hours and its subtree is a floor.",
         "`subtree` = direct + everything its child CAs signed (one level down).",
         "",
         "| CA | key | CA ID | child CAs | direct | via child CAs | subtree | expired |",
