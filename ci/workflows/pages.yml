@@ -1,0 +1,75 @@
+name: site
+
+# READY TO ENABLE — this file lives in site/ci/ because the token that created the
+# repository lacks the `workflow` OAuth scope. To turn it on:
+#
+#   mkdir -p .github/workflows
+#   git mv site/ci/pages.yml .github/workflows/pages.yml
+#   git commit -m "ci: publish the site via GitHub Pages" && git push
+#
+# The first run switches Pages from branch mode to "GitHub Actions" via
+# actions/configure-pages (enablement: true), so there is nothing to click.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "ca-analysis/data/**"
+      - "surface/data/**"
+      - "reports/**"
+      - "*.md"
+      - "surface/*.md"
+  # Its own commits cannot retrigger it: the data workflow pushes with GITHUB_TOKEN,
+  # and GitHub suppresses workflow runs caused by GITHUB_TOKEN pushes. So chain on it.
+  workflow_run:
+    workflows: ["CA analysis"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build the site from committed data
+        run: python site/build.py
+
+      - name: Verify internal links
+        run: python site/check_links.py site/dist
+
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

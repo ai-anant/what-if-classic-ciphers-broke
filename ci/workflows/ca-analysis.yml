@@ -1,0 +1,113 @@
+name: CA analysis
+
+# NOTE: this file lives in ca-analysis/ci/ rather than .github/workflows/ because the
+# automation token used to create this repository does not carry the `workflow` OAuth
+# scope. To enable it as a GitHub Action:
+#
+#   gh auth refresh -s workflow          # or re-authorise with the workflow scope
+#   git mv ca-analysis/ci/github-workflow.yml .github/workflows/ca-analysis.yml
+#   git commit -m "ci: enable scheduled CA analysis" && git push
+#
+# Until then the schedule is driven by scripts/refresh.sh (see README).
+
+# Every 3 days. The run is incremental and wall-clock bounded: CAs measured within the
+# last 72h are skipped, and --budget-minutes stops the measurement cleanly before the
+# job timeout so partial work is still committed and the next run continues.
+on:
+  schedule:
+    - cron: "0 4 */3 * *"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Max CAs to measure this run (0 = all due)"
+        required: false
+        default: "0"
+      refresh:
+        description: "Ignore cached crt.sh responses and stored results"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ca-analysis
+  cancel-in-progress: false
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Inventory curl's CA bundle
+        working-directory: ca-analysis
+        run: python ca_inventory.py --source curl
+
+      - name: Measure unexpired certificates per CA (crt.sh)
+        working-directory: ca-analysis
+        env:
+          LIMIT: ${{ inputs.limit || '0' }}
+          REFRESH: ${{ inputs.refresh }}
+        run: |
+          args=(--limit "${LIMIT}" --max-children 40 --budget-minutes 300)
+          if [ "${REFRESH}" = "true" ]; then args+=(--refresh); fi
+          echo "ct_volume.py ${args[*]}"
+          python ct_volume.py "${args[@]}"
+
+      - name: Summarise
+        working-directory: ca-analysis
+        run: python summarize.py
+
+      - name: Surface measurements (DNSSEC, DKIM, OIDC, TLS fleet)
+        continue-on-error: true
+        run: |
+          cd surface
+          python audit_dnssec.py || echo "dnssec failed"
+          python audit_dkim.py || echo "dkim failed"
+          python audit_oidc.py || echo "oidc failed"
+          python audit_fleet.py --top 300 || echo "fleet failed"
+          python summarize.py || echo "surface report failed"
+
+      - name: Record coverage
+        if: always()
+        run: |
+          echo "### CA analysis" >> "$GITHUB_STEP_SUMMARY"
+          cat ca-analysis/reports/ct_volume.md >> "$GITHUB_STEP_SUMMARY" || true
+          cat reports/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Commit data
+        if: always()
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ca-analysis/data ca-analysis/reports reports
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "data: CA snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ca-analysis-${{ github.run_id }}
+          path: |
+            ca-analysis/data
+            ca-analysis/reports
+            reports
+          retention-days: 90
