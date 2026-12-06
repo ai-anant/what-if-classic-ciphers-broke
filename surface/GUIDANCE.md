@@ -294,6 +294,22 @@ None of the sources behind this section says what the attack on P-256 is. Chrome
 and a date; NIST's statement of 3 December named no curve at all and said a faster retirement
 timeline is coming. Treat the dates as real and the reason as unpublished.
 
+## Community inputs, not sources
+
+Public threads move faster than documents and are worth reading, but they are not evidence. They
+are listed here with what each claims and what would settle it, and they are not cited as sources
+anywhere on this site.
+
+| input | what it claims | status |
+|-------|----------------|--------|
+| Thread, 6 December | 256-bit elliptic curves are in trouble, and the cause is quantum circuit optimisation rather than a classical algorithm | unverified: no paper, no identifier, and the author is asking for an arXiv endorsement to publish |
+| Thread, 5 December | `secp256r1` is in trouble, and the move to P-384 implies a classical break rather than a quantum one, because P-384 would not survive Shor | contradicted by the author's own follow-up, which argues the opposite; the classical reading does match what Mozilla published |
+| Thread, 4 December | post-quantum tokens do not fit in cookies or header limits, and certificate chains grow by kilobytes | checkable, and we checked it: the sizes are in [Ecosystem limits](#ecosystem-limits) |
+
+The rule this section follows: a claim earns a reference only when it comes from the organisation
+that made the decision, the standards body that wrote the algorithm, or a document with a date and
+an author accountable for it. Everything else lives here.
+
 ## How to prioritise
 
 Rank by what an attacker gains, not by how easy the fix is.

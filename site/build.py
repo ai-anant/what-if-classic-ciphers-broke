@@ -416,6 +416,8 @@ consequence the P-384 roots do not. They are flagged in the table.</p>
 <p>Several systems carry P-256 with no browser root programme to set a date for them: caller ID,
 mobile driving licences, PIV badges, passkeys and device boot keys. They are inventoried with
 their replacement paths in <a href="guidance.html#where-else-p-256-sits-and-who-can-set-a-date">Guidance</a>.</p>
+<p>Bitcoin and Ethereum sign with secp256k1, a different 256-bit curve. A generic advance at 256
+bits would apply to it; a weakness specific to P-256 would not. Nothing measured here covers it.</p>
 
 <h2>Not measured yet</h2>
 <p>Code signing, package repository keys, UEFI, TPM, IPsec, EAP-TLS, PKINIT, smart cards and document signatures. The map is <a href="https://github.com/ai-anant/what-if-classic-ciphers-broke/blob/main/surface/SURFACE.md">SURFACE.md</a>.</p>
@@ -482,7 +484,7 @@ their replacement paths in <a href="guidance.html#where-else-p-256-sits-and-who-
                       f"<th>what it informs</th></tr></thead><tbody>{rows}</tbody></table>")
     refs_body = f"""
 <h1>References</h1>
-<p class=lede>Every external claim on this site resolves to an entry here. The text is our reading
+<p class=lede>Every external claim on this site resolves to an entry here. Public threads and unverified commentary are listed separately under <a href="guidance.html#community-inputs-not-sources">Community inputs</a> and are not cited as sources. The text is our reading
 of these sources, not a reproduction, and where a source is a conversation rather than a document
 we say so.</p>
 <p class=hint>{len(refs)} entries, last reviewed 3 December 2026.</p>
