@@ -1,6 +1,6 @@
 # Unexpired certificates behind RSA ≤2048 CAs
 
-Generated 2026-12-06T12:54:41+00:00 · source bundle `e356a5219f234da6…` · 18/20 CAs measured
+Generated 2026-12-06T13:13:32+00:00 · source bundle `e356a5219f234da6…` · 18/20 CAs measured
 
 `direct` = certificates the CA signed itself (for a root: mostly intermediates).
 A CA whose child fetches failed is retried within 12 hours and its subtree is a floor.
