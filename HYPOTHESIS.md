@@ -31,6 +31,21 @@ mathematics, so "has anyone broken it" is the wrong only question to ask of a ke
 P-256 roots in curl's bundle, Amazon Root CA 3, GlobalSign ECC Root CA R4 and e-Szigno Root CA,
 carry that dated consequence while the P-384 roots do not.
 
+## What the labs said, and what it does not say
+
+On 5 December 2026 OpenAI and Anthropic published a joint statement [[R29]](references.html#r29).
+Researchers at both, while testing unreleased models, found weaknesses in some of the cryptography
+that protects the internet. The weaknesses are in the underlying mathematics, they say, and have
+always existed. They do not affect the NIST post-quantum standards, are not an immediate threat to
+the public, and the labs are not publishing the methods or the discovery timelines.
+
+Mozilla's statement of 3 December says the same thing from the outside: the nature of the
+discoveries was not disclosed to it, and it understands there has been a substantial advance in
+classical cryptanalysis of at least one widely deployed public-key system.
+
+That is why this page does not name a broken primitive. The three scenarios are the possible shapes
+of an advance nobody has described, and the measurements say what each shape would reach today.
+
 ## H1. Both key families protect most of the trust store
 
 **Claim.** RSA and elliptic-curve keys each dominate a large share of the certificates a client

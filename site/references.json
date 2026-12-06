@@ -223,5 +223,41 @@
   "date": "4 Dec 2026",
   "url": "https://unmitigatedrisk.com/2026/12/where-else-does-p-256-live/",
   "used": "The non-web inventory of P-256: caller ID roots, mobile driving licences, PIV badges, passkeys, device boot keys, and the plan for a P-256 key in the DNS root from April 2027."
+ },
+ {
+  "id": "r26",
+  "group": "Community analysis",
+  "title": "Post-quantum certificate changes coming to Microsoft Edge",
+  "publisher": "Microsoft Edge Team",
+  "date": "4 Dec 2026",
+  "url": "https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/",
+  "used": "Edge adopts the same 15 March 2027 P-256 CA distrust, extends it to WebView2, and targets Merkle Tree Certificates for post-quantum authentication in early 2027."
+ },
+ {
+  "id": "r27",
+  "group": "Community analysis",
+  "title": "Cryptographic Algorithm Plans and Recommendations",
+  "publisher": "Let's Encrypt (Josh Aas)",
+  "date": "3 Dec 2026",
+  "url": "https://letsencrypt.org/2026/12/03/crypto-algorithms.html",
+  "used": "ML-DSA Merkle Tree Certificates, aimed at general availability in early February 2027, and the note that Let's Encrypt's ECDSA roots and intermediates are 384-bit."
+ },
+ {
+  "id": "r28",
+  "group": "Community analysis",
+  "title": "Accelerating our post-quantum transition",
+  "publisher": "Mozilla (Dennis Jackson and John Schanck)",
+  "date": "3 Dec 2026",
+  "url": "https://blog.mozilla.org/en/mozilla/post-quantum-transition/",
+  "used": "Mozilla's statement that it understands a substantial classical cryptanalysis advance against at least one widely deployed public-key system, and its plan to promote P-384 ahead of X25519 and P-256 where hybrid is unavailable."
+ },
+ {
+  "id": "r29",
+  "group": "Community analysis",
+  "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+  "publisher": "OpenAI and Anthropic",
+  "date": "5 Dec 2026",
+  "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+  "used": "The labs state they found weaknesses in the underlying mathematics of some deployed cryptography, that these do not affect the NIST post-quantum standards, and that they are bringing their own migrations forward to the first half of 2027."
  }
 ]

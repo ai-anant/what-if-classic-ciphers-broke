@@ -159,7 +159,7 @@ finding, because some of these will be wrong within a year.
 
 | surface | why there is no path | what to do instead |
 |---------|----------------------|--------------------|
-| Public TLS certificates | no WebPKI CA issues ML-DSA certificates; the CA/Browser Forum profile work is unfinished | keep RSA-4096 or ECDSA on the public side, watch CA/Browser Forum ballots |
+| Public TLS certificates | no WebPKI CA issues ML-DSA certificates today; Let's Encrypt aims at general availability of ML-DSA Merkle Tree Certificates in early February 2027, and Cloudflare at Q1 | keep RSA-4096 or ECDSA on the public side; track MTC root-programme support |
 | OIDC ID and access tokens | no mainstream identity provider signs ML-DSA, so no JWKS advertises one | keep RS256 or ES256 with a pinned algorithm allowlist; revoke on rotation |
 | Session cookies holding signed tokens | 4 KB per-cookie browser limit against a roughly 5 KB ML-DSA-65 JWT | keep HMAC or ES256 cookies, or hold the token server side |
 | Bearer tokens in HTTP headers | 8 KB header buffers in nginx, 8,190 bytes per field in Apache, plus gateway and WAF ceilings | prefer opaque references over self-contained tokens |
@@ -231,30 +231,32 @@ than a national strategy and usually arrives earlier.
 | browser certificate authentication | release notes for post-quantum authentication rather than key exchange |
 | DNSSEC | an algorithm registry entry and signer support for ML-DSA |
 
-## What the edges have now committed to
+## What the vendors have committed to
 
-Two posts, both dated 3 December 2026, from companies that set the pace for the rest of the web.
+Read from the primary announcements on 6 December 2026. This is the part of the week that can be
+checked.
 
-**Chrome.** From 15 March 2027, Chrome intends to stop trusting CA keys that use ECDSA P-256
-(secp256r1) [[R23]](references.html#r23). A site whose chain includes such a CA key needs a new
-certificate from a CA that does not, and after that date Chrome shows a full-page interstitial.
-The post also advises operators to move their own server keys off ECDSA P-256 and to adopt
-`X25519MLKEM768`.
+| vendor | commitment | date |
+|--------|------------|------|
+| Chrome | stops trusting CA keys on ECDSA P-256 | 15 March 2027 [[R23]](references.html#r23) |
+| Edge | same P-256 CA distrust, applied to WebView2, plus Merkle Tree Certificates for post-quantum authentication | 15 March 2027, early 2027 [[R26]](references.html#r26) |
+| Cloudflare | ready to issue ML-DSA Merkle Tree Certificates, then post-quantum JWT, TLS and SSH across interfaces, then fully post-quantum | Q1 2027, Q2 2027, 2027 [[R24]](references.html#r24) |
+| Let's Encrypt | ML-DSA Merkle Tree Certificates generally available, aimed at | early February 2027 [[R27]](references.html#r27) |
+| Mozilla | prefer `X25519MLKEM768`, promote P-384 ahead of X25519 and P-256 where hybrid is unavailable; post-quantum authentication already in Firefox for private CAs | rolling, from December 2026 [[R28]](references.html#r28) |
+| OpenAI and Anthropic | their own migrations brought forward from several years out to | first half of 2027 [[R29]](references.html#r29) |
 
-That is a trust-store decision with a date, not a claim that P-256 is broken. It does give
-scenario 2 a calendar entry a year earlier than the first government deadline in the watchlist,
-and it moves first against the curve many organisations chose as their hedge against RSA.
+Two claims circulating this week could not be confirmed from a primary source and are not
+repeated here: Google Trust Services suspending ECDSA issuance, and Okta accelerating a
+post-quantum roadmap. Neither has an announcement we could find.
 
-**Cloudflare.** They had planned to be fully post-quantum by 2029 and are pulling that to 2027,
-described as moving every system that depends on RSA or elliptic curve cryptography to
-post-quantum, two years sooner [[R24]](references.html#r24). 73% of browser-generated connections
-to their network are already post-quantum encrypted, and the remainder is authentication. Their
-framing matches this site's: encryption was upgraded first, and authentication is the hard half.
+**What actually changed.** Nobody named a broken algorithm. Mozilla says the nature of the
+discoveries was not disclosed to it, and that it understands there has been a substantial advance
+in classical cryptanalysis of at least one widely deployed public-key system. OpenAI and Anthropic
+say they found weaknesses in the underlying mathematics, that these weaknesses have always
+existed, and that the post-quantum standards do not share them.
 
-**What to take from it.** Neither post claims a break in either primitive. Both respond to the
-same advisory this site was built around, and both now carry dates. If you plan against S2, the
-question is no longer only what a cryptanalytic advance would do, but which of your chains would
-fail a browser check on 15 March 2027.
+That is the shape this site was built for. Three scenarios, no claim about which one is live, and
+a register that dates every number so a change in the world is visible rather than absorbed.
 
 ## Where else P-256 sits, and who can set a date
 
