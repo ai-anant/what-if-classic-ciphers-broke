@@ -188,21 +188,30 @@ def measure_children(client: CrtSh, parent_page: str, max_children: int) -> tupl
     kids = all_kids[:max_children]
     soft = client.soft()
     for kid in kids:
-        st, page = soft.get(f"{BASE}?caid={kid['caid']}")
-        if st != 200:
-            kid["status"] = "error"
-            continue
-        pop = parse_population(page)
-        alg, bits = parse_key(page)
-        kid.update(
-            status="ok",
-            unexpired=pop.get("unexpired_certs", 0),
-            expired=pop.get("expired_certs", 0),
-            unexpired_precerts=pop.get("unexpired_precerts", 0),
-            key_algorithm=alg,
-            key_bits=bits,
-        )
+        _measure_child(soft, kid)
+    # One retry pass over the failures: a single 502 on a child page can otherwise
+    # turn a multi-million subtree into a single-digit floor.
+    for kid in kids:
+        if kid.get("status") == "error":
+            _measure_child(soft, kid)
     return kids, len(all_kids)
+
+
+def _measure_child(soft: CrtSh, kid: dict) -> None:
+    st, page = soft.get(f"{BASE}?caid={kid['caid']}")
+    if st != 200:
+        kid["status"] = "error"
+        return
+    pop = parse_population(page)
+    alg, bits = parse_key(page)
+    kid.update(
+        status="ok",
+        unexpired=pop.get("unexpired_certs", 0),
+        expired=pop.get("expired_certs", 0),
+        unexpired_precerts=pop.get("unexpired_precerts", 0),
+        key_algorithm=alg,
+        key_bits=bits,
+    )
 
 
 def resolve(client: CrtSh, ca: dict, log, subtree: bool = True, max_children: int = 32) -> dict:
