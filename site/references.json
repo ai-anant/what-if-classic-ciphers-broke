@@ -1,0 +1,227 @@
+[
+ {
+  "id": "r1",
+  "group": "Policy and advisories",
+  "title": "Initial Assessment of Anthropic's Findings on Lattice Cryptography",
+  "publisher": "Cryptography Incident Review Group (CIRG)",
+  "date": "30 Nov 2026",
+  "url": "https://cirg.org/statements/1/",
+  "used": "The context for the December 2026 speculation. Read for what it says about cost and scope, and for the fact that it does not mention RSA."
+ },
+ {
+  "id": "r2",
+  "group": "Policy and advisories",
+  "title": "NSA advises immediate transition to post-quantum cryptography",
+  "publisher": "National Security Agency",
+  "date": "Dec 2026",
+  "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+  "used": "The advisory that prompted this site. Quoted once, for the instruction to prioritise the transition."
+ },
+ {
+  "id": "r3",
+  "group": "Policy and advisories",
+  "title": "OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography",
+  "publisher": "US Office of Management and Budget",
+  "date": "22 Jun 2026",
+  "url": "https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf",
+  "used": "The five federal phases and their dates in the watchlist."
+ },
+ {
+  "id": "r4",
+  "group": "Policy and advisories",
+  "title": "PQC migration timelines",
+  "publisher": "UK National Cyber Security Centre",
+  "date": "2025",
+  "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+  "used": "The 2028, 2031 and 2035 milestones, and the note that hybrid key exchange has no industrial standard yet."
+ },
+ {
+  "id": "r5",
+  "group": "Policy and advisories",
+  "title": "TR-02102: Cryptographic Mechanisms, Recommendations and Key Lengths",
+  "publisher": "German Federal Office for Information Security (BSI)",
+  "date": "v2026-01",
+  "url": "https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/TR-nach-Thema-sortiert/tr02102/tr02102_node.html",
+  "used": "The specific hybrid groups recommended for TLS 1.3, and the pointer to RFC 10024."
+ },
+ {
+  "id": "r6",
+  "group": "Policy and advisories",
+  "title": "Commission Recommendation on a Coordinated Implementation Roadmap for PQC",
+  "publisher": "European Commission",
+  "date": "Apr 2024",
+  "url": "https://digital-strategy.ec.europa.eu/en/library/recommendation-coordinated-implementation-roadmap-transition-post-quantum-cryptography",
+  "used": "The EU's coordination mandate to Member States."
+ },
+ {
+  "id": "r7",
+  "group": "Policy and advisories",
+  "title": "A Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography",
+  "publisher": "EU NIS Cooperation Group",
+  "date": "23 Jun 2025",
+  "url": "https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography",
+  "used": "The roadmap deliverable. Its milestone dates live in the document, not on the landing page, so this site does not restate them."
+ },
+ {
+  "id": "r8",
+  "group": "Policy and advisories",
+  "title": "EU Member States Warn of the Quantum Threat: joint statement of 18 member states",
+  "publisher": "Czech NÚKIB",
+  "date": "17 Jan 2025",
+  "url": "https://nukib.gov.cz/en/infoservis-en/news/2209-eu-member-states-warn-of-the-quantum-threat-and-call-for-the-transition-to-post-quantum-cryptography/",
+  "used": "The joint statement, and the fact that it carries no legal force."
+ },
+ {
+  "id": "r9",
+  "group": "Policy and advisories",
+  "title": "Nationella rekommendationer för övergången till kvantsäker kryptografi",
+  "publisher": "Sweden, Nationellt cybersäkerhetscenter (FRA)",
+  "date": "2026",
+  "url": "https://www.ncsc.se/siteassets/publikationer/nationella-rekommendationer-for-overgangen-till-kvantsaker-kryptografi-2026_tga.pdf",
+  "used": "The two Swedish deadlines, 2030 and 2035, split by sensitivity."
+ },
+ {
+  "id": "r10",
+  "group": "Policy and advisories",
+  "title": "Quantum Preparedness of Hong Kong's Banking Sector",
+  "publisher": "Hong Kong Monetary Authority",
+  "date": "Jul 2026",
+  "url": "https://www.hkma.gov.hk/media/eng/doc/key-information/press-release/2026/20260727e3a1.pdf",
+  "used": "The banking sector window of 2030 to 2035."
+ },
+ {
+  "id": "r11",
+  "group": "Policy and advisories",
+  "title": "Quantum-Safe Migration Handbook",
+  "publisher": "Cyber Security Agency of Singapore",
+  "date": "2026",
+  "url": "https://isomer-user-content.by.gov.sg/36/350e4bd5-fa25-4609-8e78-5e159d9da245/CSA's%20Quantum-Safe%20Handbook%20V1%20Dtd%2016%20Jul%2026.pdf",
+  "used": "The most specific schedule in the set: plan by 31 March 2027, procurement from 1 January 2028, completion by 31 December 2031."
+ },
+ {
+  "id": "r12",
+  "group": "Standards",
+  "title": "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+  "publisher": "NIST",
+  "date": "2024",
+  "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf",
+  "used": "ML-KEM, including the parameter sets and their sizes. FIPS 204 (ML-DSA) and 205 (SLH-DSA) are in the same series."
+ },
+ {
+  "id": "r13",
+  "group": "Standards",
+  "title": "SP 800-208: Recommendation for Stateful Hash-Based Signature Schemes",
+  "publisher": "NIST",
+  "date": "2020",
+  "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-208.pdf",
+  "used": "LMS, HSS, XMSS and XMSS-MT, and the stateful-counter constraint described in the signing section."
+ },
+ {
+  "id": "r14",
+  "group": "Standards",
+  "title": "RFC 10024: Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3",
+  "publisher": "IETF",
+  "date": "Aug 2026",
+  "url": "https://www.rfc-editor.org/rfc/rfc10024",
+  "used": "The standard the BSI recommendation points at, and the basis for naming hybrid groups."
+ },
+ {
+  "id": "r15",
+  "group": "Standards",
+  "title": "RFC 8784: Mixing Preshared Keys in IKEv2 for Post-quantum Security",
+  "publisher": "IETF",
+  "date": "2020",
+  "url": "https://www.rfc-editor.org/rfc/rfc8784",
+  "used": "The correct symmetric hedge for IPsec, as opposed to adding a bare PSK."
+ },
+ {
+  "id": "r16",
+  "group": "Standards",
+  "title": "NIST IR 8547 (Initial Public Draft): Transition to Post-Quantum Cryptography Standards",
+  "publisher": "NIST",
+  "date": "Nov 2024",
+  "url": "https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8547.ipd.pdf",
+  "used": "The 2030 deprecation and 2035 disallowance dates for classical public-key algorithms."
+ },
+ {
+  "id": "r17",
+  "group": "Community analysis",
+  "title": "What to Make of the NSA Advisory",
+  "publisher": "Filippo Valsorda",
+  "date": "2 Dec 2026",
+  "url": "https://words.filippo.io/nsa-advisory/",
+  "used": "The reading that 256-bit elliptic curves may be the weaker link, with RSA and P-384 as an interim. Every recommendation here that hedges on curves follows it."
+ },
+ {
+  "id": "r18",
+  "group": "Community analysis",
+  "title": "Thread on the practical limits of PQC in tokens and certificates",
+  "publisher": "public thread, December 2026",
+  "date": "Dec 2026",
+  "url": "https://x.com/manicode/status/2128404406911782984",
+  "used": "The seven ecosystem limits: cookie and header sizes, CA issuance, chain growth, handshake cost, KMS coverage, identity providers."
+ },
+ {
+  "id": "r19",
+  "group": "Community analysis",
+  "title": "Thread on post-quantum key exchange and OpenSSH authentication",
+  "publisher": "public thread, December 2026",
+  "date": "Dec 2026",
+  "url": "https://x.com/samuelstancl/status/2128417427948179661",
+  "used": "The two checks in Do this first, and the OpenSSH 10.6 authentication path. Every claim taken from it was re-checked against the release notes."
+ },
+ {
+  "id": "r20",
+  "group": "Community analysis",
+  "title": "Thread on running a PQC migration as a programme",
+  "publisher": "public thread, December 2026",
+  "date": "Dec 2026",
+  "url": "https://x.com/manicode/status/2128685123457675517",
+  "used": "The five-stage programme, vendor pressure and cryptographic agility as an architectural requirement."
+ },
+ {
+  "id": "r21",
+  "group": "Primary data",
+  "title": "curl CA bundle (cacert.pem)",
+  "publisher": "curl.se, derived from the Mozilla root programme",
+  "date": "retrieved 3 Dec 2026",
+  "url": "https://curl.se/ca/cacert.pem",
+  "used": "The trust store behind every CA number on this site. The bundle hash is recorded in each snapshot."
+ },
+ {
+  "id": "r22",
+  "group": "Primary data",
+  "title": "OpenSSH 10.6 release notes",
+  "publisher": "OpenBSD project",
+  "date": "6 Oct 2026",
+  "url": "https://www.openssh.com/txt/release-10.6",
+  "used": "The hybrid ssh-mldsa44-ed25519 signature, the dropped @openssh.com suffix and the WarnWeakCrypto default."
+ },
+ {
+  "id": "r23",
+  "group": "Community analysis",
+  "title": "Keeping HTTPS Connections Safe in Chrome",
+  "publisher": "Chrome Security Team, Google",
+  "date": "3 Dec 2026",
+  "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+  "used": "The 15 March 2027 date for distrusting CA keys on ECDSA P-256, the interstitial, and the advice to move server keys off P-256."
+ },
+ {
+  "id": "r24",
+  "group": "Community analysis",
+  "title": "Project Quantum Leap: Cloudflare will be fully post-quantum in 2027",
+  "publisher": "Cloudflare",
+  "date": "3 Dec 2026",
+  "url": "https://blog.cloudflare.com/project-quantum-leap",
+  "used": "The pull-in from 2029 to 2027, the 73% figure for post-quantum connections, and the framing that encryption moved first and authentication is the remainder."
+ },
+ {
+  "id": "r25",
+  "group": "Community analysis",
+  "title": "Where else does P-256 live?",
+  "publisher": "Unmitigated Risk",
+  "date": "4 Dec 2026",
+  "url": "https://unmitigatedrisk.com/2026/12/where-else-does-p-256-live/",
+  "used": "The non-web inventory of P-256: caller ID roots, mobile driving licences, PIV badges, passkeys, device boot keys, and the plan for a P-256 key in the DNS root from April 2027."
+ }
+]

@@ -1,0 +1,4 @@
+cryptography>=42
+requests>=2.31
+dnspython>=2.4
+markdown>=3.5

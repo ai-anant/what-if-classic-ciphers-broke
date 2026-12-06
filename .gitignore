@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.cache/
+.DS_Store
+*.log
+credential-audit/samples/*
+!credential-audit/samples/.gitkeep
+site/dist/

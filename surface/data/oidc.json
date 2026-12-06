@@ -1,0 +1,478 @@
+{
+  "schema": "oidc-audit/v1",
+  "generated_at": "2026-12-04T00:01:09+00:00",
+  "issuers_probed": 18,
+  "issuers_readable": 12,
+  "issuers_with_rsa2048": 9,
+  "results": [
+    {
+      "name": "Google",
+      "issuer": "https://accounts.google.com",
+      "status": "ok",
+      "keys": [
+        {
+          "kid": "943a3a5d7d919625",
+          "kty": "RSA",
+          "alg": "RS256",
+          "use": "sig",
+          "bits": 2048
+        },
+        {
+          "kid": "9e7b714e8bfb4ef0",
+          "kty": "RSA",
+          "alg": "RS256",
+          "use": "sig",
+          "bits": 2048
+        }
+      ],
+      "algs": [
+        "RS256"
+      ],
+      "discovery": true,
+      "severity": "high",
+      "note": "2 RSA-2048 signing key(s)"
+    },
+    {
+      "name": "Microsoft",
+      "issuer": "https://login.microsoftonline.com/common/v2.0",
+      "status": "ok",
+      "keys": [
+        {
+          "kid": "ryBx-65jNoxH4FQH",
+          "kty": "RSA",
+          "alg": null,
+          "use": "sig",
+          "bits": 2048
+        },
+        {
+          "kid": "Xqtg30yHerhLh5UO",
+          "kty": "RSA",
+          "alg": null,
+          "use": "sig",
+          "bits": 2048
+        },
+        {
+          "kid": "xH9DJH3N086Ags8J",
+          "kty": "RSA",
+          "alg": null,
+          "use": "sig",
+          "bits": 2048
+        },
+        {
+          "kid": "OnajO4j25jF_mMcN",
+          "kty": "RSA",
+          "alg": null,
+          "use": "sig",
+          "bits": 2048
+        },
+        {
+          "kid": "wCGk6u8EOXJ9aZ8X",
+          "kty": "RSA",
+          "alg": null,
+          "use": "sig",
+          "bits": 2048
+        },
+        {
+          "kid": "UloAReFhxlC3Gvdv",
+          "kty": "RSA",
+          "alg": null,
+          "use": "sig",
+          "bits": 2048
+        },
+        {
+          "kid": "R5qOXefkAgOfTi4D",
+          "kty": "RSA",
+          "alg": null,
+          "use": "sig",
+          "bits": 2048
+        }
+      ],
+      "algs": [
+        "RS256"
+      ],
+      "discovery": true,
+      "severity": "high",
+      "note": "7 RSA-2048 signing key(s)"
+    },
+    {
+      "name": "Apple",
+      "issuer": "https://appleid.apple.com",
+      "status": "ok",
+      "keys": [
+        {
+          "kid": "8nTlO3M2Bk",
+          "kty": "RSA",
+          "alg": "RS256",
+          "use": "sig",
+          "bits": 2048
+        },
+        {
+          "kid": "nP41CGTvOz",
+          "kty": "RSA",
+          "alg": "RS256",
+          "use": "sig",
+          "bits": 2048
+        },
+        {
+          "kid": "GNCf4J83Oh",
+          "kty": "RSA",
+          "alg": "RS256",
+          "use": "sig",
+          "bits": 2048
+        }
+      ],
+      "algs": [
+        "RS256"
+      ],
+      "discovery": true,
+      "severity": "high",
+      "note": "3 RSA-2048 signing key(s)"
+    },
+    {
+      "name": "Okta demo",
+      "issuer": "https://dev-000000.okta.com",
+      "status": "error",
+      "keys": [],
+      "algs": [],
+      "error": "HTTPError/HTTPError",
+      "severity": "medium",
+      "note": "could not read discovery or JWKS"
+    },
+    {
+      "name": "Auth0 demo",
+      "issuer": "https://demo.auth0.com",
+      "status": "error",
+      "keys": [],
+      "algs": [],
+      "error": "ConnectionError/ConnectionError",
+      "severity": "medium",
+      "note": "could not read discovery or JWKS"
+    },
+    {
+      "name": "Keycloak demo",
+      "issuer": "https://www.keycloak.org/realms/master",
+      "status": "error",
+      "keys": [],
+      "algs": [],
+      "error": "HTTPError/HTTPError",
+      "severity": "medium",
+      "note": "could not read discovery or JWKS"
+    },
+    {
+      "name": "GitHub",
+      "issuer": "https://github.com",
+      "status": "error",
+      "keys": [],
+      "algs": [],
+      "error": "HTTPError/HTTPError",
+      "severity": "medium",
+      "note": "could not read discovery or JWKS"
+    },
+    {
+      "name": "GitLab",
+      "issuer": "https://gitlab.com",
+      "status": "ok",
+      "keys": [
+        {
+          "kid": "kewiQq9jiC84CvSs",
+          "kty": "RSA",
+          "alg": "RS256",
+          "use": "sig",
+          "bits": 4096
+        },
+        {
+          "kid": "4i3sFE7sxqNPOT7F",
+          "kty": "RSA",
+          "alg": "RS256",
+          "use": "sig",
+          "bits": 2048
+        },
+        {
+          "kid": "i3ZOa_TGMII4F39S",
+          "kty": "RSA",
+          "alg": "RS256",
+          "use": "sig",
+          "bits": 2048
+        }
+      ],
+      "algs": [
+        "RS256"
+      ],
+      "discovery": true,
+      "severity": "high",
+      "note": "2 RSA-2048 signing key(s)"
+    },
+    {
+      "name": "Salesforce",
+      "issuer": "https://login.salesforce.com",
+      "status": "ok",
+      "keys": [
+        {
+          "kid": "262",
+          "kty": "RSA",
+          "alg": "RS256",
+          "use": "sig",
+          "bits": 4096
+        },
+        {
+          "kid": "264",
+          "kty": "RSA",
+          "alg": "RS256",
+          "use": "sig",
+          "bits": 4096
+        },
+        {
+          "kid": "266",
+          "kty": "RSA",
+          "alg": "RS256",
+          "use": "sig",
+          "bits": 4096
+        }
+      ],
+      "algs": [
+        "RS256"
+      ],
+      "discovery": true,
+      "severity": "ok",
+      "note": "3 RSA-4096 signing key(s)"
+    },
+    {
+      "name": "Ping",
+      "issuer": "https://auth.pingone.com",
+      "status": "error",
+      "keys": [],
+      "algs": [],
+      "error": "HTTPError/HTTPError",
+      "severity": "medium",
+      "note": "could not read discovery or JWKS"
+    },
+    {
+      "name": "OneLogin",
+      "issuer": "https://openid-connect.onelogin.com/oidc",
+      "status": "ok",
+      "keys": [
+        {
+          "kid": "JRcO4nxs5jgc8YdN",
+          "kty": "RSA",
+          "alg": null,
+          "use": "sig",
+          "bits": 2048
+        }
+      ],
+      "algs": [
+        "RS256"
+      ],
+      "discovery": true,
+      "severity": "high",
+      "note": "1 RSA-2048 signing key(s)"
+    },
+    {
+      "name": "JumpCloud",
+      "issuer": "https://oauth.jumpcloud.com",
+      "status": "ok",
+      "keys": [
+        {
+          "kid": "60bd7462-927f-45",
+          "kty": "RSA",
+          "alg": "RS256",
+          "use": "sig",
+          "bits": 4096
+        },
+        {
+          "kid": "a8963b95-b9b9-4d",
+          "kty": "RSA",
+          "alg": "RS256",
+          "use": "sig",
+          "bits": 4096
+        }
+      ],
+      "algs": [
+        "RS256"
+      ],
+      "discovery": true,
+      "severity": "ok",
+      "note": "2 RSA-4096 signing key(s)"
+    },
+    {
+      "name": "LinkedIn",
+      "issuer": "https://www.linkedin.com/oauth",
+      "status": "ok",
+      "keys": [
+        {
+          "kid": "d929668a-bab1-4c",
+          "kty": "RSA",
+          "alg": null,
+          "use": null,
+          "bits": 4096
+        }
+      ],
+      "algs": [
+        "RS256"
+      ],
+      "discovery": true,
+      "severity": "ok",
+      "note": "1 RSA-4096 signing key(s)"
+    },
+    {
+      "name": "Slack",
+      "issuer": "https://slack.com",
+      "status": "ok",
+      "keys": [
+        {
+          "kid": "mB2MAyKSn555isd0",
+          "kty": "RSA",
+          "alg": "RS256",
+          "use": null,
+          "bits": 2048
+        }
+      ],
+      "algs": [
+        "RS256"
+      ],
+      "discovery": true,
+      "severity": "high",
+      "note": "1 RSA-2048 signing key(s)"
+    },
+    {
+      "name": "Zoom",
+      "issuer": "https://zoom.us",
+      "status": "ok",
+      "keys": [
+        {
+          "kid": "60ae602712ad9897",
+          "kty": "RSA",
+          "alg": "RS256",
+          "use": "sig",
+          "bits": 2048
+        }
+      ],
+      "algs": [
+        "RS256"
+      ],
+      "discovery": true,
+      "severity": "high",
+      "note": "1 RSA-2048 signing key(s)"
+    },
+    {
+      "name": "Box",
+      "issuer": "https://account.box.com",
+      "status": "error",
+      "keys": [],
+      "algs": [],
+      "error": "HTTPError/HTTPError",
+      "severity": "medium",
+      "note": "could not read discovery or JWKS"
+    },
+    {
+      "name": "Atlassian",
+      "issuer": "https://auth.atlassian.com",
+      "status": "ok",
+      "keys": [
+        {
+          "kid": "auth.atlassian.c",
+          "kty": "RSA",
+          "alg": "RS256",
+          "use": "sig",
+          "bits": 2048
+        },
+        {
+          "kid": "auth.atlassian.c",
+          "kty": "RSA",
+          "alg": "RS256",
+          "use": "sig",
+          "bits": 2048
+        },
+        {
+          "kid": "auth.atlassian.c",
+          "kty": "RSA",
+          "alg": "RS256",
+          "use": "sig",
+          "bits": 2048
+        },
+        {
+          "kid": "auth.atlassian.c",
+          "kty": "RSA",
+          "alg": "RS256",
+          "use": "sig",
+          "bits": 2048
+        },
+        {
+          "kid": "auth.atlassian.c",
+          "kty": "RSA",
+          "alg": "RS256",
+          "use": "sig",
+          "bits": 2048
+        },
+        {
+          "kid": "auth.atlassian.c",
+          "kty": "RSA",
+          "alg": "RS256",
+          "use": "sig",
+          "bits": 2048
+        },
+        {
+          "kid": "auth.atlassian.c",
+          "kty": "RSA",
+          "alg": "RS256",
+          "use": "sig",
+          "bits": 2048
+        }
+      ],
+      "algs": [
+        "HS256",
+        "RS256"
+      ],
+      "discovery": true,
+      "severity": "high",
+      "note": "7 RSA-2048 signing key(s)"
+    },
+    {
+      "name": "Dropbox",
+      "issuer": "https://www.dropbox.com",
+      "status": "ok",
+      "keys": [
+        {
+          "kid": "Ha6_EN_p4q7MBpfi",
+          "kty": "RSA",
+          "alg": "RS256",
+          "use": "sig",
+          "bits": 2048
+        },
+        {
+          "kid": "K6it08Z-1Mrzhqpq",
+          "kty": "RSA",
+          "alg": "RS256",
+          "use": "sig",
+          "bits": 2048
+        },
+        {
+          "kid": "h_2Lv5gj7jFiqCy9",
+          "kty": "RSA",
+          "alg": "RS256",
+          "use": "sig",
+          "bits": 2048
+        },
+        {
+          "kid": "zkyKl5EOBfHQRkAc",
+          "kty": "RSA",
+          "alg": "RS256",
+          "use": "sig",
+          "bits": 2048
+        },
+        {
+          "kid": "3TJvwOAXKy57_z2s",
+          "kty": "RSA",
+          "alg": "RS256",
+          "use": "sig",
+          "bits": 2048
+        }
+      ],
+      "algs": [
+        "RS256"
+      ],
+      "discovery": true,
+      "severity": "high",
+      "note": "5 RSA-2048 signing key(s)"
+    }
+  ]
+}

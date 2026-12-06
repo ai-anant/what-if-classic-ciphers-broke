@@ -1,0 +1,609 @@
+{
+  "schema": "dnssec-audit/v1",
+  "generated_at": "2026-12-03T23:59:17+00:00",
+  "threshold_bits": 2048,
+  "zones_total": 23,
+  "zones_with_rsa": 12,
+  "zones_affected": 12,
+  "zones": [
+    {
+      "zone": ".",
+      "keys": [
+        {
+          "flags": 256,
+          "role": "ZSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 2048,
+          "key_tag": null
+        },
+        {
+          "flags": 257,
+          "role": "KSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 2048,
+          "key_tag": null
+        },
+        {
+          "flags": 257,
+          "role": "KSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 2048,
+          "key_tag": null
+        }
+      ],
+      "severity": "high",
+      "note": "3 RSA-2048 key(s): forgeable if RSA-2048 falls"
+    },
+    {
+      "zone": "com",
+      "keys": [
+        {
+          "flags": 256,
+          "role": "ZSK",
+          "algorithm": "ECDSAP256SHA256",
+          "algorithm_id": 13,
+          "bits": 256,
+          "key_tag": null
+        },
+        {
+          "flags": 257,
+          "role": "KSK",
+          "algorithm": "ECDSAP256SHA256",
+          "algorithm_id": 13,
+          "bits": 256,
+          "key_tag": null
+        }
+      ],
+      "severity": "ok",
+      "note": "strongest available algorithm in use"
+    },
+    {
+      "zone": "net",
+      "keys": [
+        {
+          "flags": 256,
+          "role": "ZSK",
+          "algorithm": "ECDSAP256SHA256",
+          "algorithm_id": 13,
+          "bits": 256,
+          "key_tag": null
+        },
+        {
+          "flags": 257,
+          "role": "KSK",
+          "algorithm": "ECDSAP256SHA256",
+          "algorithm_id": 13,
+          "bits": 256,
+          "key_tag": null
+        }
+      ],
+      "severity": "ok",
+      "note": "strongest available algorithm in use"
+    },
+    {
+      "zone": "org",
+      "keys": [
+        {
+          "flags": 256,
+          "role": "ZSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 1024,
+          "key_tag": null
+        },
+        {
+          "flags": 256,
+          "role": "ZSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 1024,
+          "key_tag": null
+        },
+        {
+          "flags": 257,
+          "role": "KSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 2048,
+          "key_tag": null
+        },
+        {
+          "flags": 257,
+          "role": "KSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 2048,
+          "key_tag": null
+        }
+      ],
+      "severity": "high",
+      "note": "4 RSA-1024 key(s): forgeable if RSA-2048 falls"
+    },
+    {
+      "zone": "info",
+      "keys": [
+        {
+          "flags": 256,
+          "role": "ZSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 1024,
+          "key_tag": null
+        },
+        {
+          "flags": 256,
+          "role": "ZSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 1024,
+          "key_tag": null
+        },
+        {
+          "flags": 257,
+          "role": "KSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 2048,
+          "key_tag": null
+        },
+        {
+          "flags": 257,
+          "role": "KSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 2048,
+          "key_tag": null
+        }
+      ],
+      "severity": "high",
+      "note": "4 RSA-1024 key(s): forgeable if RSA-2048 falls"
+    },
+    {
+      "zone": "biz",
+      "keys": [
+        {
+          "flags": 256,
+          "role": "ZSK",
+          "algorithm": "ECDSAP256SHA256",
+          "algorithm_id": 13,
+          "bits": 256,
+          "key_tag": null
+        },
+        {
+          "flags": 257,
+          "role": "KSK",
+          "algorithm": "ECDSAP256SHA256",
+          "algorithm_id": 13,
+          "bits": 256,
+          "key_tag": null
+        }
+      ],
+      "severity": "ok",
+      "note": "strongest available algorithm in use"
+    },
+    {
+      "zone": "io",
+      "keys": [
+        {
+          "flags": 256,
+          "role": "ZSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 1024,
+          "key_tag": null
+        },
+        {
+          "flags": 256,
+          "role": "ZSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 1024,
+          "key_tag": null
+        },
+        {
+          "flags": 257,
+          "role": "KSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 2048,
+          "key_tag": null
+        },
+        {
+          "flags": 257,
+          "role": "KSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 2048,
+          "key_tag": null
+        }
+      ],
+      "severity": "high",
+      "note": "4 RSA-1024 key(s): forgeable if RSA-2048 falls"
+    },
+    {
+      "zone": "in",
+      "keys": [
+        {
+          "flags": 256,
+          "role": "ZSK",
+          "algorithm": "ECDSAP256SHA256",
+          "algorithm_id": 13,
+          "bits": 256,
+          "key_tag": null
+        },
+        {
+          "flags": 257,
+          "role": "KSK",
+          "algorithm": "ECDSAP256SHA256",
+          "algorithm_id": 13,
+          "bits": 256,
+          "key_tag": null
+        }
+      ],
+      "severity": "ok",
+      "note": "strongest available algorithm in use"
+    },
+    {
+      "zone": "uk",
+      "keys": [
+        {
+          "flags": 256,
+          "role": "ZSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 2048,
+          "key_tag": null
+        },
+        {
+          "flags": 257,
+          "role": "KSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 2048,
+          "key_tag": null
+        }
+      ],
+      "severity": "high",
+      "note": "2 RSA-2048 key(s): forgeable if RSA-2048 falls"
+    },
+    {
+      "zone": "de",
+      "keys": [
+        {
+          "flags": 256,
+          "role": "ZSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 1024,
+          "key_tag": null
+        },
+        {
+          "flags": 257,
+          "role": "KSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 2048,
+          "key_tag": null
+        }
+      ],
+      "severity": "high",
+      "note": "2 RSA-1024 key(s): forgeable if RSA-2048 falls"
+    },
+    {
+      "zone": "nl",
+      "keys": [
+        {
+          "flags": 256,
+          "role": "ZSK",
+          "algorithm": "ECDSAP256SHA256",
+          "algorithm_id": 13,
+          "bits": 256,
+          "key_tag": null
+        },
+        {
+          "flags": 256,
+          "role": "ZSK",
+          "algorithm": "ECDSAP256SHA256",
+          "algorithm_id": 13,
+          "bits": 256,
+          "key_tag": null
+        },
+        {
+          "flags": 257,
+          "role": "KSK",
+          "algorithm": "ECDSAP256SHA256",
+          "algorithm_id": 13,
+          "bits": 256,
+          "key_tag": null
+        }
+      ],
+      "severity": "ok",
+      "note": "strongest available algorithm in use"
+    },
+    {
+      "zone": "fr",
+      "keys": [
+        {
+          "flags": 256,
+          "role": "ZSK",
+          "algorithm": "ECDSAP256SHA256",
+          "algorithm_id": 13,
+          "bits": 256,
+          "key_tag": null
+        },
+        {
+          "flags": 256,
+          "role": "ZSK",
+          "algorithm": "ECDSAP256SHA256",
+          "algorithm_id": 13,
+          "bits": 256,
+          "key_tag": null
+        },
+        {
+          "flags": 257,
+          "role": "KSK",
+          "algorithm": "ECDSAP256SHA256",
+          "algorithm_id": 13,
+          "bits": 256,
+          "key_tag": null
+        }
+      ],
+      "severity": "ok",
+      "note": "strongest available algorithm in use"
+    },
+    {
+      "zone": "eu",
+      "keys": [
+        {
+          "flags": 256,
+          "role": "ZSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 1024,
+          "key_tag": null
+        },
+        {
+          "flags": 257,
+          "role": "KSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 2048,
+          "key_tag": null
+        }
+      ],
+      "severity": "high",
+      "note": "2 RSA-1024 key(s): forgeable if RSA-2048 falls"
+    },
+    {
+      "zone": "se",
+      "keys": [
+        {
+          "flags": 256,
+          "role": "ZSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 2048,
+          "key_tag": null
+        },
+        {
+          "flags": 257,
+          "role": "KSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 2048,
+          "key_tag": null
+        }
+      ],
+      "severity": "high",
+      "note": "2 RSA-2048 key(s): forgeable if RSA-2048 falls"
+    },
+    {
+      "zone": "ch",
+      "keys": [
+        {
+          "flags": 256,
+          "role": "ZSK",
+          "algorithm": "ECDSAP256SHA256",
+          "algorithm_id": 13,
+          "bits": 256,
+          "key_tag": null
+        },
+        {
+          "flags": 256,
+          "role": "ZSK",
+          "algorithm": "ECDSAP256SHA256",
+          "algorithm_id": 13,
+          "bits": 256,
+          "key_tag": null
+        },
+        {
+          "flags": 257,
+          "role": "KSK",
+          "algorithm": "ECDSAP256SHA256",
+          "algorithm_id": 13,
+          "bits": 256,
+          "key_tag": null
+        }
+      ],
+      "severity": "ok",
+      "note": "strongest available algorithm in use"
+    },
+    {
+      "zone": "pl",
+      "keys": [],
+      "severity": "medium",
+      "note": "no DNSKEY returned (zone may be unsigned or the resolver refused DO)"
+    },
+    {
+      "zone": "jp",
+      "keys": [
+        {
+          "flags": 256,
+          "role": "ZSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 1024,
+          "key_tag": null
+        },
+        {
+          "flags": 256,
+          "role": "ZSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 1024,
+          "key_tag": null
+        },
+        {
+          "flags": 257,
+          "role": "KSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 2048,
+          "key_tag": null
+        }
+      ],
+      "severity": "high",
+      "note": "3 RSA-1024 key(s): forgeable if RSA-2048 falls"
+    },
+    {
+      "zone": "au",
+      "keys": [
+        {
+          "flags": 256,
+          "role": "ZSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 2048,
+          "key_tag": null
+        },
+        {
+          "flags": 256,
+          "role": "ZSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 2048,
+          "key_tag": null
+        },
+        {
+          "flags": 257,
+          "role": "KSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 2048,
+          "key_tag": null
+        }
+      ],
+      "severity": "high",
+      "note": "3 RSA-2048 key(s): forgeable if RSA-2048 falls"
+    },
+    {
+      "zone": "ca",
+      "keys": [
+        {
+          "flags": 256,
+          "role": "ZSK",
+          "algorithm": "ECDSAP256SHA256",
+          "algorithm_id": 13,
+          "bits": 256,
+          "key_tag": null
+        },
+        {
+          "flags": 256,
+          "role": "ZSK",
+          "algorithm": "ECDSAP256SHA256",
+          "algorithm_id": 13,
+          "bits": 256,
+          "key_tag": null
+        },
+        {
+          "flags": 257,
+          "role": "KSK",
+          "algorithm": "ECDSAP256SHA256",
+          "algorithm_id": 13,
+          "bits": 256,
+          "key_tag": null
+        }
+      ],
+      "severity": "ok",
+      "note": "strongest available algorithm in use"
+    },
+    {
+      "zone": "br",
+      "keys": [
+        {
+          "flags": 256,
+          "role": "ZSK",
+          "algorithm": "ECDSAP256SHA256",
+          "algorithm_id": 13,
+          "bits": 256,
+          "key_tag": null
+        },
+        {
+          "flags": 257,
+          "role": "KSK",
+          "algorithm": "ECDSAP256SHA256",
+          "algorithm_id": 13,
+          "bits": 256,
+          "key_tag": null
+        }
+      ],
+      "severity": "ok",
+      "note": "strongest available algorithm in use"
+    },
+    {
+      "zone": "ru",
+      "keys": [
+        {
+          "flags": 256,
+          "role": "ZSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 1024,
+          "key_tag": null
+        },
+        {
+          "flags": 257,
+          "role": "KSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 2048,
+          "key_tag": null
+        }
+      ],
+      "severity": "high",
+      "note": "2 RSA-1024 key(s): forgeable if RSA-2048 falls"
+    },
+    {
+      "zone": "cn",
+      "keys": [
+        {
+          "flags": 256,
+          "role": "ZSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 1024,
+          "key_tag": null
+        },
+        {
+          "flags": 257,
+          "role": "KSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 2048,
+          "key_tag": null
+        }
+      ],
+      "severity": "high",
+      "note": "2 RSA-1024 key(s): forgeable if RSA-2048 falls"
+    },
+    {
+      "zone": "za",
+      "keys": [],
+      "severity": "medium",
+      "note": "no DNSKEY returned (zone may be unsigned or the resolver refused DO)"
+    }
+  ]
+}
