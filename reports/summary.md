@@ -1,6 +1,6 @@
 # First-snapshot summary
 
-Generated 2026-12-06 22:16 UTC from `https://curl.se/ca/cacert.pem` (bundle `e356a5219f234da6…`).
+Generated 2026-12-07 16:03 UTC from `https://curl.se/ca/cacert.pem` (bundle `e356a5219f234da6…`).
 
 ## What curl trusts
 
@@ -14,10 +14,10 @@ Generated 2026-12-06 22:16 UTC from `https://curl.se/ca/cacert.pem` (bundle `e35
 - CAs measured: **18/20** (+2 unresolved)
 - Subtree walk completed for **18/18** measured CAs
 - Certificates signed *directly* by those CAs: **608**
-- Certificates signed by their child CAs (the issuing intermediates): **18,481,401**
-- **Total unexpired certificates reachable through those roots (one level down): 18,482,009**
+- Certificates signed by their child CAs (the issuing intermediates): **18,490,375**
+- **Total unexpired certificates reachable through those roots (one level down): 18,490,983**
 - Expired certificates behind the same CAs (excluded): 1,024
-- 5 child CA fetches failed during this pass; those subtrees are floors and are retried within 12 hours.
+- 9 child CA fetches failed during this pass; those subtrees are floors and are retried within 12 hours.
 
 Roots do not issue end-entity certificates; they issue intermediates, and the
 intermediates issue the leaves. The `subtree` column is the number that matters:
@@ -28,15 +28,15 @@ every leaf under a child CA is forgeable when the root key falls.
 |----|-----|-----------|----------:|-------:|--------:|
 | C=US, O=Amazon, CN=Amazon Root CA 1 | RSA-2048 | [9323](https://crt.sh/?caid=9323) | 35 | 40 | 12,893,735 |
 | C=US, ST=Arizona, L=Scottsdale, O=GoDaddy.com, Inc., CN=Go Daddy Root Certificate Authority - G2 | RSA-2048 | [903](https://crt.sh/?caid=903) | 5 | 6 | 4,991,513 |
-| C=US, O=DigiCert Inc, OU=www.digicert.com, CN=DigiCert Global Root G2 | RSA-2048 | [5885](https://crt.sh/?caid=5885) | 89 | 89 | 423,108 |
+| C=US, O=DigiCert Inc, OU=www.digicert.com, CN=DigiCert Global Root G2 | RSA-2048 | [5885](https://crt.sh/?caid=5885) | 89 | 89 | 433,801 |
 | C=US, ST=Arizona, L=Scottsdale, O=Starfield Technologies, Inc., CN=Starfield Root Certificate Authority - G2 | RSA-2048 | [796](https://crt.sh/?caid=796) | 7 | 10 | 114,429 |
-| OU=GlobalSign Root CA - R3, O=GlobalSign, CN=GlobalSign | RSA-2048 | [874](https://crt.sh/?caid=874) | 196 | 107 | 50,697 |
+| OU=GlobalSign Root CA - R3, O=GlobalSign, CN=GlobalSign | RSA-2048 | [874](https://crt.sh/?caid=874) | 196 | 107 | 48,909 |
 | C=PL, O=Unizeto Technologies S.A., OU=Certum Certification Authority, CN=Certum Trusted Network CA | RSA-2048 | [367](https://crt.sh/?caid=367) | 37 | 36 | 3,090 |
-| C=HU, L=Budapest, O=Microsec Ltd., CN=Microsec e-Szigno Root CA 2009, emailAddress=info@e-szigno.hu | RSA-2048 | [778](https://crt.sh/?caid=778) | 32 | 66 | 1,573 |
+| C=HU, L=Budapest, O=Microsec Ltd., CN=Microsec e-Szigno Root CA 2009, emailAddress=info@e-szigno.hu | RSA-2048 | [778](https://crt.sh/?caid=778) | 32 | 66 | 1,633 |
 | C=IN, OU=emSign PKI, O=eMudhra Technologies Limited, CN=emSign Root CA - G1 | RSA-2048 | [96590](https://crt.sh/?caid=96590) | 10 | 11 | 1,525 |
-| C=CH, O=WISeKey, OU=OISTE Foundation Endorsed, CN=OISTE WISeKey Global Root GB CA | RSA-2048 | [14559](https://crt.sh/?caid=14559) | 15 | 14 | 1,184 |
+| C=CH, O=WISeKey, OU=OISTE Foundation Endorsed, CN=OISTE WISeKey Global Root GB CA | RSA-2048 | [14559](https://crt.sh/?caid=14559) | 15 | 14 | 1,188 |
 | C=DE, O=D-Trust GmbH, CN=D-TRUST Root Class 3 CA 2 EV 2009 | RSA-2048 | [915](https://crt.sh/?caid=915) | 5 | 8 | 408 |
-| C=DE, O=T-Systems Enterprise Services GmbH, OU=T-Systems Trust Center, CN=T-TeleSec GlobalRoot Class 2 | RSA-2048 | [6068](https://crt.sh/?caid=6068) | 28 | 26 | 340 |
+| C=DE, O=T-Systems Enterprise Services GmbH, OU=T-Systems Trust Center, CN=T-TeleSec GlobalRoot Class 2 | RSA-2048 | [6068](https://crt.sh/?caid=6068) | 28 | 26 | 345 |
 | C=US, ST=Arizona, L=Scottsdale, O=Starfield Technologies, Inc., CN=Starfield Services Root Certificate Authority - G2 | RSA-2048 | [953](https://crt.sh/?caid=953) | 8 | 14 | 167 |
 | C=US, O=DigiCert Inc, OU=www.digicert.com, CN=DigiCert Assured ID Root G2 | RSA-2048 | [5651](https://crt.sh/?caid=5651) | 160 | 153 | 153 |
 | C=DE, O=T-Systems Enterprise Services GmbH, OU=T-Systems Trust Center, CN=T-TeleSec GlobalRoot Class 3 | RSA-2048 | [814](https://crt.sh/?caid=814) | 8 | 7 | 32 |
@@ -47,7 +47,7 @@ every leaf under a child CA is forgeable when the root key falls.
 
 ### Unresolved (2)
 
-- C=JP, O=SECOM Trust Systems CO.,LTD., OU=Security Communication RootCA2 — CA page did not match the local certificate
+- C=JP, O=SECOM Trust Systems CO.,LTD., OU=Security Communication RootCA2 — O search failed: HTTP 502
 - C=HU, L=Budapest, O=NetLock Kft., OU=Tanúsítványkiadók (Certification Services), CN=NetLock Arany (Class Gold) Főtanúsítvány — CA page did not match the local certificate
 
 Per-CA detail with evidence URLs: [ct_volume.md](ct_volume.md).
