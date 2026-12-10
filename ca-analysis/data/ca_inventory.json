@@ -1,6 +1,6 @@
 {
   "schema": "ca-inventory/v1",
-  "generated_at": "2026-12-07T14:29:28+00:00",
+  "generated_at": "2026-12-10T19:05:11+00:00",
   "source": "https://curl.se/ca/cacert.pem",
   "bundle_sha256": "e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12",
   "threshold_bits": 2048,
