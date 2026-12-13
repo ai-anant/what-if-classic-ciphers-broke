@@ -105,7 +105,7 @@
     },
     "3c5f81fea5fab82c64bfa2eaecafcde8e077fc8620a7cae537163df36edbf378": {
       "caid": 778,
-      "checked_at": "2026-12-10T20:55:04+00:00",
+      "checked_at": "2026-12-13T20:41:21+00:00",
       "children": [
         {
           "caid": 12580,
@@ -279,7 +279,7 @@
         },
         {
           "caid": 272211,
-          "expired": 249,
+          "expired": 248,
           "key_algorithm": "EC",
           "key_bits": 256,
           "status": "ok",
@@ -309,18 +309,23 @@
         },
         {
           "caid": 272212,
-          "expired": 520,
+          "expired": 463,
           "key_algorithm": "EC",
           "key_bits": 256,
           "status": "ok",
           "subject": "C=HU, L=Budapest, O=Microsec Ltd., organizationIdentifier=VATHU-23584497, CN=e-Szigno OV TLS CA 2023",
-          "unexpired": 666,
-          "unexpired_precerts": 693
+          "unexpired": 722,
+          "unexpired_precerts": 749
         },
         {
           "caid": 390052,
-          "status": "error",
-          "subject": "C=HU, L=Budapest, O=Microsec Ltd., organizationIdentifier=VATHU-23584497, CN=e-Szigno OV TLS CA 2025"
+          "expired": 0,
+          "key_algorithm": "EC",
+          "key_bits": 256,
+          "status": "ok",
+          "subject": "C=HU, L=Budapest, O=Microsec Ltd., organizationIdentifier=VATHU-23584497, CN=e-Szigno OV TLS CA 2025",
+          "unexpired": 0,
+          "unexpired_precerts": 0
         },
         {
           "caid": 274856,
@@ -423,16 +428,15 @@
           "unexpired_precerts": 0
         }
       ],
-      "children_failed": 1,
+      "children_failed": 0,
       "children_found": 32,
-      "children_total": 1516,
+      "children_total": 1572,
       "children_truncated": false,
       "common_name": "Microsec e-Szigno Root CA 2009",
+      "error": "CN search failed: HTTP 502",
       "evidence": [
         "https://crt.sh/?CN=Microsec+e-Szigno+Root+CA+2009&output=json",
-        "https://crt.sh/?id=149444539",
-        "https://crt.sh/?id=194998",
-        "https://crt.sh/?id=2370027485",
+        "https://crt.sh/?O=Microsec+Ltd.&output=json",
         "https://crt.sh/?caid=778"
       ],
       "expired_certs": 791,
@@ -447,7 +451,7 @@
       "total_precerts": 0,
       "unexpired_certs": 66,
       "unexpired_precerts": 0,
-      "unexpired_subtree": 1582,
+      "unexpired_subtree": 1638,
       "unexpired_total": 66
     },
     "40f6af0346a99aa1cd1d555a4e9cce62c7f9634603ee406615833dc8c8d00367": {
@@ -582,58 +586,12 @@
       "unexpired_total": 11
     },
     "45140b3247eb9cc8c5b4f0d7b53091f73292089e6e5a63e2749dd3aca9198eda": {
-      "caid": 903,
-      "checked_at": "2026-12-10T20:51:03+00:00",
-      "children": [
-        {
-          "caid": 430540,
-          "expired": 0,
-          "key_algorithm": "RSA",
-          "key_bits": 4096,
-          "status": "ok",
-          "subject": "C=US, O=GoDaddy.com, CN=GoDaddy TLS Root CA - R1",
-          "unexpired": 4,
-          "unexpired_precerts": 0
-        },
-        {
-          "caid": 306622,
-          "expired": 0,
-          "key_algorithm": "RSA",
-          "key_bits": 4096,
-          "status": "ok",
-          "subject": "C=US, O=GoDaddy Inc., CN=GoDaddy Secure Certificate Authority - G5",
-          "unexpired": 0,
-          "unexpired_precerts": 0
-        },
-        {
-          "caid": 904,
-          "expired": 224757750,
-          "key_algorithm": "RSA",
-          "key_bits": 2048,
-          "status": "ok",
-          "subject": "C=US, ST=Arizona, L=Scottsdale, O=\"GoDaddy.com, Inc.\", OU=http://certs.godaddy.com/repository/, CN=Go Daddy Secure Certificate Authority - G2",
-          "unexpired": 1812165,
-          "unexpired_precerts": 4336863
-        },
-        {
-          "caid": 6665,
-          "expired": 0,
-          "key_algorithm": "RSA",
-          "key_bits": 2048,
-          "status": "ok",
-          "subject": "C=US, ST=Arizona, L=Scottsdale, O=\"GoDaddy.com, LLC\", OU=http://certs.godaddy.com/repository/, CN=Go Daddy Secure Code Signing Certificate Authority - G2",
-          "unexpired": 0,
-          "unexpired_precerts": 0
-        },
-        {
-          "caid": 9736,
-          "status": "error",
-          "subject": "C=US, ST=Arizona, L=Scottsdale, O=GoDaddy Inc., CN=Go Daddy Secure Extended Validation Code Signing CA - G2"
-        }
-      ],
-      "children_failed": 1,
-      "children_found": 5,
-      "children_total": 1812169,
+      "caid": 4389,
+      "checked_at": "2026-12-13T20:40:01+00:00",
+      "children": [],
+      "children_failed": 0,
+      "children_found": 0,
+      "children_total": 0,
       "children_truncated": false,
       "common_name": "Go Daddy Root Certificate Authority - G2",
       "evidence": [
@@ -643,9 +601,9 @@
         "https://crt.sh/?id=7875665",
         "https://crt.sh/?id=162879073",
         "https://crt.sh/?id=548406",
-        "https://crt.sh/?caid=903"
+        "https://crt.sh/?caid=4389"
       ],
-      "expired_certs": 2,
+      "expired_certs": 0,
       "expired_precerts": 0,
       "key_algorithm": "RSA",
       "key_bits": 2048,
@@ -653,12 +611,12 @@
       "role": "root",
       "status": "ok",
       "subject": "C=US, ST=Arizona, L=Scottsdale, O=GoDaddy.com, Inc., CN=Go Daddy Root Certificate Authority - G2",
-      "total_certs": 8,
+      "total_certs": 0,
       "total_precerts": 0,
-      "unexpired_certs": 6,
+      "unexpired_certs": 0,
       "unexpired_precerts": 0,
-      "unexpired_subtree": 1812175,
-      "unexpired_total": 6
+      "unexpired_subtree": 0,
+      "unexpired_total": 0
     },
     "46edc3689046d53a453fb3104ab80dcaec658b2660ea1629dd7e867990648716": {
       "caid": 30475,
@@ -723,10 +681,10 @@
     "49e7a442acf0ea6287050054b52564b650e4f49e42e348d6aa38e039e957b1c1": {
       "caid": null,
       "common_name": "D-TRUST Root Class 3 CA 2 2009",
-      "error": "O search failed: HTTP 404",
+      "error": "CA page did not match the local certificate",
       "evidence": [
         "https://crt.sh/?CN=D-TRUST+Root+Class+3+CA+2+2009&output=json",
-        "https://crt.sh/?O=D-Trust+GmbH&output=json"
+        "https://crt.sh/?id=133226"
       ],
       "key_algorithm": "RSA",
       "key_bits": 2048,
@@ -862,17 +820,17 @@
     },
     "5c58468d55f58e497e743982d2b50010b6d165374acf83a7d4a32db768c4408e": {
       "caid": 367,
-      "checked_at": "2026-12-10T19:27:36+00:00",
+      "checked_at": "2026-12-13T19:03:01+00:00",
       "children": [
         {
           "caid": 243304,
-          "expired": 8401,
+          "expired": 8605,
           "key_algorithm": "RSA",
           "key_bits": 2048,
           "status": "ok",
           "subject": "C=CN, O=\"Beijing Xinchacha Credit Management Co., Ltd.\", CN=Xcc Trust DV SSL CA",
-          "unexpired": 2036,
-          "unexpired_precerts": 28290
+          "unexpired": 1909,
+          "unexpired_precerts": 26827
         },
         {
           "caid": 243305,
@@ -886,18 +844,18 @@
         },
         {
           "caid": 376553,
-          "status": "error",
-          "subject": "C=CN, O=\"TrustAsia Technologies, Inc.\", CN=TrustAsia TLS ECC Root CA"
+          "expired": 0,
+          "key_algorithm": "EC",
+          "key_bits": 384,
+          "status": "ok",
+          "subject": "C=CN, O=\"TrustAsia Technologies, Inc.\", CN=TrustAsia TLS ECC Root CA",
+          "unexpired": 18,
+          "unexpired_precerts": 0
         },
         {
           "caid": 376554,
-          "expired": 0,
-          "key_algorithm": "RSA",
-          "key_bits": 4096,
-          "status": "ok",
-          "subject": "C=CN, O=\"TrustAsia Technologies, Inc.\", CN=TrustAsia TLS RSA Root CA",
-          "unexpired": 18,
-          "unexpired_precerts": 0
+          "status": "error",
+          "subject": "C=CN, O=\"TrustAsia Technologies, Inc.\", CN=TrustAsia TLS RSA Root CA"
         },
         {
           "caid": 36110,
@@ -911,8 +869,13 @@
         },
         {
           "caid": 51052,
-          "status": "error",
-          "subject": "C=CN, O=WoSign CA Limited, CN=WoSign Code Signing CA"
+          "expired": 0,
+          "key_algorithm": "RSA",
+          "key_bits": 2048,
+          "status": "ok",
+          "subject": "C=CN, O=WoSign CA Limited, CN=WoSign Code Signing CA",
+          "unexpired": 0,
+          "unexpired_precerts": 0
         },
         {
           "caid": 49857,
@@ -956,13 +919,13 @@
         },
         {
           "caid": 82600,
-          "expired": 4634,
+          "expired": 4626,
           "key_algorithm": "RSA",
           "key_bits": 2048,
           "status": "ok",
           "subject": "C=CN, O=WoTrus CA Limited, CN=WoTrus DV SSL CA",
-          "unexpired": 20,
-          "unexpired_precerts": 225
+          "unexpired": 28,
+          "unexpired_precerts": 251
         },
         {
           "caid": 82855,
@@ -1046,18 +1009,18 @@
         },
         {
           "caid": 18108,
-          "expired": 0,
-          "key_algorithm": "RSA",
-          "key_bits": 2048,
-          "status": "ok",
-          "subject": "C=PL, O=Unizeto Technologies S.A., OU=Certum Certification Authority, CN=Certum Class I CA",
-          "unexpired": 0,
-          "unexpired_precerts": 0
+          "status": "error",
+          "subject": "C=PL, O=Unizeto Technologies S.A., OU=Certum Certification Authority, CN=Certum Class I CA"
         },
         {
           "caid": 1648,
-          "status": "error",
-          "subject": "C=PL, O=Unizeto Technologies S.A., OU=Certum Certification Authority, CN=Certum Class I CA SHA2"
+          "expired": 895,
+          "key_algorithm": "RSA",
+          "key_bits": 2048,
+          "status": "ok",
+          "subject": "C=PL, O=Unizeto Technologies S.A., OU=Certum Certification Authority, CN=Certum Class I CA SHA2",
+          "unexpired": 0,
+          "unexpired_precerts": 0
         },
         {
           "caid": 12539,
@@ -1121,13 +1084,8 @@
         },
         {
           "caid": 51021,
-          "expired": 3,
-          "key_algorithm": "RSA",
-          "key_bits": 2048,
-          "status": "ok",
-          "subject": "C=PL, O=Unizeto Technologies S.A., OU=Certum Certification Authority, CN=Certum Extended Validation Code Signing CA SHA2",
-          "unexpired": 0,
-          "unexpired_precerts": 0
+          "status": "error",
+          "subject": "C=PL, O=Unizeto Technologies S.A., OU=Certum Certification Authority, CN=Certum Extended Validation Code Signing CA SHA2"
         },
         {
           "caid": 1645,
@@ -1171,13 +1129,8 @@
         },
         {
           "caid": 2014,
-          "expired": 8694,
-          "key_algorithm": "RSA",
-          "key_bits": 2048,
-          "status": "ok",
-          "subject": "C=RU, O=Yandex LLC, OU=Yandex Certification Authority, CN=Yandex CA",
-          "unexpired": 0,
-          "unexpired_precerts": 0
+          "status": "error",
+          "subject": "C=RU, O=Yandex LLC, OU=Yandex Certification Authority, CN=Yandex CA"
         },
         {
           "caid": 184462,
@@ -1191,13 +1144,8 @@
         },
         {
           "caid": 265409,
-          "expired": 0,
-          "key_algorithm": "RSA",
-          "key_bits": 2048,
-          "status": "ok",
-          "subject": "C=US, O=\"Root Networks, LLC\", CN=Root Networks CA",
-          "unexpired": 0,
-          "unexpired_precerts": 0
+          "status": "error",
+          "subject": "C=US, O=\"Root Networks, LLC\", CN=Root Networks CA"
         },
         {
           "caid": 51081,
@@ -1220,9 +1168,9 @@
           "unexpired_precerts": 0
         }
       ],
-      "children_failed": 3,
+      "children_failed": 5,
       "children_found": 37,
-      "children_total": 3184,
+      "children_total": 3065,
       "children_truncated": false,
       "common_name": "Certum Trusted Network CA",
       "error": "CN search failed: HTTP 502",
@@ -1243,22 +1191,188 @@
       "total_precerts": 0,
       "unexpired_certs": 36,
       "unexpired_precerts": 0,
-      "unexpired_subtree": 3220,
+      "unexpired_subtree": 3101,
       "unexpired_total": 36
     },
     "6b9c08e86eb0f767cfad65cd98b62149e5494a67f5845e7bd1ed019f27b86bd6": {
-      "caid": null,
+      "caid": 14559,
+      "checked_at": "2026-12-13T20:52:36+00:00",
+      "children": [
+        {
+          "caid": 268434,
+          "expired": 0,
+          "key_algorithm": "EC",
+          "key_bits": 384,
+          "status": "ok",
+          "subject": "C=CH, O=OISTE Foundation, CN=OISTE Client Root ECC G1",
+          "unexpired": 2,
+          "unexpired_precerts": 0
+        },
+        {
+          "caid": 268435,
+          "expired": 0,
+          "key_algorithm": "RSA",
+          "key_bits": 4096,
+          "status": "ok",
+          "subject": "C=CH, O=OISTE Foundation, CN=OISTE Client Root RSA G1",
+          "unexpired": 2,
+          "unexpired_precerts": 0
+        },
+        {
+          "caid": 268438,
+          "expired": 0,
+          "key_algorithm": "EC",
+          "key_bits": 384,
+          "status": "ok",
+          "subject": "C=CH, O=OISTE Foundation, CN=OISTE Server Root ECC G1",
+          "unexpired": 4,
+          "unexpired_precerts": 0
+        },
+        {
+          "caid": 268439,
+          "expired": 0,
+          "key_algorithm": "RSA",
+          "key_bits": 4096,
+          "status": "ok",
+          "subject": "C=CH, O=OISTE Foundation, CN=OISTE Server Root RSA G1",
+          "unexpired": 4,
+          "unexpired_precerts": 0
+        },
+        {
+          "caid": 413259,
+          "expired": 0,
+          "key_algorithm": "EC",
+          "key_bits": 256,
+          "status": "ok",
+          "subject": "C=CH, O=TuringSign Global SA, CN=TuringSign ECC Secure CA 2",
+          "unexpired": 4,
+          "unexpired_precerts": 4
+        },
+        {
+          "caid": 413257,
+          "expired": 621,
+          "key_algorithm": "RSA",
+          "key_bits": 4096,
+          "status": "ok",
+          "subject": "C=CH, O=TuringSign Global SA, CN=TuringSign RSA Secure CA 2",
+          "unexpired": 849,
+          "unexpired_precerts": 3550
+        },
+        {
+          "caid": 126738,
+          "expired": 0,
+          "key_algorithm": "RSA",
+          "key_bits": 2048,
+          "status": "ok",
+          "subject": "C=CH, O=WISeKey, CN=WISeKey CertifyID Personal GB CA 1",
+          "unexpired": 0,
+          "unexpired_precerts": 0
+        },
+        {
+          "caid": 126740,
+          "expired": 0,
+          "key_algorithm": "RSA",
+          "key_bits": 2048,
+          "status": "ok",
+          "subject": "C=CH, O=WISeKey, CN=WISeKey CertifyID Personal GB CA 2",
+          "unexpired": 0,
+          "unexpired_precerts": 0
+        },
+        {
+          "caid": 176214,
+          "expired": 0,
+          "key_algorithm": "RSA",
+          "key_bits": 2048,
+          "status": "ok",
+          "subject": "C=CH, O=WISeKey, CN=WISeKey CertifyID Personal GB CA 3",
+          "unexpired": 0,
+          "unexpired_precerts": 0
+        },
+        {
+          "caid": 176213,
+          "expired": 0,
+          "key_algorithm": "RSA",
+          "key_bits": 2048,
+          "status": "ok",
+          "subject": "C=CH, O=WISeKey, CN=WISeKey CertifyID Personal GB CA 4",
+          "unexpired": 0,
+          "unexpired_precerts": 0
+        },
+        {
+          "caid": 14560,
+          "expired": 1,
+          "key_algorithm": "RSA",
+          "key_bits": 2048,
+          "status": "ok",
+          "subject": "C=CH, O=WISeKey, CN=WISeKey CertifyID Policy GB CA 1",
+          "unexpired": 4,
+          "unexpired_precerts": 0
+        },
+        {
+          "caid": 124836,
+          "expired": 96,
+          "key_algorithm": "RSA",
+          "key_bits": 2048,
+          "status": "ok",
+          "subject": "C=CH, O=WISeKey, CN=WISeKey CertifyID SSL GB CA 1",
+          "unexpired": 0,
+          "unexpired_precerts": 0
+        },
+        {
+          "caid": 176008,
+          "expired": 1894,
+          "key_algorithm": "RSA",
+          "key_bits": 2048,
+          "status": "ok",
+          "subject": "C=CH, O=WISeKey, CN=WISeKey CertifyID SSL GB CA 2",
+          "unexpired": 159,
+          "unexpired_precerts": 1342
+        },
+        {
+          "caid": 212761,
+          "expired": 4,
+          "key_algorithm": "EC",
+          "key_bits": 256,
+          "status": "ok",
+          "subject": "C=DE, O=Turing Crypto GmbH, CN=TuringSign ECC Secure CA",
+          "unexpired": 0,
+          "unexpired_precerts": 0
+        },
+        {
+          "caid": 212762,
+          "expired": 0,
+          "key_algorithm": "RSA",
+          "key_bits": 4096,
+          "status": "ok",
+          "subject": "C=DE, O=Turing Crypto GmbH, CN=TuringSign RSA Secure CA",
+          "unexpired": 0,
+          "unexpired_precerts": 0
+        }
+      ],
+      "children_failed": 0,
+      "children_found": 15,
+      "children_total": 1028,
+      "children_truncated": false,
       "common_name": "OISTE WISeKey Global Root GB CA",
-      "error": "CA page did not match the local certificate",
       "evidence": [
         "https://crt.sh/?CN=OISTE+WISeKey+Global+Root+GB+CA&output=json",
-        "https://crt.sh/?id=12730783"
+        "https://crt.sh/?id=12730783",
+        "https://crt.sh/?caid=14559"
       ],
+      "expired_certs": 5,
+      "expired_precerts": 0,
       "key_algorithm": "RSA",
       "key_bits": 2048,
+      "matched_subject": "OISTE WISeKey Global Root GB CA",
       "role": "root",
-      "status": "unresolved",
-      "subject": "C=CH, O=WISeKey, OU=OISTE Foundation Endorsed, CN=OISTE WISeKey Global Root GB CA"
+      "status": "ok",
+      "subject": "C=CH, O=WISeKey, OU=OISTE Foundation Endorsed, CN=OISTE WISeKey Global Root GB CA",
+      "total_certs": 19,
+      "total_precerts": 0,
+      "unexpired_certs": 14,
+      "unexpired_precerts": 0,
+      "unexpired_subtree": 1042,
+      "unexpired_total": 14
     },
     "6c61dac3a2def031506be036d2a6fe401994fbd13df9c8d466599274c446ec98": {
       "caid": null,
@@ -1276,7 +1390,7 @@
     },
     "7d05ebb682339f8c9451ee094eebfefa7953a114edb2f44949452fab7d2fc185": {
       "caid": 5651,
-      "checked_at": "2026-12-10T19:51:59+00:00",
+      "checked_at": "2026-12-13T19:26:13+00:00",
       "children": [
         {
           "caid": 189730,
@@ -1300,13 +1414,8 @@
         },
         {
           "caid": 185747,
-          "expired": 0,
-          "key_algorithm": "RSA",
-          "key_bits": 2048,
-          "status": "ok",
-          "subject": "C=AU, O=Fuji Xerox Businessforce Pty. Limited, CN=Fuji Xerox Businessforce CA - G2",
-          "unexpired": 0,
-          "unexpired_precerts": 0
+          "status": "error",
+          "subject": "C=AU, O=Fuji Xerox Businessforce Pty. Limited, CN=Fuji Xerox Businessforce CA - G2"
         },
         {
           "caid": 173143,
@@ -1340,13 +1449,8 @@
         },
         {
           "caid": 305220,
-          "expired": 0,
-          "key_algorithm": "RSA",
-          "key_bits": 4096,
-          "status": "ok",
-          "subject": "C=CH, O=Hitachi Energy Ltd, CN=Hitachi Energy User ID CA",
-          "unexpired": 0,
-          "unexpired_precerts": 0
+          "status": "error",
+          "subject": "C=CH, O=Hitachi Energy Ltd, CN=Hitachi Energy User ID CA"
         },
         {
           "caid": 168242,
@@ -1450,8 +1554,13 @@
         },
         {
           "caid": 128452,
-          "status": "error",
-          "subject": "C=DE, O=Henkel AG & Co. KGaA, OU=Class 2 DigiCert PKI Platform Individual Subscriber CA, CN=Henkel Secure E-mail CA"
+          "expired": 0,
+          "key_algorithm": "RSA",
+          "key_bits": 4096,
+          "status": "ok",
+          "subject": "C=DE, O=Henkel AG & Co. KGaA, OU=Class 2 DigiCert PKI Platform Individual Subscriber CA, CN=Henkel Secure E-mail CA",
+          "unexpired": 0,
+          "unexpired_precerts": 0
         },
         {
           "caid": 128454,
@@ -1475,13 +1584,8 @@
         },
         {
           "caid": 153240,
-          "expired": 0,
-          "key_algorithm": "RSA",
-          "key_bits": 2048,
-          "status": "ok",
-          "subject": "C=DE, O=OSRAM Continental GmbH, OU=Class 2 DigiCert PKI Platform Individual Subscriber CA, CN=OSRAM Continental Secure Email CA",
-          "unexpired": 0,
-          "unexpired_precerts": 0
+          "status": "error",
+          "subject": "C=DE, O=OSRAM Continental GmbH, OU=Class 2 DigiCert PKI Platform Individual Subscriber CA, CN=OSRAM Continental Secure Email CA"
         },
         {
           "caid": 200861,
@@ -1495,13 +1599,8 @@
         },
         {
           "caid": 220898,
-          "expired": 0,
-          "key_algorithm": "RSA",
-          "key_bits": 2048,
-          "status": "ok",
-          "subject": "C=GB, O=British Telecommunications plc, CN=BT Corporate User - Public Trust CA2",
-          "unexpired": 0,
-          "unexpired_precerts": 0
+          "status": "error",
+          "subject": "C=GB, O=British Telecommunications plc, CN=BT Corporate User - Public Trust CA2"
         },
         {
           "caid": 294333,
@@ -1565,13 +1664,8 @@
         },
         {
           "caid": 297950,
-          "expired": 0,
-          "key_algorithm": "RSA",
-          "key_bits": 2048,
-          "status": "ok",
-          "subject": "C=GB, O=LMAX Limited, CN=LMAX Trust Services CA R3",
-          "unexpired": 0,
-          "unexpired_precerts": 0
+          "status": "error",
+          "subject": "C=GB, O=LMAX Limited, CN=LMAX Trust Services CA R3"
         },
         {
           "caid": 215687,
@@ -1585,13 +1679,8 @@
         },
         {
           "caid": 203275,
-          "expired": 0,
-          "key_algorithm": "RSA",
-          "key_bits": 2048,
-          "status": "ok",
-          "subject": "C=GR, O=Adacom S.A., CN=Adacom S.A. Class 1 - Public Trust CA",
-          "unexpired": 0,
-          "unexpired_precerts": 0
+          "status": "error",
+          "subject": "C=GR, O=Adacom S.A., CN=Adacom S.A. Class 1 - Public Trust CA"
         },
         {
           "caid": 297949,
@@ -1605,23 +1694,13 @@
         },
         {
           "caid": 391374,
-          "expired": 0,
-          "key_algorithm": "RSA",
-          "key_bits": 4096,
-          "status": "ok",
-          "subject": "C=GR, O=Adacom S.A., CN=Adacom S.A. Class 1 - Public Trust CA G4",
-          "unexpired": 0,
-          "unexpired_precerts": 0
+          "status": "error",
+          "subject": "C=GR, O=Adacom S.A., CN=Adacom S.A. Class 1 - Public Trust CA G4"
         },
         {
           "caid": 203281,
-          "expired": 0,
-          "key_algorithm": "RSA",
-          "key_bits": 2048,
-          "status": "ok",
-          "subject": "C=GR, O=Adacom S.A., CN=Adacom S.A. Class 2 - Public Trust CA",
-          "unexpired": 0,
-          "unexpired_precerts": 0
+          "status": "error",
+          "subject": "C=GR, O=Adacom S.A., CN=Adacom S.A. Class 2 - Public Trust CA"
         },
         {
           "caid": 297947,
@@ -1645,13 +1724,8 @@
         },
         {
           "caid": 272279,
-          "expired": 0,
-          "key_algorithm": "RSA",
-          "key_bits": 4096,
-          "status": "ok",
-          "subject": "C=IE, O=DigiCert Ireland Limited, CN=DigiCert Assured G2 EUR SMIME RSA4096 SHA384 2023 CA1",
-          "unexpired": 0,
-          "unexpired_precerts": 0
+          "status": "error",
+          "subject": "C=IE, O=DigiCert Ireland Limited, CN=DigiCert Assured G2 EUR SMIME RSA4096 SHA384 2023 CA1"
         },
         {
           "caid": 265920,
@@ -1674,7 +1748,7 @@
           "unexpired_precerts": 0
         }
       ],
-      "children_failed": 1,
+      "children_failed": 9,
       "children_found": 160,
       "children_total": 0,
       "children_truncated": true,
@@ -1702,7 +1776,7 @@
     },
     "8ecde6884f3d87b1125ba31ac3fcb13d7016de7f57cc904fe1cb97c6ae98196e": {
       "caid": 9323,
-      "checked_at": "2026-12-10T19:09:17+00:00",
+      "checked_at": "2026-12-13T18:46:39+00:00",
       "children": [
         {
           "caid": 393857,
@@ -1716,23 +1790,18 @@
         },
         {
           "caid": 246719,
-          "expired": 2462247,
+          "expired": 1972915,
           "key_algorithm": "RSA",
           "key_bits": 2048,
           "status": "ok",
           "subject": "C=US, O=Amazon, CN=Amazon RSA 2048 M01",
-          "unexpired": 6221720,
-          "unexpired_precerts": 59804544
+          "unexpired": 6679938,
+          "unexpired_precerts": 61465995
         },
         {
           "caid": 247115,
-          "expired": 0,
-          "key_algorithm": "RSA",
-          "key_bits": 2048,
-          "status": "ok",
-          "subject": "C=US, O=Amazon, CN=Amazon RSA 2048 M02",
-          "unexpired": 0,
-          "unexpired_precerts": 0
+          "status": "error",
+          "subject": "C=US, O=Amazon, CN=Amazon RSA 2048 M02"
         },
         {
           "caid": 247106,
@@ -1746,23 +1815,23 @@
         },
         {
           "caid": 247119,
-          "expired": 3069591,
+          "expired": 2579502,
           "key_algorithm": "RSA",
           "key_bits": 2048,
           "status": "ok",
           "subject": "C=US, O=Amazon, CN=Amazon RSA 2048 M04",
-          "unexpired": 6213089,
-          "unexpired_precerts": 59761919
+          "unexpired": 6672496,
+          "unexpired_precerts": 61425874
         },
         {
           "caid": 391370,
-          "expired": 325,
+          "expired": 388,
           "key_algorithm": "RSA",
           "key_bits": 2048,
           "status": "ok",
           "subject": "C=US, O=Amazon, CN=Amazon RSA 2048 M05",
-          "unexpired": 307,
-          "unexpired_precerts": 22709
+          "unexpired": 244,
+          "unexpired_precerts": 20930
         },
         {
           "caid": 391371,
@@ -1836,38 +1905,38 @@
         },
         {
           "caid": 439911,
-          "status": "error",
-          "subject": "C=US, O=Amazon, CN=Amazon RSA 2048 S06"
-        },
-        {
-          "caid": 439912,
-          "expired": 13,
+          "expired": 17,
           "key_algorithm": "RSA",
           "key_bits": 2048,
           "status": "ok",
-          "subject": "C=US, O=Amazon, CN=Amazon RSA 2048 S07",
-          "unexpired": 11,
-          "unexpired_precerts": 192651
+          "subject": "C=US, O=Amazon, CN=Amazon RSA 2048 S06",
+          "unexpired": 5,
+          "unexpired_precerts": 192408
+        },
+        {
+          "caid": 439912,
+          "status": "error",
+          "subject": "C=US, O=Amazon, CN=Amazon RSA 2048 S07"
         },
         {
           "caid": 439931,
-          "expired": 24,
+          "expired": 22,
           "key_algorithm": "RSA",
           "key_bits": 2048,
           "status": "ok",
           "subject": "C=US, O=Amazon, CN=Amazon RSA 2048 S08",
-          "unexpired": 9,
-          "unexpired_precerts": 192476
+          "unexpired": 4,
+          "unexpired_precerts": 266579
         },
         {
           "caid": 439926,
-          "expired": 14,
+          "expired": 16,
           "key_algorithm": "RSA",
           "key_bits": 2048,
           "status": "ok",
           "subject": "C=US, O=Amazon, CN=Amazon RSA 2048 S09",
-          "unexpired": 4,
-          "unexpired_precerts": 268824
+          "unexpired": 3,
+          "unexpired_precerts": 198735
         },
         {
           "caid": 439907,
@@ -1876,18 +1945,18 @@
           "key_bits": 2048,
           "status": "ok",
           "subject": "C=US, O=Amazon, CN=Amazon RSA 2048 S10",
-          "unexpired": 5,
-          "unexpired_precerts": 269815
+          "unexpired": 12,
+          "unexpired_precerts": 198184
         },
         {
           "caid": 439908,
-          "expired": 18,
+          "expired": 19,
           "key_algorithm": "RSA",
           "key_bits": 2048,
           "status": "ok",
           "subject": "C=US, O=Amazon, CN=Amazon RSA 2048 S11",
-          "unexpired": 2,
-          "unexpired_precerts": 269685
+          "unexpired": 5,
+          "unexpired_precerts": 198465
         },
         {
           "caid": 440067,
@@ -1906,8 +1975,8 @@
           "key_bits": 2048,
           "status": "ok",
           "subject": "C=US, O=Amazon, CN=Amazon RSA 2048 S13",
-          "unexpired": 6,
-          "unexpired_precerts": 232789
+          "unexpired": 4,
+          "unexpired_precerts": 159540
         },
         {
           "caid": 440038,
@@ -1936,8 +2005,8 @@
           "key_bits": 2048,
           "status": "ok",
           "subject": "C=US, O=Amazon, CN=Amazon RSA 2048 S16",
-          "unexpired": 2,
-          "unexpired_precerts": 221905
+          "unexpired": 1,
+          "unexpired_precerts": 152929
         },
         {
           "caid": 440041,
@@ -1946,8 +2015,8 @@
           "key_bits": 2048,
           "status": "ok",
           "subject": "C=US, O=Amazon, CN=Amazon RSA 2048 S17",
-          "unexpired": 12,
-          "unexpired_precerts": 221708
+          "unexpired": 5,
+          "unexpired_precerts": 153238
         },
         {
           "caid": 440032,
@@ -1986,8 +2055,8 @@
           "key_bits": 2048,
           "status": "ok",
           "subject": "C=US, O=Amazon, CN=Amazon RSA 2048 S21",
-          "unexpired": 69864,
-          "unexpired_precerts": 2369090
+          "unexpired": 63471,
+          "unexpired_precerts": 2039154
         },
         {
           "caid": 440042,
@@ -2006,8 +2075,8 @@
           "key_bits": 2048,
           "status": "ok",
           "subject": "C=US, O=Amazon, CN=Amazon RSA 2048 S23",
-          "unexpired": 43428,
-          "unexpired_precerts": 1299272
+          "unexpired": 49052,
+          "unexpired_precerts": 1618231
         },
         {
           "caid": 440044,
@@ -2026,8 +2095,8 @@
           "key_bits": 2048,
           "status": "ok",
           "subject": "C=US, O=Amazon, CN=Amazon RSA 2048 S25",
-          "unexpired": 55656,
-          "unexpired_precerts": 1608839
+          "unexpired": 49262,
+          "unexpired_precerts": 1284348
         },
         {
           "caid": 10062,
@@ -2045,9 +2114,9 @@
           "subject": "C=US, O=Amazon, OU=Server CA 1B, CN=Amazon"
         }
       ],
-      "children_failed": 2,
+      "children_failed": 3,
       "children_found": 35,
-      "children_total": 12894027,
+      "children_total": 13804414,
       "children_truncated": false,
       "common_name": "Amazon Root CA 1",
       "evidence": [
@@ -2069,12 +2138,12 @@
       "total_precerts": 0,
       "unexpired_certs": 40,
       "unexpired_precerts": 0,
-      "unexpired_subtree": 12894067,
+      "unexpired_subtree": 13804454,
       "unexpired_total": 40
     },
     "91e2f5788d5810eba7ba58737de1548a8ecacd014598bc0b143e041b17052552": {
       "caid": 6068,
-      "checked_at": "2026-12-10T21:27:59+00:00",
+      "checked_at": "2026-12-13T21:03:26+00:00",
       "children": [
         {
           "caid": 161238,
@@ -2168,13 +2237,13 @@
         },
         {
           "caid": 234824,
-          "expired": 577,
+          "expired": 569,
           "key_algorithm": "RSA",
           "key_bits": 4096,
           "status": "ok",
           "subject": "C=DE, O=Deutsche Telekom Security GmbH, CN=Telekom Security DV RSA CA 22",
-          "unexpired": 70,
-          "unexpired_precerts": 2308
+          "unexpired": 76,
+          "unexpired_precerts": 2658
         },
         {
           "caid": 420757,
@@ -2188,23 +2257,23 @@
         },
         {
           "caid": 242557,
-          "expired": 3,
+          "expired": 4,
           "key_algorithm": "RSA",
           "key_bits": 4096,
           "status": "ok",
           "subject": "C=DE, O=Deutsche Telekom Security GmbH, CN=Telekom Security OV RSA CA 22",
-          "unexpired": 8,
-          "unexpired_precerts": 196
+          "unexpired": 11,
+          "unexpired_precerts": 187
         },
         {
           "caid": 245439,
-          "expired": 8751,
+          "expired": 8789,
           "key_algorithm": "RSA",
           "key_bits": 3072,
           "status": "ok",
           "subject": "C=DE, O=Deutsche Telekom Security GmbH, CN=Telekom Security ServerID OV Class 2 CA",
-          "unexpired": 214,
-          "unexpired_precerts": 5704
+          "unexpired": 200,
+          "unexpired_precerts": 5258
         },
         {
           "caid": 397620,
@@ -2248,18 +2317,23 @@
         },
         {
           "caid": 227253,
-          "status": "error",
-          "subject": "C=DE, O=Deutsche Telekom Security GmbH, CN=TeleSec Business TLS-CA 2021"
+          "expired": 0,
+          "key_algorithm": "RSA",
+          "key_bits": 4096,
+          "status": "ok",
+          "subject": "C=DE, O=Deutsche Telekom Security GmbH, CN=TeleSec Business TLS-CA 2021",
+          "unexpired": 0,
+          "unexpired_precerts": 0
         },
         {
           "caid": 242556,
-          "expired": 1613,
+          "expired": 1623,
           "key_algorithm": "RSA",
           "key_bits": 4096,
           "status": "ok",
           "subject": "C=DE, O=Deutsche Telekom Security GmbH, CN=TeleSec Business TLS-CA 2022",
-          "unexpired": 26,
-          "unexpired_precerts": 1541
+          "unexpired": 22,
+          "unexpired_precerts": 1384
         },
         {
           "caid": 227246,
@@ -2352,9 +2426,9 @@
           "unexpired_precerts": 0
         }
       ],
-      "children_failed": 1,
+      "children_failed": 0,
       "children_found": 28,
-      "children_total": 328,
+      "children_total": 319,
       "children_truncated": false,
       "common_name": "T-TeleSec GlobalRoot Class 2",
       "evidence": [
@@ -2376,12 +2450,12 @@
       "total_precerts": 0,
       "unexpired_certs": 26,
       "unexpired_precerts": 0,
-      "unexpired_subtree": 354,
+      "unexpired_subtree": 345,
       "unexpired_total": 26
     },
     "a1339d33281a0b56e557d3d32b1ce7f9367eb094bd5fa72a7e5004c8ded7cafe": {
       "caid": 14976,
-      "checked_at": "2026-12-10T21:11:40+00:00",
+      "checked_at": "2026-12-13T20:58:55+00:00",
       "children": [
         {
           "caid": 439831,
@@ -2420,13 +2494,8 @@
         },
         {
           "caid": 374883,
-          "expired": 0,
-          "key_algorithm": "RSA",
-          "key_bits": 4096,
-          "status": "ok",
-          "subject": "C=PL, O=Krajowa Izba Rozliczeniowa S.A., CN=SZAFIR Trusted CA5",
-          "unexpired": 0,
-          "unexpired_precerts": 0
+          "status": "error",
+          "subject": "C=PL, O=Krajowa Izba Rozliczeniowa S.A., CN=SZAFIR Trusted CA5"
         },
         {
           "caid": 376548,
@@ -2436,16 +2505,17 @@
           "status": "ok",
           "subject": "C=PL, O=Krajowa Izba Rozliczeniowa S.A., CN=SZAFIR Trusted CA6",
           "unexpired": 2,
-          "unexpired_precerts": 393
+          "unexpired_precerts": 382
         }
       ],
-      "children_failed": 1,
+      "children_failed": 2,
       "children_found": 6,
       "children_total": 2,
       "children_truncated": false,
       "common_name": "SZAFIR ROOT CA2",
       "evidence": [
         "https://crt.sh/?CN=SZAFIR+ROOT+CA2&output=json",
+        "https://crt.sh/?id=12979946",
         "https://crt.sh/?caid=14976"
       ],
       "expired_certs": 3,
@@ -2576,7 +2646,7 @@
     },
     "cb3ccbb76031e5e0138f8dd39a23f9de47ffc35e43c1144cea27d46a5ab1cb5f": {
       "caid": 5885,
-      "checked_at": "2026-12-10T20:13:32+00:00",
+      "checked_at": "2026-12-13T19:50:27+00:00",
       "children": [
         {
           "caid": 360558,
@@ -2605,13 +2675,8 @@
         },
         {
           "caid": 360560,
-          "expired": 0,
-          "key_algorithm": "RSA",
-          "key_bits": 2048,
-          "status": "ok",
-          "subject": "C=AU, O=Verokey, CN=Verokey Verified Business SHA256",
-          "unexpired": 0,
-          "unexpired_precerts": 0
+          "status": "error",
+          "subject": "C=AU, O=Verokey, CN=Verokey Verified Business SHA256"
         },
         {
           "caid": 62130,
@@ -2625,13 +2690,13 @@
         },
         {
           "caid": 439307,
-          "expired": 357,
+          "expired": 286,
           "key_algorithm": "RSA",
           "key_bits": 4096,
           "status": "ok",
           "subject": "C=CN, O=\"Aliyun Computing Co, Ltd.\", CN=Aliyun RSA TLS DV G1",
-          "unexpired": 1001,
-          "unexpired_precerts": 5532
+          "unexpired": 1006,
+          "unexpired_precerts": 5465
         },
         {
           "caid": 439306,
@@ -2675,13 +2740,13 @@
         },
         {
           "caid": 390162,
-          "expired": 295,
+          "expired": 308,
           "key_algorithm": "RSA",
           "key_bits": 4096,
           "status": "ok",
           "subject": "C=CN, O=\"TrustAsia Technologies, Inc.\", CN=TrustAsia TLS Pro RSA CA 2025",
-          "unexpired": 69,
-          "unexpired_precerts": 551
+          "unexpired": 62,
+          "unexpired_precerts": 509
         },
         {
           "caid": 62132,
@@ -2705,8 +2770,13 @@
         },
         {
           "caid": 176212,
-          "status": "error",
-          "subject": "C=DE, O=Legacy Technologies GmbH, CN=Legacy Technologies Intermediate"
+          "expired": 0,
+          "key_algorithm": "RSA",
+          "key_bits": 2048,
+          "status": "ok",
+          "subject": "C=DE, O=Legacy Technologies GmbH, CN=Legacy Technologies Intermediate",
+          "unexpired": 0,
+          "unexpired_precerts": 0
         },
         {
           "caid": 62135,
@@ -2770,18 +2840,23 @@
         },
         {
           "caid": 249038,
-          "status": "error",
-          "subject": "C=IE, O=DigiCert Ireland Limited, CN=DigiCert G2 TLS EU RSA4096 SHA384 2022 CA1"
+          "expired": 15993,
+          "key_algorithm": "RSA",
+          "key_bits": 4096,
+          "status": "ok",
+          "subject": "C=IE, O=DigiCert Ireland Limited, CN=DigiCert G2 TLS EU RSA4096 SHA384 2022 CA1",
+          "unexpired": 8446,
+          "unexpired_precerts": 39875
         },
         {
           "caid": 268171,
-          "expired": 893,
+          "expired": 889,
           "key_algorithm": "RSA",
           "key_bits": 4096,
           "status": "ok",
           "subject": "C=IE, O=DigiCert Ireland Limited, CN=GeoTrust Global G2 TLS EUR RSA4096 SHA384 2023 CA1",
           "unexpired": 57,
-          "unexpired_precerts": 418
+          "unexpired_precerts": 403
         },
         {
           "caid": 203279,
@@ -2825,33 +2900,33 @@
         },
         {
           "caid": 299499,
-          "expired": 14016,
+          "expired": 13016,
           "key_algorithm": "RSA",
           "key_bits": 4096,
           "status": "ok",
           "subject": "C=NL, O=PerfectSSL, CN=PerfectSSL",
-          "unexpired": 14131,
-          "unexpired_precerts": 32346
+          "unexpired": 14389,
+          "unexpired_precerts": 33300
         },
         {
           "caid": 161241,
-          "expired": 1741,
+          "expired": 1707,
           "key_algorithm": "RSA",
           "key_bits": 2048,
           "status": "ok",
           "subject": "C=NL, O=Trust Provider B.V., CN=Trust Provider B.V. TLS RSA EV CA G2",
-          "unexpired": 323,
-          "unexpired_precerts": 1287
+          "unexpired": 345,
+          "unexpired_precerts": 1314
         },
         {
           "caid": 62139,
-          "expired": 65278,
+          "expired": 66005,
           "key_algorithm": "RSA",
           "key_bits": 2048,
           "status": "ok",
           "subject": "C=NL, O=Trust Provider B.V., OU=Domain Validated SSL, CN=Trust Provider B.V. TLS RSA CA G1",
-          "unexpired": 7832,
-          "unexpired_precerts": 26261
+          "unexpired": 7640,
+          "unexpired_precerts": 25029
         },
         {
           "caid": 224878,
@@ -2865,13 +2940,8 @@
         },
         {
           "caid": 225461,
-          "expired": 0,
-          "key_algorithm": "RSA",
-          "key_bits": 4096,
-          "status": "ok",
-          "subject": "C=PT, O=DigitalSign - Certificadora Digital SA, CN=DigitalSign CA - G7",
-          "unexpired": 0,
-          "unexpired_precerts": 0
+          "status": "error",
+          "subject": "C=PT, O=DigitalSign - Certificadora Digital SA, CN=DigitalSign CA - G7"
         },
         {
           "caid": 396146,
@@ -2885,38 +2955,38 @@
         },
         {
           "caid": 110220,
-          "expired": 0,
-          "key_algorithm": "RSA",
-          "key_bits": 2048,
-          "status": "ok",
-          "subject": "C=US, O=Apple Inc., CN=Apple Public Client RSA CA 1 - G1",
-          "unexpired": 0,
-          "unexpired_precerts": 0
+          "status": "error",
+          "subject": "C=US, O=Apple Inc., CN=Apple Public Client RSA CA 1 - G1"
         },
         {
           "caid": 168227,
-          "expired": 2877,
+          "expired": 2990,
           "key_algorithm": "RSA",
           "key_bits": 2048,
           "status": "ok",
           "subject": "C=US, O=Apple Inc., CN=Apple Public EV Server RSA CA 1 - G1",
-          "unexpired": 609,
-          "unexpired_precerts": 1707
+          "unexpired": 502,
+          "unexpired_precerts": 1515
         },
         {
           "caid": 410787,
-          "status": "error",
-          "subject": "C=US, O=Apple Inc., CN=Apple Public EV Server RSA CA 4 - G1"
+          "expired": 41,
+          "key_algorithm": "RSA",
+          "key_bits": 3072,
+          "status": "ok",
+          "subject": "C=US, O=Apple Inc., CN=Apple Public EV Server RSA CA 4 - G1",
+          "unexpired": 21,
+          "unexpired_precerts": 166
         },
         {
           "caid": 110224,
-          "expired": 3328,
+          "expired": 3079,
           "key_algorithm": "RSA",
           "key_bits": 2048,
           "status": "ok",
           "subject": "C=US, O=Apple Inc., CN=Apple Public Server RSA CA 1 - G1",
-          "unexpired": 865,
-          "unexpired_precerts": 5038
+          "unexpired": 964,
+          "unexpired_precerts": 5226
         },
         {
           "caid": 185754,
@@ -2950,18 +3020,18 @@
         },
         {
           "caid": 256728,
-          "expired": 148,
+          "expired": 154,
           "key_algorithm": "RSA",
           "key_bits": 4096,
           "status": "ok",
           "subject": "C=US, O=\"DigiCert, Inc.\", CN=DigiCert Basic EV G2 TLS CN RSA4096 SHA256 2022 CA1",
-          "unexpired": 107,
-          "unexpired_precerts": 194
+          "unexpired": 101,
+          "unexpired_precerts": 188
         }
       ],
       "children_failed": 4,
       "children_found": 89,
-      "children_total": 414315,
+      "children_total": 422854,
       "children_truncated": true,
       "common_name": "DigiCert Global Root G2",
       "evidence": [
@@ -2969,6 +3039,7 @@
         "https://crt.sh/?id=15143066106",
         "https://crt.sh/?id=14971173639",
         "https://crt.sh/?id=11843809273",
+        "https://crt.sh/?id=10256427336",
         "https://crt.sh/?id=4182524554",
         "https://crt.sh/?caid=5885"
       ],
@@ -2984,12 +3055,12 @@
       "total_precerts": 0,
       "unexpired_certs": 89,
       "unexpired_precerts": 0,
-      "unexpired_subtree": 414404,
+      "unexpired_subtree": 422943,
       "unexpired_total": 89
     },
     "cbb522d7b7f127ad6a0113865bdf1cd4102e7d0759af635a7cf4720dc963c53b": {
       "caid": 874,
-      "checked_at": "2026-12-10T20:37:46+00:00",
+      "checked_at": "2026-12-13T20:11:58+00:00",
       "children": [
         {
           "caid": 1479,
@@ -3063,13 +3134,8 @@
         },
         {
           "caid": 264070,
-          "expired": 5683,
-          "key_algorithm": "RSA",
-          "key_bits": 2048,
-          "status": "ok",
-          "subject": "C=BE, O=GlobalSign nv-sa, CN=GlobalSign Atlas R3 AlphaSSL CA 2023 Q3",
-          "unexpired": 0,
-          "unexpired_precerts": 0
+          "status": "error",
+          "subject": "C=BE, O=GlobalSign nv-sa, CN=GlobalSign Atlas R3 AlphaSSL CA 2023 Q3"
         },
         {
           "caid": 272206,
@@ -3103,13 +3169,8 @@
         },
         {
           "caid": 299388,
-          "expired": 0,
-          "key_algorithm": "RSA",
-          "key_bits": 2048,
-          "status": "ok",
-          "subject": "C=BE, O=GlobalSign nv-sa, CN=GlobalSign Atlas R3 AlphaSSL CA 2024 Q3",
-          "unexpired": 0,
-          "unexpired_precerts": 0
+          "status": "error",
+          "subject": "C=BE, O=GlobalSign nv-sa, CN=GlobalSign Atlas R3 AlphaSSL CA 2024 Q3"
         },
         {
           "caid": 311507,
@@ -3123,18 +3184,18 @@
         },
         {
           "caid": 375278,
-          "status": "error",
-          "subject": "C=BE, O=GlobalSign nv-sa, CN=GlobalSign Atlas R3 AlphaSSL CA 2025 Q1"
-        },
-        {
-          "caid": 392067,
           "expired": 0,
           "key_algorithm": "RSA",
           "key_bits": 2048,
           "status": "ok",
-          "subject": "C=BE, O=GlobalSign nv-sa, CN=GlobalSign Atlas R3 AlphaSSL CA 2025 Q2",
+          "subject": "C=BE, O=GlobalSign nv-sa, CN=GlobalSign Atlas R3 AlphaSSL CA 2025 Q1",
           "unexpired": 0,
           "unexpired_precerts": 0
+        },
+        {
+          "caid": 392067,
+          "status": "error",
+          "subject": "C=BE, O=GlobalSign nv-sa, CN=GlobalSign Atlas R3 AlphaSSL CA 2025 Q2"
         },
         {
           "caid": 405761,
@@ -3148,33 +3209,23 @@
         },
         {
           "caid": 422997,
-          "expired": 1841,
-          "key_algorithm": "RSA",
-          "key_bits": 2048,
-          "status": "ok",
-          "subject": "C=BE, O=GlobalSign nv-sa, CN=GlobalSign Atlas R3 AlphaSSL CA 2025 Q4",
-          "unexpired": 16967,
-          "unexpired_precerts": 41255
+          "status": "error",
+          "subject": "C=BE, O=GlobalSign nv-sa, CN=GlobalSign Atlas R3 AlphaSSL CA 2025 Q4"
         },
         {
           "caid": 436901,
-          "expired": 3116,
-          "key_algorithm": "RSA",
-          "key_bits": 2048,
-          "status": "ok",
-          "subject": "C=BE, O=GlobalSign nv-sa, CN=GlobalSign Atlas R3 AlphaSSL CA 2026 Q1",
-          "unexpired": 15177,
-          "unexpired_precerts": 26027
+          "status": "error",
+          "subject": "C=BE, O=GlobalSign nv-sa, CN=GlobalSign Atlas R3 AlphaSSL CA 2026 Q1"
         },
         {
           "caid": 439348,
-          "expired": 9,
+          "expired": 433,
           "key_algorithm": "RSA",
           "key_bits": 2048,
           "status": "ok",
           "subject": "C=BE, O=GlobalSign nv-sa, CN=GlobalSign Atlas R3 AlphaSSL CA 2026 Q2",
-          "unexpired": 19198,
-          "unexpired_precerts": 38485
+          "unexpired": 18782,
+          "unexpired_precerts": 37994
         },
         {
           "caid": 439902,
@@ -3198,13 +3249,8 @@
         },
         {
           "caid": 212381,
-          "expired": 21,
-          "key_algorithm": "RSA",
-          "key_bits": 2048,
-          "status": "ok",
-          "subject": "C=BE, O=Globalsign nv-sa, CN=GlobalSign Atlas R3 AlphaSSL CA H2 2021",
-          "unexpired": 0,
-          "unexpired_precerts": 0
+          "status": "error",
+          "subject": "C=BE, O=Globalsign nv-sa, CN=GlobalSign Atlas R3 AlphaSSL CA H2 2021"
         },
         {
           "caid": 224214,
@@ -3248,13 +3294,8 @@
         },
         {
           "caid": 250893,
-          "expired": 1,
-          "key_algorithm": "RSA",
-          "key_bits": 2048,
-          "status": "ok",
-          "subject": "C=BE, O=GlobalSign nv-sa, CN=GlobalSign Atlas R3 DV ACME CA 2023 Q1",
-          "unexpired": 0,
-          "unexpired_precerts": 0
+          "status": "error",
+          "subject": "C=BE, O=GlobalSign nv-sa, CN=GlobalSign Atlas R3 DV ACME CA 2023 Q1"
         },
         {
           "caid": 259116,
@@ -3308,13 +3349,8 @@
         },
         {
           "caid": 299389,
-          "expired": 19,
-          "key_algorithm": "RSA",
-          "key_bits": 2048,
-          "status": "ok",
-          "subject": "C=BE, O=GlobalSign nv-sa, CN=GlobalSign Atlas R3 DV ACME CA 2024 Q3",
-          "unexpired": 0,
-          "unexpired_precerts": 0
+          "status": "error",
+          "subject": "C=BE, O=GlobalSign nv-sa, CN=GlobalSign Atlas R3 DV ACME CA 2024 Q3"
         },
         {
           "caid": 311502,
@@ -3387,21 +3423,18 @@
           "unexpired_precerts": 0
         }
       ],
-      "children_failed": 1,
+      "children_failed": 8,
       "children_found": 196,
-      "children_total": 51601,
+      "children_total": 19041,
       "children_truncated": true,
       "common_name": "GlobalSign",
+      "error": "CN search failed: HTTP 502",
       "evidence": [
         "https://crt.sh/?CN=GlobalSign&output=json",
-        "https://crt.sh/?id=1596016276",
-        "https://crt.sh/?id=1596016272",
-        "https://crt.sh/?id=1225556703",
-        "https://crt.sh/?id=970083094",
-        "https://crt.sh/?id=786990278",
+        "https://crt.sh/?OU=GlobalSign+Root+CA+-+R3&output=json",
         "https://crt.sh/?caid=874"
       ],
-      "expired_certs": 124,
+      "expired_certs": 119,
       "expired_precerts": 0,
       "key_algorithm": "RSA",
       "key_bits": 2048,
@@ -3411,24 +3444,90 @@
       "subject": "OU=GlobalSign Root CA - R3, O=GlobalSign, CN=GlobalSign",
       "total_certs": 226,
       "total_precerts": 0,
-      "unexpired_certs": 102,
+      "unexpired_certs": 107,
       "unexpired_precerts": 0,
-      "unexpired_subtree": 51703,
-      "unexpired_total": 102
+      "unexpired_subtree": 19148,
+      "unexpired_total": 107
     },
     "eec5496b988ce98625b934092eec2908bed0b0f316c2d4730c84eaf1f3d34881": {
-      "caid": null,
+      "caid": 915,
+      "checked_at": "2026-12-13T19:23:23+00:00",
+      "children": [
+        {
+          "caid": 48382,
+          "expired": 74,
+          "key_algorithm": "RSA",
+          "key_bits": 2048,
+          "status": "ok",
+          "subject": "C=DE, O=D-Trust GmbH, CN=D-TRUST CA 2-2 EV 2016, organizationIdentifier=NTRDE-HRB74346",
+          "unexpired": 11,
+          "unexpired_precerts": 39
+        },
+        {
+          "caid": 192952,
+          "expired": 0,
+          "key_algorithm": "EC",
+          "key_bits": 384,
+          "status": "ok",
+          "subject": "C=DE, O=D-Trust GmbH, CN=D-TRUST EV Root CA 1 2020",
+          "unexpired": 6,
+          "unexpired_precerts": 0
+        },
+        {
+          "caid": 266682,
+          "expired": 0,
+          "key_algorithm": "RSA",
+          "key_bits": 4096,
+          "status": "ok",
+          "subject": "C=DE, O=D-Trust GmbH, CN=D-TRUST EV Root CA 2 2023",
+          "unexpired": 9,
+          "unexpired_precerts": 0
+        },
+        {
+          "caid": 916,
+          "expired": 3310,
+          "key_algorithm": "RSA",
+          "key_bits": 2048,
+          "status": "ok",
+          "subject": "C=DE, O=D-Trust GmbH, CN=D-TRUST SSL Class 3 CA 1 EV 2009",
+          "unexpired": 374,
+          "unexpired_precerts": 693
+        },
+        {
+          "caid": 168244,
+          "expired": 4,
+          "key_algorithm": "RSA",
+          "key_bits": 4096,
+          "status": "ok",
+          "subject": "C=DE, O=D-Trust GmbH, CN=VR IDENT EV SSL CA 2020",
+          "unexpired": 0,
+          "unexpired_precerts": 0
+        }
+      ],
+      "children_failed": 0,
+      "children_found": 5,
+      "children_total": 400,
+      "children_truncated": false,
       "common_name": "D-TRUST Root Class 3 CA 2 EV 2009",
-      "error": "O search failed: HTTP 502",
       "evidence": [
         "https://crt.sh/?CN=D-TRUST+Root+Class+3+CA+2+EV+2009&output=json",
-        "https://crt.sh/?O=D-Trust+GmbH&output=json"
+        "https://crt.sh/?id=581333",
+        "https://crt.sh/?caid=915"
       ],
+      "expired_certs": 0,
+      "expired_precerts": 0,
       "key_algorithm": "RSA",
       "key_bits": 2048,
+      "matched_subject": "D-TRUST Root Class 3 CA 2 EV 2009",
       "role": "root",
-      "status": "unresolved",
-      "subject": "C=DE, O=D-Trust GmbH, CN=D-TRUST Root Class 3 CA 2 EV 2009"
+      "status": "ok",
+      "subject": "C=DE, O=D-Trust GmbH, CN=D-TRUST Root Class 3 CA 2 EV 2009",
+      "total_certs": 8,
+      "total_precerts": 0,
+      "unexpired_certs": 8,
+      "unexpired_precerts": 0,
+      "unexpired_subtree": 408,
+      "unexpired_total": 8
     },
     "fd73dad31c644ff1b43bef0ccdda96710b9cd9875eca7e31707af3e96d522bbd": {
       "caid": 814,
@@ -3542,7 +3641,7 @@
       "unexpired_total": 7
     }
   },
-  "generated_at": "2026-12-10T21:54:07+00:00",
+  "generated_at": "2026-12-13T21:13:42+00:00",
   "schema": "ct-volume/v1",
   "source_bundle_sha256": "e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12",
   "threshold_bits": 2048
