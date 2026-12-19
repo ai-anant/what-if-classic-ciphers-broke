@@ -1,35 +1,35 @@
 # RSA-2048 dependency surface — measured rows
 
-Generated 2026-12-16 18:05 UTC. Map and reasoning: [surface/SURFACE.md](../surface/SURFACE.md).
+Generated 2026-12-19 12:08 UTC. Map and reasoning: [surface/SURFACE.md](../surface/SURFACE.md).
 
 ## TLS fleet
 
-- domains requested: 300, reachable: 209, failed: 91
-- **144 (68.9%) serve a chain containing RSA≤2048**
-- leaf only: 31 · via intermediate: 107 · via root: 16
-- protocols: {'TLSv1.3': 185, 'TLSv1.2': 24}
+- domains requested: 300, reachable: 210, failed: 90
+- **144 (68.6%) serve a chain containing RSA≤2048**
+- leaf only: 31 · via intermediate: 107 · via root: 17
+- protocols: {'TLSv1.3': 188, 'TLSv1.2': 22}
 
 | domain | weak links | chain |
 |--------|-----------|-------|
 | google.com | intermediate | EC-256 → RSA-2048 → RSA-4096 |
-| facebook.com | intermediate | EC-256 → RSA-2048 |
-| googleapis.com | intermediate | EC-256 → RSA-2048 → RSA-4096 |
-| youtube.com | intermediate | EC-256 → RSA-2048 → RSA-4096 |
 | fbcdn.net | leaf, intermediate | RSA-2048 → RSA-2048 |
-| gstatic.com | intermediate | EC-256 → RSA-2048 → RSA-4096 |
-| instagram.com | intermediate | EC-256 → RSA-2048 |
+| googleapis.com | intermediate | EC-256 → RSA-2048 → RSA-4096 |
+| facebook.com | intermediate | EC-256 → RSA-2048 |
+| youtube.com | intermediate | EC-256 → RSA-2048 → RSA-4096 |
 | microsoft.com | leaf, root | RSA-2048 → RSA-4096 → RSA-4096 → RSA-2048 |
 | amazonaws.com | leaf, intermediate, intermediate | RSA-2048 → RSA-2048 → RSA-2048 |
-| twitter.com | leaf, intermediate | RSA-2048 → RSA-2048 → RSA-4096 |
+| gstatic.com | intermediate | EC-256 → RSA-2048 → RSA-4096 |
+| instagram.com | intermediate | EC-256 → RSA-2048 |
 | linkedin.com | leaf, intermediate, root | RSA-2048 → RSA-2048 → RSA-2048 |
-| appsflyersdk.com | leaf, intermediate, intermediate | RSA-2048 → RSA-2048 → RSA-2048 |
 | azure.com | leaf | RSA-2048 → RSA-4096 → RSA-4096 |
-| googlevideo.com | leaf, intermediate | RSA-2048 → RSA-2048 → RSA-4096 |
+| twitter.com | leaf, intermediate | RSA-2048 → RSA-2048 → RSA-4096 |
+| appsflyersdk.com | leaf, intermediate, intermediate | RSA-2048 → RSA-2048 → RSA-2048 |
 | googletagmanager.com | intermediate | EC-256 → RSA-2048 → RSA-4096 |
+| googlevideo.com | leaf, intermediate | RSA-2048 → RSA-2048 → RSA-4096 |
 
 ## DNSSEC
 
-- zones measured: 23, signed with RSA: 12, **affected (RSA≤2048 or SHA-1): 12**
+- zones measured: 23, signed with RSA: 13, **affected (RSA≤2048 or SHA-1): 13**
 
 | zone | keys | severity |
 |------|------|----------|
@@ -48,7 +48,7 @@ Generated 2026-12-16 18:05 UTC. Map and reasoning: [surface/SURFACE.md](../surfa
 | eu | ZSK RSASHA256-1024, ZSK RSASHA256-1024, KSK RSASHA256-2048 | high |
 | se | ZSK RSASHA256-2048, KSK RSASHA256-2048 | high |
 | ch | ZSK ECDSAP256SHA256-256, ZSK ECDSAP256SHA256-256, KSK ECDSAP256SHA256-256, KSK ECDSAP256SHA256-256 | ok |
-| pl | — | medium |
+| pl | ZSK RSASHA256-2048, KSK RSASHA256-4096 | high |
 | jp | ZSK RSASHA256-1024, ZSK RSASHA256-1024, KSK RSASHA256-2048 | high |
 | au | ZSK RSASHA256-2048, ZSK RSASHA256-2048, KSK RSASHA256-2048 | high |
 | ca | ZSK ECDSAP256SHA256-256, KSK ECDSAP256SHA256-256 | ok |
