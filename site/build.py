@@ -28,7 +28,7 @@ import markdown
 ROOT = Path(__file__).resolve().parent.parent
 NAV = [("index.html", "Overview"), ("hypothesis.html", "Hypothesis"),
        ("ca.html", "CAs"), ("p256.html", "P-256"), ("surface.html", "Surface"),
-       ("check.html", "Check"), ("guidance.html", "Guidance"), ("references.html", "References"),
+       ("check.html", "Check"), ("guidance.html", "Guidance"), ("references.html", "References"), ("resources.html", "Resources"),
        ("tools.html", "Tools"), ("hygiene.html", "Hygiene"), ("method.html", "Method")]
 
 ANALYTICS = '''<!-- Privacy-friendly analytics by Plausible -->
@@ -80,6 +80,8 @@ border:1px solid var(--line);color:var(--dim)}
 border-radius:0 8px 8px 0;color:var(--dim);margin:18px 0}
 footer{border-top:1px solid var(--line);color:var(--dim);font-size:13px;padding:26px 0}
 details{margin:10px 0}summary{cursor:pointer;color:var(--dim)}
+.badges{display:flex;flex-wrap:wrap;gap:4px}
+.badge{vertical-align:middle}
 .cites{padding-left:22px}.cites li{margin-bottom:16px}.cites a{font-weight:600}
 textarea{width:100%;min-height:190px;background:#0e141c;color:var(--fg);border:1px solid var(--line);
 border-radius:10px;padding:14px;font:13px ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical}
@@ -177,6 +179,26 @@ def md(path: Path) -> str:
 
     body = re.sub(r'href="([^"]+)"', rewrite, body)
     return f'<div class="md">{body}</div>'
+
+
+def _badge(label: str, value: str, color: str = "#4c8bf5") -> str:
+    import html as _h
+    lw = int(len(label) * 6.2) + 12
+    vw = int(len(value) * 6.2) + 12
+    w = lw + vw
+    lab = _h.escape(label, True)
+    val = _h.escape(value, True)
+    return (
+        f'<svg class=badge xmlns="http://www.w3.org/2000/svg" width="{w}" height="20" '
+        f'viewBox="0 0 {w} 20" role="img" aria-label="{lab}: {val}">'
+        f'<rect width="{lw}" height="20" rx="3" fill="#2a313c"/>'
+        f'<rect x="{lw - 3}" width="3" height="20" fill="{color}"/>'
+        f'<rect x="{lw}" width="{vw}" height="20" rx="3" fill="{color}"/>'
+        f'<rect x="{lw}" width="4" height="20" fill="{color}"/>'
+        f'<g fill="#ffffff" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">'
+        f'<text x="{lw / 2}" y="14" text-anchor="middle">{lab}</text>'
+        f'<text x="{lw + vw / 2}" y="14" text-anchor="middle">{val}</text></g></svg>'
+    )
 
 
 def build(out: Path, generated: str) -> None:
@@ -522,6 +544,80 @@ we say so.</p>
 {''.join(blocks)}
 """
     (out / "references.html").write_text(page("References", refs_body, "references.html", generated, data_dates))
+
+    # ---------- resources: tools and reference material ----------
+    res = json.loads((ROOT / "site/resources.json").read_text())
+    CATS = {"cbom": "CBOM and inventory tools", "pqc": "PQC libraries and testing",
+            "reference": "Guides and research", "gov": "Regulators"}
+    def _res_row(r):
+        stars = "" if r.get("stars") is None else str(r["stars"])
+        search = " ".join([r["name"], r.get("author", ""), r.get("description", ""), " ".join(r.get("tags", []))]).lower()
+        tags = " ".join("<span class=pill>%s</span>" % html.escape(t) for t in r.get("tags", []))
+        badges = []
+        if r.get("stars") is not None:
+            badges.append(_badge("stars", str(r["stars"]), "#4c8bf5"))
+        if r.get("updated"):
+            badges.append(_badge("updated", r["updated"], "#46a758"))
+        if r.get("license"):
+            badges.append(_badge("licence", r["license"], "#8b5cf6"))
+        if r.get("language"):
+            badges.append(_badge("lang", r["language"], "#64748b"))
+        return ("<tr data-name='%s' data-cat='%s' data-stars='%s' data-updated='%s' data-search='%s'>"
+                "<td><a href='%s'>%s</a><br><span class=hint>%s</span></td>"
+                "<td>%s</td><td>%s</td><td>%s</td><td><div class=badges>%s</div></td></tr>") % (
+            html.escape(r["name"], True), r["category"], stars, r.get("updated", ""),
+            html.escape(search, True), html.escape(r["url"], True), html.escape(r["name"]),
+            html.escape(r.get("author", "")), html.escape(r.get("description", "")),
+            html.escape(CATS.get(r.get("category", ""), r.get("category", ""))),
+            tags, "".join(badges) or '<span class=hint>n/a</span>')
+    rows_by_cat = "".join(_res_row(r) for r in sorted(res, key=lambda x: (x["category"], x["name"].lower())))
+    opts = "".join("<option value='%s'>%s</option>" % (k, v) for k, v in CATS.items())
+    resources_body = f"""
+<h1>Tools and reference material</h1>
+<p class=lede>What else exists for finding cryptography, measuring PQC readiness and building a
+cryptographic bill of materials. Metadata was read from the GitHub API and the sites on
+21 December 2026; stars and last update change, the descriptions are ours.</p>
+
+<p class=hint>Open-source tools, one regulator and one research programme. No vendor listings,
+no affiliate links, and no payment from anyone listed.</p>
+
+<h2>What a CBOM tool should tell you</h2>
+<p>A cryptographic inventory has to name the algorithm, the key size and where it is used, and it
+has to be honest about what it could not see. Six discovery methods turn up across CBOM tooling,
+each blind to something the others catch:</p>
+<ul>
+<li><b>Source code</b> analysis (static, per language; misses configuration and build output)</li>
+<li><b>Binaries and packages</b> (compiled artefacts and dependencies; misses dynamic loading)</li>
+<li><b>Network probes</b> (what is offered on the wire; misses keys never used)</li>
+<li><b>Certificate inventories</b> (what is issued and trusted; misses symmetric keys)</li>
+<li><b>Key stores and HSM/KMS exports</b> (what is actually held; misses usage)</li>
+<li><b>Runtime traffic</b> (what is negotiated; misses dormant assets)</li>
+</ul>
+<p>Judging output: schema-valid CycloneDX (1.6 or 1.7), evidence recorded per finding, explicit
+unknowns rather than silence, and a signature you can check. A listing in a tools directory is
+self-declaration, not a test result.</p>
+
+<h2>The tools</h2>
+<div class=row>
+  <input id=res-q type=search placeholder="Search name, description, tag…" style="flex:1;min-width:220px;background:#0e141c;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px 12px">
+  <select id=res-cat style="background:#0e141c;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px">
+    <option value="">All categories</option>{opts}
+  </select>
+  <select id=res-sort style="background:#0e141c;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px">
+    <option value="name">Sort by name</option>
+    <option value="stars">Sort by stars</option>
+    <option value="updated">Sort by last update</option>
+  </select>
+  <span id=res-count class=hint></span>
+</div>
+<table><thead><tr><th>tool</th><th>what it is</th><th>category</th><th>tags</th><th>at a glance</th></tr></thead>
+<tbody id=res-body>{rows_by_cat}</tbody></table>
+<p class=hint>Categories: {', '.join(CATS.values())}.</p>
+"""
+    (out / "resources.html").write_text(page("Tools and reference material", resources_body, "resources.html", generated, data_dates))
+    shutil.copy(ROOT / "site/resources.js", out / "resources.js")
+    (out / "resources.html").write_text(
+        (out / "resources.html").read_text().replace("</body>", '<script src="resources.js"></script></body>'))
 
     # ---------- P-256 deadline ----------
     p256_roots = [c for c in inv.get("cas", []) if "secp256r1" in str(c.get("key_algorithm", ""))]
