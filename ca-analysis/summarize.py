@@ -47,6 +47,7 @@ def main() -> int:
     total_expired = sum(v.get("expired_certs", 0) for v in ok.values())
     truncated = sum(1 for v in ok.values() if v.get("children_truncated"))
     failed_children = sum(v.get("children_failed", 0) for v in ok.values())
+    carried = sum(1 for v in ok.values() if v.get("subtree_carried"))
     counts = inv.get("counts", {})
 
     lines = [
@@ -74,8 +75,10 @@ def main() -> int:
         f"**{total_subtree - total_direct:,}**",
         f"- **Total unexpired certificates reachable through those roots (one level down): {total_subtree:,}**",
         f"- Expired certificates behind the same CAs (excluded): {total_expired:,}",
-        (f"- {failed_children} child CA fetches failed during this pass; those subtrees are floors "
-         f"and are retried within 12 hours." if failed_children else ""),
+        (f"- {failed_children} child CA fetches failed during this pass; "
+         + (f"{carried} CA(s) show their last complete pass instead of a partial one." if carried
+            else "those subtrees are floors and are retried on the next run.")
+         if failed_children else ""),
         "",
         "Roots do not issue end-entity certificates; they issue intermediates, and the",
         "intermediates issue the leaves. The `subtree` column is the number that matters:",

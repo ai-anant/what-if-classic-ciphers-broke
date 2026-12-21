@@ -71,7 +71,7 @@ algorithm of every zone's keys.
 
 **Falsified if.** Either family appears only in expired or unused material.
 
-**Status.** 14,328,896 unexpired certificates sit behind RSA-2048 roots. In a top-300 sample,
+**Status.** {{subtree_total}} unexpired certificates sit behind RSA-2048 roots. In a top-300 sample,
 86 of 191 reachable hosts serve a chain containing an EC key and 115 a chain containing RSA.
 Nine of 23 DNS zones are signed with ECDSA, twelve with RSA.
 
@@ -110,7 +110,7 @@ and is exposed either way.
 | surface | S1: RSA-2048 | S2: 256-bit EC | S3: all classical |
 |---------|--------------|----------------|-------------------|
 | Public TLS chains | breaks RSA chains | breaks EC chains | breaks |
-| CA issuance | 20 of 113 roots | 39 of 113 roots | breaks |
+| CA issuance | 20 of 113 roots | 3 of 113 roots (P-256) | breaks |
 | DNSSEC | 12 of 23 zones | 9 of 23 zones | breaks |
 | OIDC and JWT | 12 of 12 readable issuers | none measured | breaks |
 | DKIM | 19 of 19 records | none measured | breaks |

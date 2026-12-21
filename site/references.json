@@ -145,7 +145,7 @@
  },
  {
   "id": "r17",
-  "group": "Community analysis",
+  "group": "Independent analysis",
   "title": "What to Make of the NSA Advisory",
   "publisher": "Filippo Valsorda",
   "date": "2 Dec 2026",
@@ -154,7 +154,7 @@
  },
  {
   "id": "r18",
-  "group": "Community analysis",
+  "group": "Community inputs",
   "title": "Thread on the practical limits of PQC in tokens and certificates",
   "publisher": "public thread, December 2026",
   "date": "Dec 2026",
@@ -163,7 +163,7 @@
  },
  {
   "id": "r19",
-  "group": "Community analysis",
+  "group": "Community inputs",
   "title": "Thread on post-quantum key exchange and OpenSSH authentication",
   "publisher": "public thread, December 2026",
   "date": "Dec 2026",
@@ -172,7 +172,7 @@
  },
  {
   "id": "r20",
-  "group": "Community analysis",
+  "group": "Community inputs",
   "title": "Thread on running a PQC migration as a programme",
   "publisher": "public thread, December 2026",
   "date": "Dec 2026",
@@ -199,7 +199,7 @@
  },
  {
   "id": "r23",
-  "group": "Community analysis",
+  "group": "Vendor announcements",
   "title": "Keeping HTTPS Connections Safe in Chrome",
   "publisher": "Chrome Security Team, Google",
   "date": "3 Dec 2026",
@@ -208,7 +208,7 @@
  },
  {
   "id": "r24",
-  "group": "Community analysis",
+  "group": "Vendor announcements",
   "title": "Project Quantum Leap: Cloudflare will be fully post-quantum in 2027",
   "publisher": "Cloudflare",
   "date": "3 Dec 2026",
@@ -217,7 +217,7 @@
  },
  {
   "id": "r25",
-  "group": "Community analysis",
+  "group": "Independent analysis",
   "title": "Where else does P-256 live?",
   "publisher": "Unmitigated Risk",
   "date": "4 Dec 2026",
@@ -226,7 +226,7 @@
  },
  {
   "id": "r26",
-  "group": "Community analysis",
+  "group": "Vendor announcements",
   "title": "Post-quantum certificate changes coming to Microsoft Edge",
   "publisher": "Microsoft Edge Team",
   "date": "4 Dec 2026",
@@ -235,7 +235,7 @@
  },
  {
   "id": "r27",
-  "group": "Community analysis",
+  "group": "Vendor announcements",
   "title": "Cryptographic Algorithm Plans and Recommendations",
   "publisher": "Let's Encrypt (Josh Aas)",
   "date": "3 Dec 2026",
@@ -244,7 +244,7 @@
  },
  {
   "id": "r28",
-  "group": "Community analysis",
+  "group": "Vendor announcements",
   "title": "Accelerating our post-quantum transition",
   "publisher": "Mozilla (Dennis Jackson and John Schanck)",
   "date": "3 Dec 2026",
@@ -253,7 +253,7 @@
  },
  {
   "id": "r29",
-  "group": "Community analysis",
+  "group": "Vendor announcements",
   "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
   "publisher": "OpenAI and Anthropic",
   "date": "5 Dec 2026",
@@ -262,7 +262,7 @@
  },
  {
   "id": "r30",
-  "group": "Community analysis",
+  "group": "Vendor announcements",
   "title": "December 2026: Issuing CA Defaults and Cryptographic Updates",
   "publisher": "Google Trust Services",
   "date": "3 Dec 2026",
@@ -271,7 +271,7 @@
  },
  {
   "id": "r31",
-  "group": "Community analysis",
+  "group": "Vendor announcements",
   "title": "Okta's Response to the 2 December Joint Statement on Post-Quantum Cryptography",
   "publisher": "Okta Security",
   "date": "3 Dec 2026",
@@ -280,7 +280,7 @@
  },
  {
   "id": "r32",
-  "group": "Community analysis",
+  "group": "Independent analysis",
   "title": "PQ Atlas: Awesome Post-Quantum Support",
   "publisher": "Alpha Omega Security (community catalogue)",
   "date": "reviewed 5 Dec 2026",

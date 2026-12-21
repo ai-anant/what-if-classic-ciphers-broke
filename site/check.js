@@ -246,6 +246,9 @@
     return ["ok", `${r.alg}${bits ? "-" + bits : ""} — not an RSA dependency`];
   }
 
+  const esc = (v) => String(v === undefined || v === null ? "" : v).replace(/[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
   /* ---- wiring -------------------------------------------------------------- */
   const $ = (id) => document.getElementById(id);
 
@@ -271,27 +274,27 @@
       else throw new Error("could not tell what this is — certificate, JWT, JWKS, SSH key, DKIM or DNSKEY");
       render(result);
     } catch (e) {
-      out.innerHTML = `<p class="sev critical">Parse error: ${e.message}</p>`;
+      out.innerHTML = `<p class="sev critical">Parse error: ${esc(e.message)}</p>`;
     }
   }
 
   function render(r) {
     const out = $("out");
     const [sev, msg] = verdict(r);
-    let html = `<p class="sev ${sev}"><b>${msg}</b></p>
-      <table><tbody><tr><th>format</th><td>${r.kind}</td></tr>`;
-    if (r.alg) html += `<tr><th>algorithm</th><td><code>${r.alg}</code></td></tr>`;
-    if (r.bits) html += `<tr><th>key size</th><td><b>${r.bits}</b> bits</td></tr>`;
-    if (r.curve) html += `<tr><th>curve</th><td><code>${r.curve}</code></td></tr>`;
-    if (r.claims) html += `<tr><th>claims</th><td><code>${JSON.stringify(r.claims)}</code></td></tr>`;
+    let html = `<p class="sev ${esc(sev)}"><b>${esc(msg)}</b></p>
+      <table><tbody><tr><th>format</th><td>${esc(r.kind)}</td></tr>`;
+    if (r.alg) html += `<tr><th>algorithm</th><td><code>${esc(r.alg)}</code></td></tr>`;
+    if (r.bits) html += `<tr><th>key size</th><td><b>${esc(r.bits)}</b> bits</td></tr>`;
+    if (r.curve) html += `<tr><th>curve</th><td><code>${esc(r.curve)}</code></td></tr>`;
+    if (r.claims) html += `<tr><th>claims</th><td><code>${esc(JSON.stringify(r.claims))}</code></td></tr>`;
     html += `</tbody></table>`;
     if (r.keys) {
       html += `<table><thead><tr><th>kid</th><th>kty</th><th>alg</th><th>bits</th></tr></thead><tbody>` +
-        r.keys.map((k) => `<tr><td><code>${k.kid}</code></td><td>${k.kty}</td><td>${k.alg}</td><td>${k.bits}</td></tr>`).join("") +
+        r.keys.map((k) => `<tr><td><code>${esc(k.kid)}</code></td><td>${esc(k.kty)}</td><td>${esc(k.alg)}</td><td>${esc(k.bits)}</td></tr>`).join("") +
         `</tbody></table>`;
     }
     if (r.notes && r.notes.length) {
-      html += `<ul class=notes>` + r.notes.map(([s, m]) => `<li class="sev ${s}">${m}</li>`).join("") + `</ul>`;
+      html += `<ul class=notes>` + r.notes.map(([sev2, m]) => `<li class="sev ${esc(sev2)}">${esc(m)}</li>`).join("") + `</ul>`;
     }
     out.innerHTML = html;
   }

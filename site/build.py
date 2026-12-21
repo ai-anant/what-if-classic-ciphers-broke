@@ -136,8 +136,13 @@ Data captured {data_dates}. Page built {generated}. Sources: curl's bundle, Cert
 </div></footer></body></html>"""
 
 
+SUBS: dict[str, str] = {}
+
+
 def md(path: Path) -> str:
     text = path.read_text() if path.exists() else ""
+    for key, val in SUBS.items():
+        text = text.replace("{{" + key + "}}", val)
     body = markdown.markdown(
         text,
         extensions=["tables", "fenced_code", "sane_lists", "toc"],
@@ -193,6 +198,10 @@ def build(out: Path, generated: str) -> None:
         key=lambda c: ("secp256" not in c["key_algorithm"], c["subject"]),
     )
     ec_cas = sum(1 for c in inv.get("cas", []) if str(c.get("key_algorithm", "")).startswith("EC"))
+    p256_cas = sum(1 for c in inv.get("cas", []) if "secp256r1" in str(c.get("key_algorithm", "")))
+    p384_cas = sum(1 for c in inv.get("cas", []) if "secp384r1" in str(c.get("key_algorithm", "")))
+    p521_cas = sum(1 for c in inv.get("cas", []) if "secp521r1" in str(c.get("key_algorithm", "")))
+    carried = [v for v in ok if v.get("subtree_from")]
     ec_zone_names = [z["zone"] for z in dns.get("zones", [])
                      if any("ECDSA" in k["algorithm"] or "ED25519" in k["algorithm"] for k in z["keys"])]
     rsa_zone_names = [z["zone"] for z in dns.get("zones", [])
@@ -200,6 +209,8 @@ def build(out: Path, generated: str) -> None:
     fleet_ok = [r for r in tls.get("results", []) if r.get("status") == "ok"]
     ec_chain_hosts = [r for r in fleet_ok
                       if any(str(c.get("key", "")).startswith(("EC-", "Ed")) for c in r.get("chain", []))]
+    p256_chain_hosts = [r for r in fleet_ok
+                        if any(str(c.get("key", "")).startswith("EC-256") for c in r.get("chain", []))]
     rsa_chain_hosts = [r for r in fleet_ok
                        if any(str(c.get("key", "")).startswith("RSA-") for c in r.get("chain", []))]
 
@@ -210,6 +221,14 @@ def build(out: Path, generated: str) -> None:
     stamps.discard("")
     dates = sorted(stamps)
     data_dates = (" and ".join(dates) if len(dates) <= 2 else ", ".join(dates)) if dates else "unknown"
+
+    SUBS.update({
+        "subtree_total": fmt(subtree),
+        "measured_roots": str(len(ok)),
+        "p256_cas": str(p256_cas),
+        "p384_cas": str(p384_cas),
+        "p521_cas": str(p521_cas),
+    })
 
     out.mkdir(parents=True, exist_ok=True)
     (out / "style.css").write_text(CSS)
@@ -266,12 +285,12 @@ identity providers do not sign with PQC. Those limits are set out in
 listed them, and the surfaces with no upgrade path at all are dated and listed separately.</p>
 
 <div class="grid">
-  <div class="card hot"><div class=n>{fmt(subtree)}</div><div class=l>unexpired certificates behind the {len(ok)} measured RSA-2048 roots (scenario 1)</div></div>
+  <div class="card hot"><div class=n>{fmt(subtree)}</div><div class=l>unexpired certificates behind the {len(ok)} measured RSA-2048 roots (scenario 1){("; "+str(len(carried))+" use the last complete pass because a child lookup failed") if carried else ""}</div></div>
   <div class="card"><div class=n>{counts.get('rsa_affected', 0)}/{counts.get('total_unique', 0)}</div><div class=l>trusted CAs on RSA-2048 (scenario 1)</div></div>
-  <div class="card hot"><div class=n>{ec_cas}/{counts.get('total_unique', 0)}</div><div class=l>trusted CAs on elliptic curves (scenario 2)</div></div>
+  <div class="card hot"><div class=n>{p256_cas}/{counts.get('total_unique', 0)}</div><div class=l>trusted CAs on P-256, the scenario 2 curve (another {p384_cas} are P-384 and {p521_cas} P-521)</div></div>
   <div class="card hot"><div class=n>{len(ec_chain_hosts)}/{len(fleet_ok)}</div><div class=l>reachable top-300 hosts with an EC key in the chain (scenario 2)</div></div>
   <div class="card hot"><div class=n>{len(ec_zone_names)}/{dns.get('zones_total', 0)}</div><div class=l>DNSSEC zones signed with ECDSA (scenario 2)</div></div>
-  <div class="card"><div class=n>{oidc.get('issuers_with_rsa2048', 0)}/{oidc.get('issuers_readable', 0)}</div><div class=l>identity providers signing with RSA, none with EC</div></div>
+  <div class="card"><div class=n>{oidc.get('issuers_with_rsa2048', 0)}/{oidc.get('issuers_readable', 0)}</div><div class=l>identity providers sign with RSA, and this many use RSA-2048</div></div>
 </div>
 
 <div class=note>Roots sign intermediates, not leaves. Counting direct issuance alone understates exposure by four orders of magnitude, so the first number walks one level down.</div>
@@ -347,7 +366,7 @@ listed them, and the surfaces with no upgrade path at all are dated and listed s
 <p>These are the scenario 2 roots, listed with the same detail as the RSA ones wherever the data
 exists. Issuance behind them has not been measured with crt.sh, so the table carries identity and
 key facts rather than a certificate count.</p>
-<p>Three of the 39 are P-256: Amazon Root CA 3, GlobalSign ECC Root CA R4 and e-Szigno Root CA.
+<p>Three of the 39 are P-256: Amazon Root CA 3, GlobalSign ECC Root CA R4 and e-Szigno Root CA. The other 36 are P-384 or P-521, which scenario 2 does not reach.
 Chrome stops trusting CA keys on P-256 from 15 March 2027, so those three carry a dated
 consequence the P-384 roots do not. They are flagged in the table.</p>
 <table><thead><tr><th>CA</th><th>curve</th><th>not after</th><th>note</th></tr></thead><tbody>
@@ -408,7 +427,7 @@ consequence the P-384 roots do not. They are flagged in the table.</p>
 <table><thead><tr><th>issuer</th><th>signing keys</th><th>verdict</th></tr></thead><tbody>{oidc_rows}</tbody></table>
 
 <h2>TLS fleet</h2>
-<p>{tls.get('domains_affected', 0)} of {tls.get('domains_probed', 0)} reachable top-300 domains ({tls.get('affected_pct', 0)}%) carry RSA-2048 in the chain: {tls.get('weak_leaf_only', 0)} in the leaf, {tls.get('weak_via_intermediate', 0)} at an intermediate, {tls.get('weak_via_root', 0)} at a root. Under scenario 2 the same sample puts {len(ec_chain_hosts)} of {len(fleet_ok)} hosts at risk through an elliptic-curve key anywhere in the chain.</p>
+<p>{tls.get('domains_affected', 0)} of {tls.get('domains_probed', 0)} reachable top-300 domains ({tls.get('affected_pct', 0)}%) carry RSA-2048 in the chain: {tls.get('weak_leaf_only', 0)} in the leaf, {tls.get('weak_via_intermediate', 0)} at an intermediate, {tls.get('weak_via_root', 0)} at a root. Under scenario 2 the same sample puts {len(p256_chain_hosts)} of {len(fleet_ok)} hosts at risk through a P-256 key in the chain; the {len(ec_chain_hosts) - len(p256_chain_hosts)} that carry only P-384 or P-521 are left alone until scenario 3.</p>
 <p class=pill>requested {tls.get('domains_requested', 0)} · unreachable {tls.get('domains_failed', 0)}</p>
 <p><a href="https://github.com/ai-anant/what-if-classic-ciphers-broke/blob/main/reports/surface.md">Every domain</a></p>
 
@@ -540,9 +559,14 @@ or: 257 3 8 AwEAAaz/tAm8…   (a DNSKEY rdata line)"></textarea>
     js_bytes = (ROOT / "site/check.js").read_bytes()
     js_name = f"check.{hashlib.sha256(js_bytes).hexdigest()[:10]}.js"
     (out / js_name).write_bytes(js_bytes)
-    (out / "check.html").write_text(
-        (out / "check.html").read_text().replace("</body>", f'<script src="{js_name}"></script></body>')
-    )
+    check_html = (out / "check.html").read_text()
+    check_html = check_html.replace(ANALYTICS, "")  # never load analytics on a page that parses tokens
+    csp = ('<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; '
+           "script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; "
+           "base-uri 'none'; form-action 'none'\">")
+    check_html = check_html.replace("<head>", "<head>" + csp, 1)
+    check_html = check_html.replace("</body>", f'<script src="{js_name}"></script></body>')
+    (out / "check.html").write_text(check_html)
 
     # ---------- gate: no absolute-root links ----------
     bad = []

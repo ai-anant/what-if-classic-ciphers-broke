@@ -20,7 +20,7 @@ dependence, no measurement yet; **clear** = not RSA-dependent.
 What breaks: a forged intermediate or root mints trusted certificates for any name.
 
 - 20 of 118 CAs in curl's bundle are RSA-2048.
-- 14,328,896 unexpired certificates are reachable through those roots one level down
+- {{subtree_total}} unexpired certificates are reachable through those roots one level down
   (see [`reports/summary.md`](../reports/summary.md)).
 - Endpoint sample (top 300 Tranco domains, 193 reachable from this network):
   **114 (59.1%) serve a chain containing an RSA-2048 certificate**: 29 in the leaf,

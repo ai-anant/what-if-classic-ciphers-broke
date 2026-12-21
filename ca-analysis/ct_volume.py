@@ -442,6 +442,25 @@ def main() -> int:
             "key_bits": ca["key_bits"],
             **res,
         }
+        prev = store["cas"].get(ca["sha256"], {})
+        if entry.get("status") != "ok" and prev.get("status") == "ok":
+            # A transient crt.sh failure is not a finding. Keep the last good record so the
+            # root does not flip to unresolved, and leave its old timestamp so it is retried.
+            entry = dict(prev)
+            entry["last_attempt"] = res.get("error") or res.get("status")
+        if (entry.get("status") == "ok" and entry.get("children_failed", 0) > 0
+                and prev.get("status") == "ok" and not prev.get("subtree_from")
+                and (prev.get("unexpired_subtree") or 0) > (entry.get("unexpired_subtree") or 0)):
+            # A failed child lookup only ever lowers the total. Keep the last complete pass
+            # and mark it, rather than publishing a five-million-certificate drop as news.
+            entry["partial_subtree"] = entry.get("unexpired_subtree")
+            for key in ("children", "children_total", "unexpired_subtree"):
+                if prev.get(key) is not None:
+                    entry[key] = prev[key]
+            entry["subtree_from"] = prev.get("last_complete") or prev.get("checked_at")
+            entry["subtree_carried"] = True
+        elif entry.get("status") == "ok" and not entry.get("children_failed"):
+            entry["last_complete"] = entry.get("checked_at")
         store["cas"][ca["sha256"]] = entry
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(json.dumps(store, indent=2, sort_keys=True) + "\n")

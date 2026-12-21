@@ -316,7 +316,9 @@ anywhere on this site.
 
 The rule this section follows: a claim earns a reference only when it comes from the organisation
 that made the decision, the standards body that wrote the algorithm, or a document with a date and
-an author accountable for it. Everything else lives here.
+an author accountable for it. Everything else lives here. The three threads numbered R18 to R20 are
+the exception that proves it: each is cited for a question it raised, and every number taken from
+them was checked against a primary source before it reached a table.
 
 ## How to prioritise
 
