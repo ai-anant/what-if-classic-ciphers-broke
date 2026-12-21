@@ -155,7 +155,7 @@
   }
 
   function analyseSsh(text) {
-    const m = text.match(/(ssh-rsa|ssh-dss|ssh-ed25519|ecdsa-sha2-nistp(?:256|384|521)|sk-[a-z0-9-]+@openssh\.com)\s+([A-Za-z0-9+/=]+)/);
+    const m = text.match(/(ssh-rsa|ssh-dss|ssh-ed25519|ssh-ed448|ecdsa-sha2-nistp(?:256|384|521)|ssh-mldsa44-ed25519|sk-[a-z0-9-]+@openssh\.com)\s+([A-Za-z0-9+/=]+)/);
     if (!m) throw new Error("not an SSH public key");
     const type = m[1];
     const buf = b64ToBytes(m[2]);
@@ -188,6 +188,9 @@
       if (i > 0) tags[p.slice(0, i).trim().toLowerCase()] = p.slice(i + 1).trim();
     });
     if (!tags.p) throw new Error("no p= tag — the key is revoked");
+    if ((tags.k || "").toLowerCase() === "ed25519")
+      return { kind: "DKIM", alg: "Ed25519", bits: 256, key: null,
+               notes: [["info", `k= ed25519 · h= ${tags.h || "sha256"}`]] };
     const der = b64ToBytes(tags.p);
     const spki = tlv(der, 0);
     const facts = parseSPKI(der, spki);
@@ -224,33 +227,58 @@
   }
 
   /* ---- verdicts ------------------------------------------------------------ */
+  function scenarioVerdict(r) {
+    const up = String(r.alg || "").toUpperCase();
+    const bits = r.bits || 0;
+    // classify by family first; ECDSA contains "DSA", so order matters
+    if (up.includes("ML-DSA") || up.includes("MLDSA") || up.includes("ML-KEM") || up.includes("MLKEM") || up.includes("SLH-DSA"))
+      return ["ok", `${r.alg}: post-quantum, survives S1, S2 and S3`];
+    const isEC = up.includes("ECDSA") || up.startsWith("EC") || up.includes("ED25519") || up.includes("ED448") ||
+      up.includes("X25519") || up.includes("SECP") || /P-?256|P-?384|P-?521|PRIME256V1/.test(up);
+    if (r.kind === "JWT" && !bits) {
+      if (up.startsWith("RS") || up.startsWith("PS")) return ["medium", "RSA signature, size unknown — add the JWKS to place it in S1"];
+      if (up.startsWith("HS")) return ["medium", "symmetric signature — no public-key exposure, but algorithm-confusion risk"];
+      if (up.startsWith("ES")) return ["medium", "ECDSA signature, curve unknown — add the JWKS to place it in S2"];
+      if (up === "EDDSA") return ["info", "EdDSA — Ed25519 is in S2, Ed448 is not; add the JWKS"];
+      return ["info", "see notes"];
+    }
+    if (up.includes("RSA")) {
+      if (bits && bits <= 1024) return ["critical", `RSA-${bits}: factorable today`];
+      if (bits && bits <= 2048) return ["high", `RSA-${bits}: exposed under S1 (RSA-2048) and S3`];
+      if (bits) return ["ok", `RSA-${bits}: survives S1 and S2; exposed under S3`];
+      return ["medium", "RSA, size not determined"];
+    }
+    if (!isEC && (up.includes("DSA") || up === "SSH-DSS")) return ["critical", `${r.alg}: DSA is deprecated and broken today`];
+    if (isEC) {
+      if (/P-?384|P-?521|NISTP384|NISTP521|ED448/.test(up) || bits === 384 || bits === 456 || bits === 521)
+        return ["ok", `${r.alg}: survives S1 and S2; exposed under S3`];
+      if (/P-?256|NISTP256|NISTP256|ED25519|X25519|PRIME256V1/.test(up) || bits === 256)
+        return ["high", `${r.alg}: exposed under S2 (256-bit elliptic curves) and S3`];
+      return ["medium", `${r.alg}: curve not determined`];
+    }
+    return ["ok", `${r.alg}${bits ? "-" + bits : ""}: no classical public-key exposure measured`];
+  }
+
   function verdict(r) {
     if (r.kind === "JWKS") {
       const weak = r.keys.filter((k) => k.kty === "RSA" && k.bits > 0 && k.bits <= 2048);
-      return weak.length
-        ? ["high", `${weak.length} of ${r.keys.length} keys are RSA ≤2048 — forgeable under the hypothesis`]
-        : ["ok", `no RSA ≤2048 key among ${r.keys.length}`];
+      const p256 = r.keys.filter((k) => k.kty === "EC" && k.bits === 256);
+      const bits = [];
+      if (weak.length) bits.push(`${weak.length} RSA ≤2048 in S1`);
+      if (p256.length) bits.push(`${p256.length} P-256 in S2`);
+      if (!bits.length) return ["ok", `no RSA ≤2048 or P-256 key among ${r.keys.length} (PQC keys survive all scenarios)`];
+      return ["high", bits.join("; ") + " — exposed"];
     }
-    if (r.kind === "JWT" && !r.bits) {
-      if (r.alg && (r.alg.startsWith("RS") || r.alg.startsWith("PS"))) return ["medium", "RSA signature, size unknown — add the JWKS"];
-      return ["info", "see notes"];
+    if (r.kind === "X.509 chain") {
+      const ranked = r.chain.map((c, i) => ({ i, v: scenarioVerdict(c) }));
+      const order = { critical: 0, high: 1, medium: 2, info: 3, ok: 4 };
+      ranked.sort((a, b) => order[a.v[0]] - order[b.v[0]]);
+      const worst = ranked[0];
+      const sev = worst.v[0] === "ok" ? "ok" : worst.v[0];
+      return [sev, `certificate ${worst.i + 1} of ${r.chain.length}: ${worst.v[1]}`];
     }
-    const bits = r.bits || 0;
-    if (String(r.alg).includes("RSA") || r.alg === "RSA" || String(r.alg).startsWith("ssh-rsa")) {
-      if (bits && bits <= 1024) return ["critical", `RSA-${bits} — factorable by well-resourced attackers today`];
-      if (bits && bits <= 2048) return ["high", `RSA-${bits} — forgeable if RSA-2048 falls`];
-      if (bits) return ["ok", `RSA-${bits} — survives the hypothesis`];
-      return ["medium", "RSA, size not determined"];
-    }
-    if (String(r.alg).includes("DSA") || String(r.alg) === "DSA") return ["critical", "DSA — deprecated"];
-    return ["ok", `${r.alg}${bits ? "-" + bits : ""} — not an RSA dependency`];
+    return scenarioVerdict(r);
   }
-
-  const esc = (v) => String(v === undefined || v === null ? "" : v).replace(/[&<>"']/g,
-    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-
-  /* ---- wiring -------------------------------------------------------------- */
-  const $ = (id) => document.getElementById(id);
 
   function run() {
     const text = $("input").value.trim();
@@ -260,15 +288,19 @@
       let input = text;
       // Tolerate surrounding prose: pull the first PEM block out of whatever was pasted.
       const pem = input.match(/-----BEGIN CERTIFICATE-----[\s\S]*?-----END CERTIFICATE-----/);
-      if (pem) input = pem[0];
+      if (pem) input = input.slice(input.indexOf(pem[0]));
       else if (input.includes("-----BEGIN CERTIFICATE-----"))
         throw new Error("the PEM block is truncated — paste the whole BEGIN…END block");
 
       let result;
-      if (input.startsWith("-----BEGIN")) result = { kind: "X.509 certificate", ...parseCertificate(input), notes: [] };
+      const blocks = input.match(/-----BEGIN CERTIFICATE-----[\s\S]*?-----END CERTIFICATE-----/g);
+      if (input.startsWith("-----BEGIN") && blocks && blocks.length > 1) {
+        result = { kind: "X.509 chain", chain: blocks.map(parseCertificate), notes: [] };
+      } else if (input.startsWith("-----BEGIN"))
+        result = { kind: "X.509 certificate", ...parseCertificate(input), notes: [] };
       else if (input.startsWith("{")) result = analyseJwks(input);
       else if (/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\./.test(input)) result = analyseJwt(input);
-      else if (/(ssh-rsa|ssh-ed25519|ecdsa-sha2|ssh-dss)\s+[A-Za-z0-9+/=]+/.test(input)) result = analyseSsh(input);
+      else if (/(?:^|\s)(ssh-rsa|ssh-ed25519|ssh-ed448|ecdsa-sha2-nistp(?:256|384|521)|ssh-mldsa44-ed25519|ssh-dss|sk-[a-z0-9-]+@openssh\.com)\s+[A-Za-z0-9+/=]+/.test(input)) result = analyseSsh(input);
       else if (/v=DKIM1|(^|;)\s*p=/.test(input)) result = analyseDkim(input);
       else if (/^\d+\s+\d+\s+\d+\s+[A-Za-z0-9+/=]+/.test(input)) result = analyseDnskey(input);
       else throw new Error("could not tell what this is — certificate, JWT, JWKS, SSH key, DKIM or DNSKEY");
@@ -292,6 +324,14 @@
       html += `<table><thead><tr><th>kid</th><th>kty</th><th>alg</th><th>bits</th></tr></thead><tbody>` +
         r.keys.map((k) => `<tr><td><code>${esc(k.kid)}</code></td><td>${esc(k.kty)}</td><td>${esc(k.alg)}</td><td>${esc(k.bits)}</td></tr>`).join("") +
         `</tbody></table>`;
+    }
+    if (r.chain) {
+      html += `<table><thead><tr><th>#</th><th>algorithm</th><th>curve</th><th>bits</th><th>verdict</th></tr></thead><tbody>` +
+        r.chain.map((c, i) => {
+          const v = scenarioVerdict(c);
+          return `<tr><td>${i + 1}</td><td><code>${esc(c.alg)}</code></td><td>${esc(c.curve || "")}</td>` +
+                 `<td>${esc(c.bits)}</td><td class="sev ${esc(v[0])}">${esc(v[0])}</td></tr>`;
+        }).join("") + `</tbody></table>`;
     }
     if (r.notes && r.notes.length) {
       html += `<ul class=notes>` + r.notes.map(([sev2, m]) => `<li class="sev ${esc(sev2)}">${esc(m)}</li>`).join("") + `</ul>`;

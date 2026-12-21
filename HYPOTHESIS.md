@@ -46,6 +46,22 @@ classical cryptanalysis of at least one widely deployed public-key system.
 That is why this page does not name a broken primitive. The three scenarios are the possible shapes
 of an advance nobody has described, and the measurements say what each shape would reach today.
 
+## What the failure buys
+
+S1 and S2 name which algorithm is forgeable. They do not say what the advance yields, and the
+consequences differ.
+
+| what the advance yields | RSA-2048 impact | 256-bit EC impact | what it changes on this site |
+|-------------------------|-----------------|-------------------|------------------------------|
+| signature forgery only | forged certificates, tokens, SSH logins; previously encrypted data stays safe | same | the subject and code-signing rows; nothing about stored ciphertext |
+| private-key recovery | the above, plus decryption of anything ever encrypted to that key | same | every row, including old backups and recorded sessions |
+| key-agreement recovery only | not a natural RSA break | recorded ECDH sessions decryptable; no identities forged | harvest-now-decrypt-later only; certificate rows unaffected |
+| implementation flaw, not mathematics | one product, one version | one product, one version | out of scope for the scenario tables; this is an ordinary vulnerability |
+
+Where a row in this repository says "forgeable", it assumes a signature forgery. An advance that
+only recovers ECDH shared secrets would expose recorded traffic and no certificate, which is a
+different page of consequences from the one S2 usually implies.
+
 ## H1. Both key families protect most of the trust store
 
 **Claim.** RSA and elliptic-curve keys each dominate a large share of the certificates a client

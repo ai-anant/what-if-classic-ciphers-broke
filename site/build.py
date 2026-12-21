@@ -27,7 +27,7 @@ import markdown
 
 ROOT = Path(__file__).resolve().parent.parent
 NAV = [("index.html", "Overview"), ("hypothesis.html", "Hypothesis"),
-       ("ca.html", "CAs"), ("surface.html", "Surface"),
+       ("ca.html", "CAs"), ("p256.html", "P-256"), ("surface.html", "Surface"),
        ("check.html", "Check"), ("guidance.html", "Guidance"), ("references.html", "References"),
        ("tools.html", "Tools"), ("hygiene.html", "Hygiene"), ("method.html", "Method")]
 
@@ -49,7 +49,8 @@ body{margin:0;background:var(--bg);color:var(--fg);
 font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 a{color:var(--blu);text-decoration:none}a:hover{text-decoration:underline}
 header{border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:24px;padding-right:24px}
+main.wrap{padding-top:44px;padding-bottom:80px}
 header .wrap{display:flex;align-items:center;gap:28px;height:60px;flex-wrap:wrap}
 .brand{font-weight:700;letter-spacing:-.02em}
 .brand span{color:var(--acc)}
@@ -99,11 +100,13 @@ pre code{background:none;padding:0;border:0;color:inherit;font-size:inherit}
 .toc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 20px;margin:18px 0}
 .toc ul{margin:6px 0;padding-left:18px;columns:2;column-gap:32px}
 .toc li{margin:3px 0}
-h2{scroll-margin-top:80px}
+h2,tr[id],:target{scroll-margin-top:92px}
 tr:target td{background:#182331}
 .md h1{font-size:30px}.md h2{margin-top:34px}.md h3{color:var(--fg);text-transform:none;letter-spacing:0}
 .md table{font-size:14px}.md li{margin:4px 0}.md blockquote{color:var(--dim);border-left:3px solid var(--line);margin:0;padding-left:16px}
 @media(max-width:640px){.toc ul{columns:1}h1{font-size:30px}header .wrap{height:auto;padding:12px 24px}
+main.wrap{padding-top:28px;padding-bottom:60px}table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+td,th,code{overflow-wrap:anywhere}
 .wrap{padding:0 16px}table{font-size:13px}th,td{padding:7px 6px}}
 """
 
@@ -211,6 +214,12 @@ def build(out: Path, generated: str) -> None:
                       if any(str(c.get("key", "")).startswith(("EC-", "Ed")) for c in r.get("chain", []))]
     p256_chain_hosts = [r for r in fleet_ok
                         if any(str(c.get("key", "")).startswith("EC-256") for c in r.get("chain", []))]
+    p256_ca_hosts = {}
+    for r in fleet_ok:
+        for c in r.get("chain", []):
+            if c.get("role") in ("intermediate", "root") and str(c.get("key", "")).startswith("EC-256"):
+                p256_ca_hosts.setdefault(r["domain"], c.get("cn") or "")
+                break
     rsa_chain_hosts = [r for r in fleet_ok
                        if any(str(c.get("key", "")).startswith("RSA-") for c in r.get("chain", []))]
 
@@ -252,6 +261,8 @@ def build(out: Path, generated: str) -> None:
 <h1>What breaks if classical public-key cryptography falls</h1>
 <p class=lede>Two key families protect almost everything we do: RSA and elliptic curves. This site counts what each one holds, and what it would cost if either fell.</p>
 
+<p class=hint><a href="start.html">New here? The 60-second version</a> · <a href="p256.html">The P-256 deadline</a> · <a href="about.html">About and corrections</a></p>
+
 <h2>How this started</h2>
 <p>This site was built in the first week of December 2026, in the middle of a fortnight of
 speculation about cryptographic primitives.</p>
@@ -285,7 +296,7 @@ identity providers do not sign with PQC. Those limits are set out in
 listed them, and the surfaces with no upgrade path at all are dated and listed separately.</p>
 
 <div class="grid">
-  <div class="card hot"><div class=n>{fmt(subtree)}</div><div class=l>unexpired certificates behind the {len(ok)} measured RSA-2048 roots (scenario 1){("; "+str(len(carried))+" use the last complete pass because a child lookup failed") if carried else ""}</div></div>
+  <div class="card hot"><div class=n>{fmt(subtree)}</div><div class=l>unexpired certificates behind the {len(ok)} measured RSA-2048 roots (scenario 1); {len(ok) - len(carried)} of {len(ok)} re-measured this pass{(", "+str(len(carried))+" carried from the last complete pass") if carried else ""}</div></div>
   <div class="card"><div class=n>{counts.get('rsa_affected', 0)}/{counts.get('total_unique', 0)}</div><div class=l>trusted CAs on RSA-2048 (scenario 1)</div></div>
   <div class="card hot"><div class=n>{p256_cas}/{counts.get('total_unique', 0)}</div><div class=l>trusted CAs on P-256, the scenario 2 curve (another {p384_cas} are P-384 and {p521_cas} P-521)</div></div>
   <div class="card hot"><div class=n>{len(ec_chain_hosts)}/{len(fleet_ok)}</div><div class=l>reachable top-300 hosts with an EC key in the chain (scenario 2)</div></div>
@@ -448,7 +459,7 @@ reaches that curve.</p>
     (out / "hygiene.html").write_text(page("10-minute hygiene", md(ROOT / "surface/HYGIENE.md"), "hygiene.html", generated, data_dates))
     (out / "guidance.html").write_text(page("What breaks, and what to change", md(ROOT / "surface/GUIDANCE.md"), "guidance.html", generated, data_dates))
     (out / "method.html").write_text(page("Method", md(ROOT / "METHODOLOGY.md"), "method.html", generated, data_dates))
-    (out / "hypothesis.html").write_text(page("Hypothesis", md(ROOT / "HYPOTHESIS.md"), "method.html", generated, data_dates))
+    (out / "hypothesis.html").write_text(page("Hypothesis", md(ROOT / "HYPOTHESIS.md"), "hypothesis.html", generated, data_dates))
 
     tools = [
         ("ca-analysis/ca_inventory.py", "Which CAs in a trust store are RSA ≤2048, and what is the key-size mix?", "python ca_inventory.py --source curl"),
@@ -511,6 +522,133 @@ we say so.</p>
 {''.join(blocks)}
 """
     (out / "references.html").write_text(page("References", refs_body, "references.html", generated, data_dates))
+
+    # ---------- P-256 deadline ----------
+    p256_roots = [c for c in inv.get("cas", []) if "secp256r1" in str(c.get("key_algorithm", ""))]
+    root_rows = "".join(
+        "<tr><td>%s</td><td>%s</td></tr>" % (html.escape(c["common_name"] or c["subject"]), c["not_after"][:10])
+        for c in p256_roots
+    )
+    host_rows = "".join(
+        "<tr><td>%s</td><td>%s</td></tr>" % (html.escape(d), html.escape(cn))
+        for d, cn in sorted(p256_ca_hosts.items())
+    )
+    p256_body = f"""
+<h1>The P-256 deadline</h1>
+<p class=lede>Chrome and Edge stop trusting CA keys on ECDSA P-256 from 15 March 2027. In the
+trust store measured here that is <b>{p256_cas} of {counts.get('total_unique', 0)} roots</b>, and in
+the top-300 sample <b>{len(p256_ca_hosts)} of {len(fleet_ok)} hosts</b> chain to one.</p>
+
+<div class="grid">
+ <div class="card hot"><div class=n>{p256_cas}</div><div class=l>trusted roots on P-256</div></div>
+ <div class="card hot"><div class=n>{len(p256_ca_hosts)}</div><div class=l>sampled hosts with a P-256 CA certificate in the chain</div></div>
+ <div class="card"><div class=n>{len(p256_chain_hosts)}</div><div class=l>sampled hosts with any P-256 key in the chain</div></div>
+ <div class="card"><div class=n>15 Mar 2027</div><div class=l>Chrome and Edge distrust date for P-256 CA keys</div></div>
+</div>
+
+<h2>Deadlines</h2>
+<table><thead><tr><th>who</th><th>what</th><th>date</th><th>status</th></tr></thead><tbody>
+<tr><td>Chrome</td><td>stops trusting CA keys on ECDSA P-256; interstitial for affected sites</td><td>15 Mar 2027</td><td>announced [R23]</td></tr>
+<tr><td>Edge</td><td>same, including WebView2 apps</td><td>15 Mar 2027</td><td>announced [R26]</td></tr>
+<tr><td>Google Trust Services</td><td>ECDSA issuance paused; all P-256 intermediates revoked within 90 days</td><td>by early Mar 2027</td><td>announced [R30]</td></tr>
+<tr><td>Apple</td><td>reported end date for P-256 subscriber signing</td><td>15 Jan 2027</td><td>reported, not verified here</td></tr>
+<tr><td>Mozilla</td><td>reported distrust date for P-256 roots and intermediates</td><td>15 Mar 2027</td><td>reported, not verified here</td></tr>
+<tr><td>Microsoft</td><td>reported date for distrusting P-256 roots</td><td>23 Feb 2027</td><td>reported, not verified here</td></tr>
+</tbody></table>
+
+<h2>The {p256_cas} roots on P-256</h2>
+<table><thead><tr><th>root</th><th>not after</th></tr></thead><tbody>{root_rows}</tbody></table>
+
+<h2>Hosts that chain to a P-256 CA</h2>
+<p>{len(p256_ca_hosts)} of {len(fleet_ok)} reachable top-300 hosts carry a P-256 CA certificate as
+intermediate or root. Any of them still serving such a chain on the date above gets a full-page
+warning unless they replace it.</p>
+<table><thead><tr><th>host</th><th>P-256 CA in the chain</th></tr></thead><tbody>{host_rows}</tbody></table>
+
+<h2>Check your own chain</h2>
+<pre><code>openssl s_client -connect example.com:443 -servername example.com -showcerts &lt;/dev/null 2&gt;/dev/null \
+  | sed -n '/BEGIN CERT/,/END CERT/p' &gt; /tmp/chain.pem
+openssl crl2pkcs7 -nocrl -certfile /tmp/chain.pem \
+  | openssl pkcs7 -print_certs -text -noout | grep -E "Subject:|Public-Key"</code></pre>
+<p>Or paste the chain into the <a href="check.html">Check</a> page, which now reports each
+certificate in a chain against S1 and S2. If any CA certificate is P-256, your certificate needs
+replacing with one whose chain avoids P-256 CAs. P-384 and RSA-3072 or 4096 are the interim.</p>
+"""
+
+    (out / "p256.html").write_text(page("The P-256 deadline", p256_body, "p256.html", generated, data_dates))
+
+    # ---------- newcomers: start and about ----------
+    start_body = """
+<h1>The 60-second version</h1>
+<p class=lede>Three classical public-key primitives could be forgeable: RSA-2048, 256-bit elliptic
+curves, or everything classical. Nobody has published which one, and this site counts what each
+would reach.</p>
+
+<h2>What is actually known</h2>
+<ul>
+<li>OpenAI and Anthropic say researchers found weaknesses in the underlying mathematics of some
+deployed cryptography. They say the post-quantum standards are unaffected and the findings are
+not an immediate threat to the public.</li>
+<li>Mozilla says it understands there has been a substantial advance in classical cryptanalysis of
+at least one widely deployed public-key system, and was not told which.</li>
+<li>Vendors moved within days: Chrome and Edge distrust P-256 CA keys from 15 March 2027, Cloudflare
+is fully post-quantum in 2027, Google Trust Services revokes P-256 intermediates within 90 days,
+and Let's Encrypt aims at ML-DSA certificates in February 2027.</li>
+<li>No factoring or discrete-log result has been published, and no algorithm has been named.</li>
+</ul>
+
+<h2>What you can do this week</h2>
+<ol>
+<li>Check that your TLS and SSH key exchange is hybrid. Instructions are in
+<a href="guidance.html#do-this-first">Do this first</a>.</li>
+<li>Find any P-256 CA in your certificate chains and replace the certificate. See
+<a href="p256.html">the P-256 deadline</a>.</li>
+<li>Inventory what depends on RSA-2048, P-256 and Ed25519. The <a href="tools.html">scripts</a> do
+most of it.</li>
+</ol>
+
+<h2>If you only read one page</h2>
+<p><a href="hypothesis.html">The hypothesis</a> explains the three scenarios and what each would
+falsify. <a href="guidance.html">Guidance</a> has the configuration changes and the dates.</p>
+"""
+    (out / "start.html").write_text(page("The 60-second version", start_body, "start.html", generated, data_dates))
+
+    about_body = f"""
+<h1>About</h1>
+<p class=lede>This site is a measurement, not a prediction. It was built in December 2026 to answer
+one question with numbers: if the classical public-key cryptography we deploy today were forgeable,
+what would break?</p>
+
+<h2>Who</h2>
+<p>Maintained by Anant Shrivastava (<a href="https://github.com/ai-anant">ai-anant</a>). The code,
+data and this site are open source under MIT:
+<a href="https://github.com/ai-anant/what-if-classic-ciphers-broke">what-if-classic-ciphers-broke</a>.</p>
+
+<h2>Corrections</h2>
+<p>Numbers are regenerated from data on every build, so the way to correct one is an issue or a pull
+request against the repository. Corrections that change a published claim are recorded in the
+commit history rather than silently edited.</p>
+
+<h2>What the site is careful about</h2>
+<ul>
+<li>Every figure is dated. Data captured in one pass, page built later, and the footer says both.</li>
+<li>The TLS sample is biased: {tls.get('domains_failed', 0)} of {tls.get('domains_requested', 0)} requested domains
+were unreachable from the measurement network, so percentages are floors.</li>
+<li>A few roots use the last complete pass when a lookup failed; the headline card says how many.</li>
+<li>Threads and commentary are listed as inputs and are not cited as sources.</li>
+<li>Reported dates we could not verify against a primary announcement are labelled as reported.</li>
+</ul>
+
+<h2>Privacy</h2>
+<p>The site uses Plausible analytics: no cookies, no cross-site identifiers. The
+<a href="check.html">Check</a> page parses everything in the browser, sends nothing, carries no
+analytics and sets a content security policy that forbids network requests.</p>
+
+<h2>Licence</h2>
+<p>MIT. The data is in <code>ca-analysis/data</code> and <code>surface/data</code>; reuse it with the
+date and coverage attached.</p>
+"""
+    (out / "about.html").write_text(page("About", about_body, "about.html", generated, data_dates))
 
     # ---------- in-browser checker ----------
     dkim_sample = ""
