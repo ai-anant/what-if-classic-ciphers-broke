@@ -27,10 +27,10 @@ The list below follows a thread by @manicode [[R18]](references.html#r18).
 These are ecosystem constraints rather than missing intent, and they are why this page separates
 what to change now from what has to wait.
 
-**1. PQC-signed JWTs do not fit in cookies.** An ML-DSA-65 signature is 3,309 bytes, which
-becomes 4,412 characters once base64url encoded, before any header or claim is added. A
-signed token with a key id, issuer, subject and expiry passes the 4 KB per-cookie limit in
-browsers.
+**1. PQC-signed JWTs strain cookie limits.** An ML-DSA-65 signature is 3,309 bytes, which
+becomes 4,412 characters once base64url encoded, before any header or claim is added, so a
+typical token passes the 4 KB cookie limit. ML-DSA-44 is smaller at about 3,227 characters and
+a minimal token can still fit. The wall is at ML-DSA-65 and above.
 
 **2. Public CAs do not issue PQC certificates.** No WebPKI CA signs ML-DSA at the time of
 writing, and the CA/Browser Forum work is still in progress. You cannot buy a PQC certificate
@@ -326,7 +326,7 @@ Rank by what an attacker gains, not by how easy the fix is.
 
 | # | surface | if it falls, an attacker can | fix time |
 |---|---------|------------------------------|----------|
-| 1 | DNSSEC root or TLD KSK | sign a delegation for a whole TLD, invisible to TLS | years |
+| 1 | DNSSEC root or TLD KSK | redirect a whole TLD; TLS still validates the real certificate unless the attacker also obtains one | years |
 | 2 | CA root or intermediate | mint trusted certificates for any name | months to years |
 | 3 | OIDC, SAML or JWT signing key | mint tokens for any user | days to weeks |
 | 4 | DKIM key | send mail that passes DMARC as your domain | hours |
@@ -431,7 +431,7 @@ ssl_prefer_server_ciphers off;
 ssl_ciphers 'ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:
              ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:
              ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256';
-ssl_conf_command Groups X25519MLKEM768:X25519:P-256;
+ssl_conf_command Groups X25519MLKEM768:X25519:P-256;   # hybrid first, classical fallback for old clients
 
 ssl_stapling on;
 ssl_stapling_verify on;
@@ -471,8 +471,7 @@ example.com {
 
 ```haproxy
 frontend https
-    bind :443 ssl crt /etc/haproxy/certs/ curves X25519MLKEM768:X25519:P-256
-    bind :443 ssl crt /etc/haproxy/certs/ alpn h2,http/1.1
+    bind :443 ssl crt /etc/haproxy/certs/ alpn h2,http/1.1 curves X25519MLKEM768:X25519:P-256
 ```
 
 ### Envoy
@@ -493,7 +492,7 @@ common_tls_context:
 nginx -t || apachectl configtest || haproxy -c -f /etc/haproxy/haproxy.cfg
 openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/dev/null \
   | grep -E "Protocol|Cipher|Negotiated TLS1.3 group"
-openssl s_client -connect example.com:443 -servername example.com -cipher 'kRSA' </dev/null
+openssl s_client -connect example.com:443 -servername example.com -tls1_2 -cipher 'kRSA' </dev/null
 ```
 
 The last command must fail. If it returns a cipher, static RSA key exchange is still enabled.
@@ -539,7 +538,8 @@ ssl_key                   = </etc/ssl/mail/privkey4096.pem
 ```
 
 ```bash
-opendkim-genkey -b 2048 -s s2 -d example.com -D /etc/dkimkeys
+opendkim-genkey -b 4096 -s s2 -d example.com -D /etc/dkimkeys
+# 4096 where verifiers accept it; 2048 is a baseline improvement over 1024, not an S1 fix
 # publish s2._domainkey.example.com TXT, switch the signer, retire s1 after a week
 ```
 
@@ -567,7 +567,7 @@ never a hard swap.
 dnssec-policy "rsa4096" {
     keys {
         ksk key-directory lifetime unlimited algorithm rsasha256 4096;
-        zsk key-directory lifetime P30D     algorithm rsasha256 2048;
+        zsk key-directory lifetime P30D     algorithm rsasha256 3072;
     };
 };
 zone "example.com" {
@@ -626,6 +626,7 @@ family, and ML-DSA is the only move that helps.
 ALLOWED = {"RS256", "PS256", "ES256", "EdDSA"}
 if header["alg"] not in ALLOWED:
     raise ValueError("unexpected alg")
+# and bind the key to this issuer: kid alone is not a trust decision
 ```
 
 For SAML, reissue the signing certificate and publish both `<KeyDescriptor>` entries during
@@ -722,7 +723,9 @@ that `tpm2_quote` succeeds.
 ## VPN and Wi-Fi
 
 **Change.** Pin the CA in the client profile and prefer ECDSA where both ends support it.
-WireGuard is unaffected by this hypothesis, since it uses Curve25519 and ChaCha20.
+WireGuard is unaffected by scenario 1, since it uses no RSA. Under scenario 2 its X25519
+handshake is in scope, and its optional 32-byte preshared key is the only mitigation the protocol
+offers, which is symmetric strength rather than post-quantum key agreement.
 
 For IPsec, the symmetric hedge is a post-quantum preshared key (RFC 8784) [[R15]](references.html#r15), which mixes a 256-bit
 secret into IKEv2 alongside the classical key exchange. It buys confidentiality against a future

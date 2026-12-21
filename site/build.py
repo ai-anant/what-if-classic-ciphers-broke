@@ -306,7 +306,7 @@ listed them, and the surfaces with no upgrade path at all are dated and listed s
 <h2>What to change</h2>
 <p>Every surface has a fix and a command that proves it.</p>
 <table><thead><tr><th>surface</th><th>if it falls, an attacker can</th><th>first move</th></tr></thead><tbody>
-<tr><td>DNSSEC root or TLD KSK</td><td>sign a delegation for a whole TLD, invisible to TLS</td><td>inventory zone algorithms; plan a rollover</td></tr>
+<tr><td>DNSSEC root or TLD KSK</td><td>redirect a whole TLD; TLS still validates the real certificate unless one is also obtained</td><td>inventory zone algorithms; plan a rollover</td></tr>
 <tr><td>CA root or intermediate</td><td>mint trusted certificates for any name</td><td>inventory chains; reissue on 3072 or 4096</td></tr>
 <tr><td>OIDC or JWT signing key</td><td>mint tokens for any user at every relying party</td><td>rotate the IdP key; pin algorithms</td></tr>
 <tr><td>DKIM key</td><td>send mail that passes DMARC as your domain</td><td>new selector, switch, retire</td></tr>
