@@ -283,6 +283,8 @@
     return scenarioVerdict(r);
   }
 
+  const $ = (id) => document.getElementById(id);
+
   function run() {
     const text = $("input").value.trim();
     const out = $("out");
