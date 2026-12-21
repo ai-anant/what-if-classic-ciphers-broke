@@ -3,6 +3,9 @@
    and the scripts agree. */
 (function () {
   "use strict";
+  const esc = (v) => String(v === undefined || v === null ? "" : v).replace(/[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
 
   const OID = {
     "1.2.840.113549.1.1.1": "RSA",
