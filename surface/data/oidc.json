@@ -1,6 +1,6 @@
 {
   "schema": "oidc-audit/v1",
-  "generated_at": "2026-12-04T00:01:09+00:00",
+  "generated_at": "2026-12-22T13:21:46+00:00",
   "issuers_probed": 18,
   "issuers_readable": 12,
   "issuers_with_rsa2048": 9,
@@ -38,13 +38,6 @@
       "status": "ok",
       "keys": [
         {
-          "kid": "ryBx-65jNoxH4FQH",
-          "kty": "RSA",
-          "alg": null,
-          "use": "sig",
-          "bits": 2048
-        },
-        {
           "kid": "Xqtg30yHerhLh5UO",
           "kty": "RSA",
           "alg": null,
@@ -59,7 +52,28 @@
           "bits": 2048
         },
         {
-          "kid": "OnajO4j25jF_mMcN",
+          "kid": "i65MunI1gao7pz6i",
+          "kty": "RSA",
+          "alg": null,
+          "use": "sig",
+          "bits": 2048
+        },
+        {
+          "kid": "EgDOU3OcVpxY7QWX",
+          "kty": "RSA",
+          "alg": null,
+          "use": "sig",
+          "bits": 2048
+        },
+        {
+          "kid": "L_r3E7strwNcMbho",
+          "kty": "RSA",
+          "alg": null,
+          "use": "sig",
+          "bits": 2048
+        },
+        {
+          "kid": "X9XN3rYgip3X8T4H",
           "kty": "RSA",
           "alg": null,
           "use": "sig",
@@ -67,20 +81,6 @@
         },
         {
           "kid": "wCGk6u8EOXJ9aZ8X",
-          "kty": "RSA",
-          "alg": null,
-          "use": "sig",
-          "bits": 2048
-        },
-        {
-          "kid": "UloAReFhxlC3Gvdv",
-          "kty": "RSA",
-          "alg": null,
-          "use": "sig",
-          "bits": 2048
-        },
-        {
-          "kid": "R5qOXefkAgOfTi4D",
           "kty": "RSA",
           "alg": null,
           "use": "sig",
@@ -100,6 +100,13 @@
       "status": "ok",
       "keys": [
         {
+          "kid": "GNCf4J83Oh",
+          "kty": "RSA",
+          "alg": "RS256",
+          "use": "sig",
+          "bits": 2048
+        },
+        {
           "kid": "8nTlO3M2Bk",
           "kty": "RSA",
           "alg": "RS256",
@@ -108,13 +115,6 @@
         },
         {
           "kid": "nP41CGTvOz",
-          "kty": "RSA",
-          "alg": "RS256",
-          "use": "sig",
-          "bits": 2048
-        },
-        {
-          "kid": "GNCf4J83Oh",
           "kty": "RSA",
           "alg": "RS256",
           "use": "sig",
@@ -215,14 +215,14 @@
           "bits": 4096
         },
         {
-          "kid": "264",
+          "kid": "266",
           "kty": "RSA",
           "alg": "RS256",
           "use": "sig",
           "bits": 4096
         },
         {
-          "kid": "266",
+          "kid": "264",
           "kty": "RSA",
           "alg": "RS256",
           "use": "sig",
@@ -272,14 +272,14 @@
       "status": "ok",
       "keys": [
         {
-          "kid": "60bd7462-927f-45",
+          "kid": "a8963b95-b9b9-4d",
           "kty": "RSA",
           "alg": "RS256",
           "use": "sig",
           "bits": 4096
         },
         {
-          "kid": "a8963b95-b9b9-4d",
+          "kid": "60bd7462-927f-45",
           "kty": "RSA",
           "alg": "RS256",
           "use": "sig",

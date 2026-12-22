@@ -1,6 +1,6 @@
 # RSA-2048 dependency surface — measured rows
 
-Generated 2026-12-19 12:08 UTC. Map and reasoning: [surface/SURFACE.md](../surface/SURFACE.md).
+Generated 2026-12-22 13:22 UTC. Map and reasoning: [surface/SURFACE.md](../surface/SURFACE.md).
 
 ## TLS fleet
 
@@ -11,21 +11,21 @@ Generated 2026-12-19 12:08 UTC. Map and reasoning: [surface/SURFACE.md](../surfa
 
 | domain | weak links | chain |
 |--------|-----------|-------|
+| facebook.com | intermediate | EC-256 → RSA-2048 |
 | google.com | intermediate | EC-256 → RSA-2048 → RSA-4096 |
 | fbcdn.net | leaf, intermediate | RSA-2048 → RSA-2048 |
-| googleapis.com | intermediate | EC-256 → RSA-2048 → RSA-4096 |
-| facebook.com | intermediate | EC-256 → RSA-2048 |
-| youtube.com | intermediate | EC-256 → RSA-2048 → RSA-4096 |
-| microsoft.com | leaf, root | RSA-2048 → RSA-4096 → RSA-4096 → RSA-2048 |
 | amazonaws.com | leaf, intermediate, intermediate | RSA-2048 → RSA-2048 → RSA-2048 |
-| gstatic.com | intermediate | EC-256 → RSA-2048 → RSA-4096 |
+| googleapis.com | intermediate | EC-256 → RSA-2048 → RSA-4096 |
+| microsoft.com | leaf, root | RSA-2048 → RSA-4096 → RSA-4096 → RSA-2048 |
+| youtube.com | intermediate | EC-256 → RSA-2048 → RSA-4096 |
 | instagram.com | intermediate | EC-256 → RSA-2048 |
 | linkedin.com | leaf, intermediate, root | RSA-2048 → RSA-2048 → RSA-2048 |
+| gstatic.com | intermediate | EC-256 → RSA-2048 → RSA-4096 |
 | azure.com | leaf | RSA-2048 → RSA-4096 → RSA-4096 |
 | twitter.com | leaf, intermediate | RSA-2048 → RSA-2048 → RSA-4096 |
 | appsflyersdk.com | leaf, intermediate, intermediate | RSA-2048 → RSA-2048 → RSA-2048 |
-| googletagmanager.com | intermediate | EC-256 → RSA-2048 → RSA-4096 |
 | googlevideo.com | leaf, intermediate | RSA-2048 → RSA-2048 → RSA-4096 |
+| googletagmanager.com | intermediate | EC-256 → RSA-2048 → RSA-4096 |
 
 ## DNSSEC
 
@@ -33,7 +33,7 @@ Generated 2026-12-19 12:08 UTC. Map and reasoning: [surface/SURFACE.md](../surfa
 
 | zone | keys | severity |
 |------|------|----------|
-| . | ZSK RSASHA256-2048, KSK RSASHA256-2048, KSK RSASHA256-2048 | high |
+| . | ZSK RSASHA256-2048, ZSK RSASHA256-2048, KSK RSASHA256-2048, KSK RSASHA256-2048 | high |
 | com | ZSK ECDSAP256SHA256-256, KSK ECDSAP256SHA256-256 | ok |
 | net | ZSK ECDSAP256SHA256-256, KSK ECDSAP256SHA256-256 | ok |
 | org | ZSK RSASHA256-1024, ZSK RSASHA256-1024, KSK RSASHA256-2048, KSK RSASHA256-2048 | high |

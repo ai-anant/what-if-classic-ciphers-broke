@@ -1,14 +1,22 @@
 {
   "schema": "dnssec-audit/v1",
-  "generated_at": "2026-12-03T23:59:17+00:00",
+  "generated_at": "2026-12-22T13:21:10+00:00",
   "threshold_bits": 2048,
   "zones_total": 23,
-  "zones_with_rsa": 12,
-  "zones_affected": 12,
+  "zones_with_rsa": 13,
+  "zones_affected": 13,
   "zones": [
     {
       "zone": ".",
       "keys": [
+        {
+          "flags": 256,
+          "role": "ZSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 2048,
+          "key_tag": null
+        },
         {
           "flags": 256,
           "role": "ZSK",
@@ -35,7 +43,7 @@
         }
       ],
       "severity": "high",
-      "note": "3 RSA-2048 key(s): forgeable if RSA-2048 falls"
+      "note": "4 RSA-2048 key(s): forgeable if RSA-2048 falls"
     },
     {
       "zone": "com",
@@ -304,14 +312,6 @@
           "key_tag": null
         },
         {
-          "flags": 256,
-          "role": "ZSK",
-          "algorithm": "ECDSAP256SHA256",
-          "algorithm_id": 13,
-          "bits": 256,
-          "key_tag": null
-        },
-        {
           "flags": 257,
           "role": "KSK",
           "algorithm": "ECDSAP256SHA256",
@@ -326,14 +326,6 @@
     {
       "zone": "fr",
       "keys": [
-        {
-          "flags": 256,
-          "role": "ZSK",
-          "algorithm": "ECDSAP256SHA256",
-          "algorithm_id": 13,
-          "bits": 256,
-          "key_tag": null
-        },
         {
           "flags": 256,
           "role": "ZSK",
@@ -366,6 +358,14 @@
           "key_tag": null
         },
         {
+          "flags": 256,
+          "role": "ZSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 1024,
+          "key_tag": null
+        },
+        {
           "flags": 257,
           "role": "KSK",
           "algorithm": "RSASHA256",
@@ -375,7 +375,7 @@
         }
       ],
       "severity": "high",
-      "note": "2 RSA-1024 key(s): forgeable if RSA-2048 falls"
+      "note": "3 RSA-1024 key(s): forgeable if RSA-2048 falls"
     },
     {
       "zone": "se",
@@ -426,6 +426,14 @@
           "algorithm_id": 13,
           "bits": 256,
           "key_tag": null
+        },
+        {
+          "flags": 257,
+          "role": "KSK",
+          "algorithm": "ECDSAP256SHA256",
+          "algorithm_id": 13,
+          "bits": 256,
+          "key_tag": null
         }
       ],
       "severity": "ok",
@@ -433,9 +441,26 @@
     },
     {
       "zone": "pl",
-      "keys": [],
-      "severity": "medium",
-      "note": "no DNSKEY returned (zone may be unsigned or the resolver refused DO)"
+      "keys": [
+        {
+          "flags": 256,
+          "role": "ZSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 2048,
+          "key_tag": null
+        },
+        {
+          "flags": 257,
+          "role": "KSK",
+          "algorithm": "RSASHA256",
+          "algorithm_id": 8,
+          "bits": 4096,
+          "key_tag": null
+        }
+      ],
+      "severity": "high",
+      "note": "1 RSA-2048 key(s): forgeable if RSA-2048 falls"
     },
     {
       "zone": "jp",
@@ -502,14 +527,6 @@
     {
       "zone": "ca",
       "keys": [
-        {
-          "flags": 256,
-          "role": "ZSK",
-          "algorithm": "ECDSAP256SHA256",
-          "algorithm_id": 13,
-          "bits": 256,
-          "key_tag": null
-        },
         {
           "flags": 256,
           "role": "ZSK",
