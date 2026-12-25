@@ -1,6 +1,6 @@
 {
   "schema": "dnssec-audit/v1",
-  "generated_at": "2026-12-22T13:21:10+00:00",
+  "generated_at": "2026-12-25T13:34:41+00:00",
   "threshold_bits": 2048,
   "zones_total": 23,
   "zones_with_rsa": 13,
@@ -358,14 +358,6 @@
           "key_tag": null
         },
         {
-          "flags": 256,
-          "role": "ZSK",
-          "algorithm": "RSASHA256",
-          "algorithm_id": 8,
-          "bits": 1024,
-          "key_tag": null
-        },
-        {
           "flags": 257,
           "role": "KSK",
           "algorithm": "RSASHA256",
@@ -375,7 +367,7 @@
         }
       ],
       "severity": "high",
-      "note": "3 RSA-1024 key(s): forgeable if RSA-2048 falls"
+      "note": "2 RSA-1024 key(s): forgeable if RSA-2048 falls"
     },
     {
       "zone": "se",

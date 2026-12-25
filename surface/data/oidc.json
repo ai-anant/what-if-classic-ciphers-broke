@@ -1,6 +1,6 @@
 {
   "schema": "oidc-audit/v1",
-  "generated_at": "2026-12-22T13:21:46+00:00",
+  "generated_at": "2026-12-25T13:35:05+00:00",
   "issuers_probed": 18,
   "issuers_readable": 12,
   "issuers_with_rsa2048": 9,
@@ -73,6 +73,20 @@
           "bits": 2048
         },
         {
+          "kid": "CutS1fTtPd-xRP-u",
+          "kty": "RSA",
+          "alg": null,
+          "use": "sig",
+          "bits": 2048
+        },
+        {
+          "kid": "_7nYY7rn2mL7903S",
+          "kty": "RSA",
+          "alg": null,
+          "use": "sig",
+          "bits": 2048
+        },
+        {
           "kid": "X9XN3rYgip3X8T4H",
           "kty": "RSA",
           "alg": null,
@@ -92,7 +106,7 @@
       ],
       "discovery": true,
       "severity": "high",
-      "note": "7 RSA-2048 signing key(s)"
+      "note": "9 RSA-2048 signing key(s)"
     },
     {
       "name": "Apple",
@@ -100,7 +114,7 @@
       "status": "ok",
       "keys": [
         {
-          "kid": "GNCf4J83Oh",
+          "kid": "nP41CGTvOz",
           "kty": "RSA",
           "alg": "RS256",
           "use": "sig",
@@ -114,7 +128,7 @@
           "bits": 2048
         },
         {
-          "kid": "nP41CGTvOz",
+          "kid": "GNCf4J83Oh",
           "kty": "RSA",
           "alg": "RS256",
           "use": "sig",
@@ -208,6 +222,13 @@
       "status": "ok",
       "keys": [
         {
+          "kid": "264",
+          "kty": "RSA",
+          "alg": "RS256",
+          "use": "sig",
+          "bits": 4096
+        },
+        {
           "kid": "262",
           "kty": "RSA",
           "alg": "RS256",
@@ -216,13 +237,6 @@
         },
         {
           "kid": "266",
-          "kty": "RSA",
-          "alg": "RS256",
-          "use": "sig",
-          "bits": 4096
-        },
-        {
-          "kid": "264",
           "kty": "RSA",
           "alg": "RS256",
           "use": "sig",
@@ -272,14 +286,14 @@
       "status": "ok",
       "keys": [
         {
-          "kid": "a8963b95-b9b9-4d",
+          "kid": "60bd7462-927f-45",
           "kty": "RSA",
           "alg": "RS256",
           "use": "sig",
           "bits": 4096
         },
         {
-          "kid": "60bd7462-927f-45",
+          "kid": "a8963b95-b9b9-4d",
           "kty": "RSA",
           "alg": "RS256",
           "use": "sig",
