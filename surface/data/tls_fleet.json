@@ -1,17 +1,17 @@
 {
   "schema": "tls-fleet/v1",
-  "generated_at": "2026-12-25T13:35:50+00:00",
+  "generated_at": "2026-12-28T16:29:48+00:00",
   "threshold_bits": 2048,
   "domains_requested": 300,
-  "domains_probed": 205,
-  "domains_failed": 95,
-  "domains_affected": 142,
-  "affected_pct": 69.3,
+  "domains_probed": 207,
+  "domains_failed": 93,
+  "domains_affected": 143,
+  "affected_pct": 69.1,
   "weak_leaf_only": 31,
-  "weak_via_intermediate": 105,
+  "weak_via_intermediate": 106,
   "weak_via_root": 17,
   "protocols": {
-    "TLSv1.3": 183,
+    "TLSv1.3": 185,
     "TLSv1.2": 22
   },
   "results": [
@@ -44,31 +44,6 @@
       ],
       "affected": false,
       "weak_links": []
-    },
-    {
-      "domain": "facebook.com",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "EC-256",
-          "cn": "*.facebook.com",
-          "not_after": "2027-01-01"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
-          "not_after": "2031-03-29"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "intermediate"
-      ]
     },
     {
       "domain": "google.com",
@@ -135,32 +110,6 @@
       ]
     },
     {
-      "domain": "fbcdn.net",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "fbcdn.net",
-          "not_after": "2027-01-01"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
-          "not_after": "2031-03-29"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "leaf",
-        "intermediate"
-      ]
-    },
-    {
       "domain": "apple.com",
       "status": "ok",
       "protocol": "TLSv1.3",
@@ -189,41 +138,6 @@
       ],
       "affected": false,
       "weak_links": []
-    },
-    {
-      "domain": "centinel-analytica.com",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "EC-256",
-          "cn": "centinel-analytica.com",
-          "not_after": "2027-02-16"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "EC-256",
-          "cn": "WE1",
-          "not_after": "2029-02-20"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "EC-384",
-          "cn": "GTS Root R4",
-          "not_after": "2028-01-28"
-        }
-      ],
-      "affected": false,
-      "weak_links": []
-    },
-    {
-      "domain": "akamai.net",
-      "status": "error",
-      "error": "no certificate"
     },
     {
       "domain": "youtube.com",
@@ -258,44 +172,72 @@
       ]
     },
     {
-      "domain": "akamaiedge.net",
-      "status": "error",
-      "error": "no certificate"
-    },
-    {
-      "domain": "gstatic.com",
+      "domain": "fbcdn.net",
       "status": "ok",
       "protocol": "TLSv1.3",
       "chain": [
         {
           "depth": 0,
           "role": "leaf",
-          "key": "EC-256",
-          "cn": "*.gstatic.com",
-          "not_after": "2027-02-22"
+          "key": "RSA-2048",
+          "cn": "fbcdn.net",
+          "not_after": "2027-01-04"
         },
         {
           "depth": 1,
           "role": "intermediate",
           "key": "RSA-2048",
-          "cn": "WR2",
-          "not_after": "2029-02-20"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "GTS Root R1",
-          "not_after": "2028-01-28"
+          "cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "not_after": "2031-03-29"
         }
       ],
       "affected": true,
       "weak_links": [
+        "leaf",
         "intermediate"
       ]
     },
     {
-      "domain": "instagram.com",
+      "domain": "akamai.net",
+      "status": "error",
+      "error": "no certificate"
+    },
+    {
+      "domain": "amazonaws.com",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "amazonaws.com",
+          "not_after": "2027-05-25"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "Amazon RSA 2048 S22",
+          "not_after": "2029-07-07"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "Amazon Root CA 1",
+          "not_after": "2037-12-31"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf",
+        "intermediate",
+        "intermediate"
+      ]
+    },
+    {
+      "domain": "facebook.com",
       "status": "ok",
       "protocol": "TLSv1.3",
       "chain": [
@@ -303,8 +245,8 @@
           "depth": 0,
           "role": "leaf",
           "key": "EC-256",
-          "cn": "*.instagram.com",
-          "not_after": "2027-01-01"
+          "cn": "*.facebook.com",
+          "not_after": "2027-01-04"
         },
         {
           "depth": 1,
@@ -360,37 +302,70 @@
       ]
     },
     {
-      "domain": "linkedin.com",
+      "domain": "akamaiedge.net",
+      "status": "error",
+      "error": "no certificate"
+    },
+    {
+      "domain": "centinel-analytica.com",
       "status": "ok",
       "protocol": "TLSv1.3",
       "chain": [
         {
           "depth": 0,
           "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "linkedin.com",
-          "not_after": "2027-04-22"
+          "key": "EC-256",
+          "cn": "centinel-analytica.com",
+          "not_after": "2027-02-16"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "EC-256",
+          "cn": "WE1",
+          "not_after": "2029-02-20"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "EC-384",
+          "cn": "GTS Root R4",
+          "not_after": "2028-01-28"
+        }
+      ],
+      "affected": false,
+      "weak_links": []
+    },
+    {
+      "domain": "gstatic.com",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "EC-256",
+          "cn": "*.gstatic.com",
+          "not_after": "2027-02-22"
         },
         {
           "depth": 1,
           "role": "intermediate",
           "key": "RSA-2048",
-          "cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
-          "not_after": "2031-03-29"
+          "cn": "WR2",
+          "not_after": "2029-02-20"
         },
         {
           "depth": 2,
-          "role": "root",
-          "key": "RSA-2048",
-          "cn": "DigiCert Global Root G2",
-          "not_after": "2038-01-15"
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "GTS Root R1",
+          "not_after": "2028-01-28"
         }
       ],
       "affected": true,
       "weak_links": [
-        "leaf",
-        "intermediate",
-        "root"
+        "intermediate"
       ]
     },
     {
@@ -427,9 +402,29 @@
       ]
     },
     {
-      "domain": "akadns.net",
-      "status": "error",
-      "error": "no certificate"
+      "domain": "instagram.com",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "EC-256",
+          "cn": "*.instagram.com",
+          "not_after": "2027-01-04"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "not_after": "2031-03-29"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "intermediate"
+      ]
     },
     {
       "domain": "appsflyersdk.com",
@@ -466,7 +461,12 @@
       ]
     },
     {
-      "domain": "amazonaws.com",
+      "domain": "akadns.net",
+      "status": "error",
+      "error": "no certificate"
+    },
+    {
+      "domain": "linkedin.com",
       "status": "ok",
       "protocol": "TLSv1.3",
       "chain": [
@@ -474,67 +474,30 @@
           "depth": 0,
           "role": "leaf",
           "key": "RSA-2048",
-          "cn": "amazonaws.com",
-          "not_after": "2027-05-25"
+          "cn": "linkedin.com",
+          "not_after": "2027-04-22"
         },
         {
           "depth": 1,
           "role": "intermediate",
           "key": "RSA-2048",
-          "cn": "Amazon RSA 2048 S22",
-          "not_after": "2029-07-07"
+          "cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "not_after": "2031-03-29"
         },
         {
           "depth": 2,
-          "role": "intermediate",
+          "role": "root",
           "key": "RSA-2048",
-          "cn": "Amazon Root CA 1",
-          "not_after": "2037-12-31"
+          "cn": "DigiCert Global Root G2",
+          "not_after": "2038-01-15"
         }
       ],
       "affected": true,
       "weak_links": [
         "leaf",
         "intermediate",
-        "intermediate"
+        "root"
       ]
-    },
-    {
-      "domain": "googletagmanager.com",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "EC-256",
-          "cn": "*.google-analytics.com",
-          "not_after": "2027-02-22"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "WR2",
-          "not_after": "2029-02-20"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "GTS Root R1",
-          "not_after": "2028-01-28"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "intermediate"
-      ]
-    },
-    {
-      "domain": "cloudfront.net",
-      "status": "error",
-      "error": "no certificate"
     },
     {
       "domain": "googlevideo.com",
@@ -570,12 +533,7 @@
       ]
     },
     {
-      "domain": "domaincontrol.com",
-      "status": "error",
-      "error": "no certificate"
-    },
-    {
-      "domain": "h264.io",
+      "domain": "cloudfront.net",
       "status": "error",
       "error": "no certificate"
     },
@@ -585,19 +543,85 @@
       "error": "no certificate"
     },
     {
+      "domain": "googletagmanager.com",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "EC-256",
+          "cn": "*.google-analytics.com",
+          "not_after": "2027-02-22"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "WR2",
+          "not_after": "2029-02-20"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "GTS Root R1",
+          "not_after": "2028-01-28"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "intermediate"
+      ]
+    },
+    {
+      "domain": "domaincontrol.com",
+      "status": "error",
+      "error": "no certificate"
+    },
+    {
+      "domain": "gwfb.net",
+      "status": "error",
+      "error": "no certificate"
+    },
+    {
       "domain": "aaplimg.com",
       "status": "error",
       "error": "no certificate"
     },
     {
-      "domain": "trafficmanager.net",
-      "status": "error",
-      "error": "no certificate"
-    },
-    {
-      "domain": "hicloudcam.com",
-      "status": "error",
-      "error": "no certificate"
+      "domain": "amazon.com",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "*.peg.a2z.com",
+          "not_after": "2027-04-05"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "GeoTrust TLS RSA CA G1",
+          "not_after": "2027-11-02"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "DigiCert Global Root G2",
+          "not_after": "2028-04-02"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf",
+        "intermediate",
+        "intermediate"
+      ]
     },
     {
       "domain": "github.com",
@@ -609,30 +633,100 @@
           "role": "leaf",
           "key": "EC-256",
           "cn": "github.com",
-          "not_after": "2027-01-27"
+          "not_after": "2027-03-27"
         },
         {
           "depth": 1,
           "role": "intermediate",
-          "key": "EC-256",
-          "cn": "Sectigo Public Server Authentication CA DV E36",
-          "not_after": "2036-03-21"
+          "key": "EC-384",
+          "cn": "YE2",
+          "not_after": "2028-09-02"
         },
         {
           "depth": 2,
           "role": "intermediate",
           "key": "EC-384",
-          "cn": "Sectigo Public Server Authentication Root E46",
-          "not_after": "2038-01-18"
+          "cn": "Root YE",
+          "not_after": "2032-09-02"
+        },
+        {
+          "depth": 3,
+          "role": "intermediate",
+          "key": "EC-384",
+          "cn": "ISRG Root X2",
+          "not_after": "2032-09-02"
         }
       ],
       "affected": false,
       "weak_links": []
     },
     {
-      "domain": "gwfb.net",
+      "domain": "trafficmanager.net",
       "status": "error",
       "error": "no certificate"
+    },
+    {
+      "domain": "h264.io",
+      "status": "error",
+      "error": "no certificate"
+    },
+    {
+      "domain": "sharepoint.com",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "svc.ms",
+          "not_after": "2027-05-12"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "Microsoft TLS G2 RSA CA OCSP 10",
+          "not_after": "2029-06-03"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "Microsoft TLS RSA Root G2",
+          "not_after": "2029-06-19"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf"
+      ]
+    },
+    {
+      "domain": "fastly.net",
+      "status": "ok",
+      "protocol": "TLSv1.2",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "fastly.net",
+          "not_after": "2027-01-24"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "Certainly Intermediate R1",
+          "not_after": "2032-06-21"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf",
+        "intermediate"
+      ]
     },
     {
       "domain": "wikipedia.org",
@@ -672,36 +766,14 @@
       "weak_links": []
     },
     {
-      "domain": "sharepoint.com",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "svc.ms",
-          "not_after": "2027-05-12"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "Microsoft TLS G2 RSA CA OCSP 10",
-          "not_after": "2029-06-03"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "Microsoft TLS RSA Root G2",
-          "not_after": "2029-06-19"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "leaf"
-      ]
+      "domain": "apple-dns.net",
+      "status": "error",
+      "error": "no certificate"
+    },
+    {
+      "domain": "gtld-servers.net",
+      "status": "error",
+      "error": "no certificate"
     },
     {
       "domain": "netflix.com",
@@ -727,111 +799,39 @@
       "weak_links": []
     },
     {
-      "domain": "fastly.net",
-      "status": "ok",
-      "protocol": "TLSv1.2",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "fastly.net",
-          "not_after": "2027-01-24"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "Certainly Intermediate R1",
-          "not_after": "2032-06-21"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "leaf",
-        "intermediate"
-      ]
+      "domain": "hicloudcam.com",
+      "status": "error",
+      "error": "no certificate"
     },
     {
-      "domain": "amazon.com",
+      "domain": "whatsapp.net",
       "status": "ok",
       "protocol": "TLSv1.3",
       "chain": [
         {
           "depth": 0,
           "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "*.peg.a2z.com",
-          "not_after": "2027-04-05"
+          "key": "EC-256",
+          "cn": "*.whatsapp.net",
+          "not_after": "2027-01-04"
         },
         {
           "depth": 1,
           "role": "intermediate",
           "key": "RSA-2048",
-          "cn": "GeoTrust TLS RSA CA G1",
-          "not_after": "2027-11-02"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "DigiCert Global Root G2",
-          "not_after": "2028-04-02"
+          "cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "not_after": "2031-03-29"
         }
       ],
       "affected": true,
       "weak_links": [
-        "leaf",
-        "intermediate",
         "intermediate"
       ]
-    },
-    {
-      "domain": "apple-dns.net",
-      "status": "error",
-      "error": "no certificate"
-    },
-    {
-      "domain": "gtld-servers.net",
-      "status": "error",
-      "error": "no certificate"
     },
     {
       "domain": "pv-cdn.net",
       "status": "error",
       "error": "no certificate"
-    },
-    {
-      "domain": "cloud.microsoft",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "cloud.microsoft",
-          "not_after": "2027-03-05"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "Microsoft TLS G2 RSA CA OCSP 02",
-          "not_after": "2029-06-03"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "Microsoft TLS RSA Root G2",
-          "not_after": "2029-06-19"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "leaf"
-      ]
     },
     {
       "domain": "x.com",
@@ -867,31 +867,6 @@
       ]
     },
     {
-      "domain": "whatsapp.net",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "EC-256",
-          "cn": "*.whatsapp.net",
-          "not_after": "2027-01-01"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
-          "not_after": "2031-03-29"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "intermediate"
-      ]
-    },
-    {
       "domain": "office.net",
       "status": "error",
       "error": "no certificate"
@@ -907,38 +882,6 @@
           "key": "RSA-2048",
           "cn": "m365.cloud.microsoft",
           "not_after": "2027-03-08"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "Microsoft TLS G2 RSA CA OCSP 10",
-          "not_after": "2029-06-03"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "Microsoft TLS RSA Root G2",
-          "not_after": "2029-06-19"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "leaf"
-      ]
-    },
-    {
-      "domain": "bing.com",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "www.bing.com",
-          "not_after": "2027-03-28"
         },
         {
           "depth": 1,
@@ -993,7 +936,71 @@
       ]
     },
     {
-      "domain": "youtu.be",
+      "domain": "bing.com",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "www.bing.com",
+          "not_after": "2027-03-28"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "Microsoft TLS G2 RSA CA OCSP 10",
+          "not_after": "2029-06-03"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "Microsoft TLS RSA Root G2",
+          "not_after": "2029-06-19"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf"
+      ]
+    },
+    {
+      "domain": "azure.com",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "gamedev.microsoft.com",
+          "not_after": "2027-03-17"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "Microsoft TLS G2 RSA CA OCSP 02",
+          "not_after": "2029-06-03"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "Microsoft TLS RSA Root G2",
+          "not_after": "2029-06-19"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf"
+      ]
+    },
+    {
+      "domain": "googlesyndication.com",
       "status": "ok",
       "protocol": "TLSv1.3",
       "chain": [
@@ -1001,7 +1008,7 @@
           "depth": 0,
           "role": "leaf",
           "key": "EC-256",
-          "cn": "*.google.com",
+          "cn": "*.g.doubleclick.net",
           "not_after": "2027-02-22"
         },
         {
@@ -1057,7 +1064,7 @@
       ]
     },
     {
-      "domain": "googlesyndication.com",
+      "domain": "youtu.be",
       "status": "ok",
       "protocol": "TLSv1.3",
       "chain": [
@@ -1065,7 +1072,7 @@
           "depth": 0,
           "role": "leaf",
           "key": "EC-256",
-          "cn": "*.g.doubleclick.net",
+          "cn": "*.google.com",
           "not_after": "2027-02-22"
         },
         {
@@ -1147,6 +1154,36 @@
       ]
     },
     {
+      "domain": "wa.me",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "EC-256",
+          "cn": "*.whatsapp.net",
+          "not_after": "2027-01-04"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "not_after": "2031-03-29"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "intermediate"
+      ]
+    },
+    {
+      "domain": "dotaplabs.net",
+      "status": "error",
+      "error": "no certificate"
+    },
+    {
       "domain": "googleusercontent.com",
       "status": "ok",
       "protocol": "TLSv1.3",
@@ -1179,9 +1216,36 @@
       ]
     },
     {
-      "domain": "dotaplabs.net",
-      "status": "error",
-      "error": "no certificate"
+      "domain": "cloud.microsoft",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "cloud.microsoft",
+          "not_after": "2027-03-05"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "Microsoft TLS G2 RSA CA OCSP 02",
+          "not_after": "2029-06-03"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "Microsoft TLS RSA Root G2",
+          "not_after": "2029-06-19"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf"
+      ]
     },
     {
       "domain": "cloudflare.net",
@@ -1221,7 +1285,7 @@
       "weak_links": []
     },
     {
-      "domain": "wa.me",
+      "domain": "icloud.com",
       "status": "ok",
       "protocol": "TLSv1.3",
       "chain": [
@@ -1229,15 +1293,52 @@
           "depth": 0,
           "role": "leaf",
           "key": "EC-256",
-          "cn": "*.whatsapp.net",
-          "not_after": "2027-01-01"
+          "cn": "icloud.com",
+          "not_after": "2027-02-09"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "EC-256",
+          "cn": "Apple Public Server ECC CA 1 - G1",
+          "not_after": "2030-12-11"
+        },
+        {
+          "depth": 2,
+          "role": "root",
+          "key": "EC-384",
+          "cn": "DigiCert Global Root G3",
+          "not_after": "2038-01-15"
+        }
+      ],
+      "affected": false,
+      "weak_links": []
+    },
+    {
+      "domain": "goo.gl",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "EC-256",
+          "cn": "*.google.com",
+          "not_after": "2027-02-22"
         },
         {
           "depth": 1,
           "role": "intermediate",
           "key": "RSA-2048",
-          "cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
-          "not_after": "2031-03-29"
+          "cn": "WR2",
+          "not_after": "2029-02-20"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "GTS Root R1",
+          "not_after": "2028-01-28"
         }
       ],
       "affected": true,
@@ -1280,98 +1381,6 @@
       ]
     },
     {
-      "domain": "goo.gl",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "EC-256",
-          "cn": "*.google.com",
-          "not_after": "2027-02-22"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "WR2",
-          "not_after": "2029-02-20"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "GTS Root R1",
-          "not_after": "2028-01-28"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "intermediate"
-      ]
-    },
-    {
-      "domain": "whatsapp.com",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "EC-256",
-          "cn": "*.whatsapp.net",
-          "not_after": "2027-01-01"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
-          "not_after": "2031-03-29"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "intermediate"
-      ]
-    },
-    {
-      "domain": "icloud.com",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "EC-256",
-          "cn": "icloud.com",
-          "not_after": "2027-02-09"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "EC-256",
-          "cn": "Apple Public Server ECC CA 1 - G1",
-          "not_after": "2030-12-11"
-        },
-        {
-          "depth": 2,
-          "role": "root",
-          "key": "EC-384",
-          "cn": "DigiCert Global Root G3",
-          "not_after": "2038-01-15"
-        }
-      ],
-      "affected": false,
-      "weak_links": []
-    },
-    {
-      "domain": "supertms.com",
-      "status": "error",
-      "error": "no certificate"
-    },
-    {
       "domain": "tiktok.com",
       "status": "ok",
       "protocol": "TLSv1.3",
@@ -1405,7 +1414,7 @@
       ]
     },
     {
-      "domain": "adobe.com",
+      "domain": "whatsapp.com",
       "status": "ok",
       "protocol": "TLSv1.3",
       "chain": [
@@ -1413,84 +1422,52 @@
           "depth": 0,
           "role": "leaf",
           "key": "EC-256",
-          "cn": "*.adobe.com",
-          "not_after": "2027-05-23"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "EC-384",
-          "cn": "DigiCert Global G3 TLS ECC SHA384 2020 CA1",
-          "not_after": "2031-04-13"
-        }
-      ],
-      "affected": false,
-      "weak_links": []
-    },
-    {
-      "domain": "gvt1.com",
-      "status": "error",
-      "error": "no certificate"
-    },
-    {
-      "domain": "dzen.ru",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "EC-256",
-          "cn": "*.dzen.ru",
-          "not_after": "2027-04-29"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "EC-384",
-          "cn": "HARICA DV TLS ECC",
-          "not_after": "2036-03-15"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "EC-384",
-          "cn": "HARICA TLS ECC Root CA 2021",
-          "not_after": "2029-08-31"
-        }
-      ],
-      "affected": false,
-      "weak_links": []
-    },
-    {
-      "domain": "googledomains.com",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "EC-256",
-          "cn": "*.googledomains.com",
-          "not_after": "2027-02-22"
+          "cn": "*.whatsapp.net",
+          "not_after": "2027-01-04"
         },
         {
           "depth": 1,
           "role": "intermediate",
           "key": "RSA-2048",
-          "cn": "WR2",
-          "not_after": "2029-02-20"
+          "cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "not_after": "2031-03-29"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "intermediate"
+      ]
+    },
+    {
+      "domain": "mail.ru",
+      "status": "ok",
+      "protocol": "TLSv1.2",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "*.mail.ru",
+          "not_after": "2027-03-10"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "YR1",
+          "not_after": "2028-09-02"
         },
         {
           "depth": 2,
           "role": "intermediate",
           "key": "RSA-4096",
-          "cn": "GTS Root R1",
-          "not_after": "2028-01-28"
+          "cn": "Root YR",
+          "not_after": "2032-09-02"
         }
       ],
       "affected": true,
       "weak_links": [
+        "leaf",
         "intermediate"
       ]
     },
@@ -1532,37 +1509,46 @@
       "weak_links": []
     },
     {
-      "domain": "mail.ru",
+      "domain": "astrumu.io",
       "status": "ok",
-      "protocol": "TLSv1.2",
+      "protocol": "TLSv1.3",
       "chain": [
         {
           "depth": 0,
           "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "*.mail.ru",
-          "not_after": "2027-03-10"
+          "key": "EC-256",
+          "cn": "teethwhiten.com.au",
+          "not_after": "2027-02-05"
         },
         {
           "depth": 1,
           "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "YR1",
+          "key": "EC-384",
+          "cn": "YE1",
           "not_after": "2028-09-02"
         },
         {
           "depth": 2,
           "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "Root YR",
+          "key": "EC-384",
+          "cn": "Root YE",
+          "not_after": "2032-09-02"
+        },
+        {
+          "depth": 3,
+          "role": "intermediate",
+          "key": "EC-384",
+          "cn": "ISRG Root X2",
           "not_after": "2032-09-02"
         }
       ],
-      "affected": true,
-      "weak_links": [
-        "leaf",
-        "intermediate"
-      ]
+      "affected": false,
+      "weak_links": []
+    },
+    {
+      "domain": "gvt1.com",
+      "status": "error",
+      "error": "no certificate"
     },
     {
       "domain": "virginm.net",
@@ -1570,43 +1556,82 @@
       "error": "no certificate"
     },
     {
-      "domain": "triplinkintl.com",
+      "domain": "dzen.ru",
       "status": "ok",
-      "protocol": "TLSv1.2",
+      "protocol": "TLSv1.3",
       "chain": [
         {
           "depth": 0,
           "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "*.triplinkintl.com",
-          "not_after": "2027-02-27"
+          "key": "EC-256",
+          "cn": "*.dzen.ru",
+          "not_after": "2027-04-29"
         },
         {
           "depth": 1,
           "role": "intermediate",
-          "key": "RSA-3072",
-          "cn": "Sectigo Public Server Authentication CA OV R36",
-          "not_after": "2036-03-21"
+          "key": "EC-384",
+          "cn": "HARICA DV TLS ECC",
+          "not_after": "2036-03-15"
         },
         {
           "depth": 2,
           "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "Sectigo Public Server Authentication Root R46",
-          "not_after": "2038-01-18"
+          "key": "EC-384",
+          "cn": "HARICA TLS ECC Root CA 2021",
+          "not_after": "2029-08-31"
+        }
+      ],
+      "affected": false,
+      "weak_links": []
+    },
+    {
+      "domain": "yahoo.com",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "EC-256",
+          "cn": "yahoo.com",
+          "not_after": "2027-03-10"
         },
         {
-          "depth": 3,
+          "depth": 1,
           "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "USERTrust RSA Certification Authority",
-          "not_after": "2028-12-31"
+          "key": "RSA-2048",
+          "cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "not_after": "2030-09-23"
         }
       ],
       "affected": true,
       "weak_links": [
-        "leaf"
+        "intermediate"
       ]
+    },
+    {
+      "domain": "adobe.com",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "EC-256",
+          "cn": "*.adobe.com",
+          "not_after": "2027-05-23"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "EC-384",
+          "cn": "DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+          "not_after": "2031-04-13"
+        }
+      ],
+      "affected": false,
+      "weak_links": []
     },
     {
       "domain": "a2z.com",
@@ -1615,6 +1640,43 @@
     },
     {
       "domain": "tiktokcdn.com",
+      "status": "error",
+      "error": "no certificate"
+    },
+    {
+      "domain": "googledomains.com",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "EC-256",
+          "cn": "*.googledomains.com",
+          "not_after": "2027-02-22"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "WR2",
+          "not_after": "2029-02-20"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "GTS Root R1",
+          "not_after": "2028-01-28"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "intermediate"
+      ]
+    },
+    {
+      "domain": "supertms.com",
       "status": "error",
       "error": "no certificate"
     },
@@ -1663,31 +1725,6 @@
       "error": "no certificate"
     },
     {
-      "domain": "yahoo.com",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "EC-256",
-          "cn": "yahoo.com",
-          "not_after": "2027-03-10"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
-          "not_after": "2030-09-23"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "intermediate"
-      ]
-    },
-    {
       "domain": "spotify.com",
       "status": "ok",
       "protocol": "TLSv1.3",
@@ -1714,12 +1751,46 @@
       ]
     },
     {
-      "domain": "aws.dev",
-      "status": "error",
-      "error": "no certificate"
+      "domain": "triplinkintl.com",
+      "status": "ok",
+      "protocol": "TLSv1.2",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "*.triplinkintl.com",
+          "not_after": "2027-02-27"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-3072",
+          "cn": "Sectigo Public Server Authentication CA OV R36",
+          "not_after": "2036-03-21"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "Sectigo Public Server Authentication Root R46",
+          "not_after": "2038-01-18"
+        },
+        {
+          "depth": 3,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "USERTrust RSA Certification Authority",
+          "not_after": "2028-12-31"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf"
+      ]
     },
     {
-      "domain": "myfritz.net",
+      "domain": "roblox.com",
       "status": "ok",
       "protocol": "TLSv1.3",
       "chain": [
@@ -1727,21 +1798,27 @@
           "depth": 0,
           "role": "leaf",
           "key": "RSA-2048",
-          "cn": "www.myfritz.net",
-          "not_after": "2027-07-01"
+          "cn": "roblox.com",
+          "not_after": "2027-06-23"
         },
         {
           "depth": 1,
           "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
-          "not_after": "2031-03-29"
+          "key": "RSA-3072",
+          "cn": "Sectigo Public Server Authentication CA OV R36",
+          "not_after": "2036-03-21"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "Sectigo Public Server Authentication Root R46",
+          "not_after": "2038-01-18"
         }
       ],
       "affected": true,
       "weak_links": [
-        "leaf",
-        "intermediate"
+        "leaf"
       ]
     },
     {
@@ -1807,6 +1884,42 @@
       ]
     },
     {
+      "domain": "aws.dev",
+      "status": "error",
+      "error": "no certificate"
+    },
+    {
+      "domain": "myfritz.net",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "www.myfritz.net",
+          "not_after": "2027-07-01"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "not_after": "2031-03-29"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf",
+        "intermediate"
+      ]
+    },
+    {
+      "domain": "cdn77.org",
+      "status": "error",
+      "error": "no certificate"
+    },
+    {
       "domain": "tiktokv.com",
       "status": "ok",
       "protocol": "TLSv1.3",
@@ -1845,82 +1958,7 @@
       "error": "no certificate"
     },
     {
-      "domain": "cdn77.org",
-      "status": "error",
-      "error": "no certificate"
-    },
-    {
-      "domain": "roblox.com",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "roblox.com",
-          "not_after": "2027-04-28"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-3072",
-          "cn": "Sectigo Public Server Authentication CA OV R36",
-          "not_after": "2036-03-21"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "Sectigo Public Server Authentication Root R46",
-          "not_after": "2038-01-18"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "leaf"
-      ]
-    },
-    {
-      "domain": "3gppnetwork.org",
-      "status": "error",
-      "error": "no certificate"
-    },
-    {
-      "domain": "ntp.org",
-      "status": "ok",
-      "protocol": "TLSv1.2",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "ntp.org",
-          "not_after": "2027-03-06"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "YR2",
-          "not_after": "2028-09-02"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "Root YR",
-          "not_after": "2032-09-02"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "leaf",
-        "intermediate"
-      ]
-    },
-    {
-      "domain": "microsoftonline.com",
+      "domain": "mybluehost.me",
       "status": "error",
       "error": "no certificate"
     },
@@ -1958,69 +1996,9 @@
       ]
     },
     {
-      "domain": "mozilla.org",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "mozilla.org",
-          "not_after": "2027-02-03"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "WR3",
-          "not_after": "2029-02-20"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "GTS Root R1",
-          "not_after": "2028-01-28"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "leaf",
-        "intermediate"
-      ]
-    },
-    {
-      "domain": "gandi.net",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-4096",
-          "cn": "www.gandi.net",
-          "not_after": "2027-06-07"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "GandiCert",
-          "not_after": "2034-04-16"
-        },
-        {
-          "depth": 2,
-          "role": "root",
-          "key": "RSA-2048",
-          "cn": "DigiCert Global Root G2",
-          "not_after": "2038-01-15"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "root"
-      ]
+      "domain": "3gppnetwork.org",
+      "status": "error",
+      "error": "no certificate"
     },
     {
       "domain": "epicgames.com",
@@ -2057,6 +2035,136 @@
       ]
     },
     {
+      "domain": "gandi.net",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-4096",
+          "cn": "www.gandi.net",
+          "not_after": "2027-06-07"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "GandiCert",
+          "not_after": "2034-04-16"
+        },
+        {
+          "depth": 2,
+          "role": "root",
+          "key": "RSA-2048",
+          "cn": "DigiCert Global Root G2",
+          "not_after": "2038-01-15"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "root"
+      ]
+    },
+    {
+      "domain": "mozilla.org",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "mozilla.org",
+          "not_after": "2027-02-03"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "WR3",
+          "not_after": "2029-02-20"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "GTS Root R1",
+          "not_after": "2028-01-28"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf",
+        "intermediate"
+      ]
+    },
+    {
+      "domain": "ntp.org",
+      "status": "ok",
+      "protocol": "TLSv1.2",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "ntp.org",
+          "not_after": "2027-03-06"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "YR2",
+          "not_after": "2028-09-02"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "Root YR",
+          "not_after": "2032-09-02"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf",
+        "intermediate"
+      ]
+    },
+    {
+      "domain": "blogspot.com",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "EC-256",
+          "cn": "misc-sni.blogspot.com",
+          "not_after": "2027-02-22"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "WR2",
+          "not_after": "2029-02-20"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "GTS Root R1",
+          "not_after": "2028-01-28"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "intermediate"
+      ]
+    },
+    {
       "domain": "nginx.org",
       "status": "ok",
       "protocol": "TLSv1.2",
@@ -2064,9 +2172,9 @@
         {
           "depth": 0,
           "role": "leaf",
-          "key": "EC-256",
+          "key": "EC-384",
           "cn": "nginx.org",
-          "not_after": "2027-01-13"
+          "not_after": "2027-03-28"
         },
         {
           "depth": 1,
@@ -2088,6 +2196,41 @@
           "key": "EC-384",
           "cn": "ISRG Root X2",
           "not_after": "2032-09-02"
+        }
+      ],
+      "affected": false,
+      "weak_links": []
+    },
+    {
+      "domain": "microsoftonline.com",
+      "status": "error",
+      "error": "no certificate"
+    },
+    {
+      "domain": "chatgpt.com",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "EC-256",
+          "cn": "chatgpt.com",
+          "not_after": "2027-02-23"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "EC-384",
+          "cn": "WE6",
+          "not_after": "2029-10-24"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "EC-384",
+          "cn": "GTS Root R4",
+          "not_after": "2028-01-28"
         }
       ],
       "affected": false,
@@ -2133,41 +2276,43 @@
       ]
     },
     {
-      "domain": "blogspot.com",
+      "domain": "edgesuite.net",
+      "status": "error",
+      "error": "no certificate"
+    },
+    {
+      "domain": "pushy.io",
       "status": "ok",
-      "protocol": "TLSv1.3",
+      "protocol": "TLSv1.2",
       "chain": [
         {
           "depth": 0,
           "role": "leaf",
-          "key": "EC-256",
-          "cn": "misc-sni.blogspot.com",
-          "not_after": "2027-02-22"
+          "key": "RSA-2048",
+          "cn": "pushy.me",
+          "not_after": "2027-02-14"
         },
         {
           "depth": 1,
           "role": "intermediate",
           "key": "RSA-2048",
-          "cn": "WR2",
-          "not_after": "2029-02-20"
+          "cn": "Amazon RSA 2048 M01",
+          "not_after": "2030-08-23"
         },
         {
           "depth": 2,
           "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "GTS Root R1",
-          "not_after": "2028-01-28"
+          "key": "RSA-2048",
+          "cn": "Amazon Root CA 1",
+          "not_after": "2037-12-31"
         }
       ],
       "affected": true,
       "weak_links": [
+        "leaf",
+        "intermediate",
         "intermediate"
       ]
-    },
-    {
-      "domain": "mybluehost.me",
-      "status": "error",
-      "error": "no certificate"
     },
     {
       "domain": "intuit.com",
@@ -2196,107 +2341,6 @@
       ]
     },
     {
-      "domain": "edgesuite.net",
-      "status": "error",
-      "error": "no certificate"
-    },
-    {
-      "domain": "baidu.com",
-      "status": "ok",
-      "protocol": "TLSv1.2",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "baidu.com",
-          "not_after": "2027-01-24"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "GlobalSign RSA OV SSL CA 2018",
-          "not_after": "2028-11-21"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "GlobalSign",
-          "not_after": "2028-01-28"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "leaf",
-        "intermediate",
-        "intermediate"
-      ]
-    },
-    {
-      "domain": "skype.com",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "videobreakdown.com",
-          "not_after": "2027-03-17"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "Microsoft TLS G2 RSA CA OCSP 10",
-          "not_after": "2029-06-03"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "Microsoft TLS RSA Root G2",
-          "not_after": "2029-06-19"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "leaf"
-      ]
-    },
-    {
-      "domain": "chatgpt.com",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "EC-256",
-          "cn": "chatgpt.com",
-          "not_after": "2027-02-23"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "EC-384",
-          "cn": "WE6",
-          "not_after": "2029-10-24"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "EC-384",
-          "cn": "GTS Root R4",
-          "not_after": "2028-01-28"
-        }
-      ],
-      "affected": false,
-      "weak_links": []
-    },
-    {
       "domain": "wordpress.com",
       "status": "ok",
       "protocol": "TLSv1.3",
@@ -2313,43 +2357,6 @@
           "role": "intermediate",
           "key": "EC-384",
           "cn": "YE2",
-          "not_after": "2028-09-02"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "EC-384",
-          "cn": "Root YE",
-          "not_after": "2032-09-02"
-        },
-        {
-          "depth": 3,
-          "role": "intermediate",
-          "key": "EC-384",
-          "cn": "ISRG Root X2",
-          "not_after": "2032-09-02"
-        }
-      ],
-      "affected": false,
-      "weak_links": []
-    },
-    {
-      "domain": "nginx.com",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "EC-256",
-          "cn": "*.nginx.com",
-          "not_after": "2027-01-26"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "EC-384",
-          "cn": "YE1",
           "not_after": "2028-09-02"
         },
         {
@@ -2411,58 +2418,7 @@
       ]
     },
     {
-      "domain": "digicert.com",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-3072",
-          "cn": "www.digicert.com",
-          "not_after": "2027-01-26"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "DigiCert G5 TLS RSA4096 SHA384 2021 CA1",
-          "not_after": "2031-04-13"
-        },
-        {
-          "depth": 2,
-          "role": "root",
-          "key": "RSA-4096",
-          "cn": "DigiCert TLS RSA4096 Root G5",
-          "not_after": "2046-01-14"
-        },
-        {
-          "depth": 3,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "DigiCert TLS RSA4096 Root G5",
-          "not_after": "2031-11-09"
-        },
-        {
-          "depth": 4,
-          "role": "root",
-          "key": "RSA-2048",
-          "cn": "DigiCert Global Root CA",
-          "not_after": "2031-11-10"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "root"
-      ]
-    },
-    {
-      "domain": "2mdn.net",
-      "status": "error",
-      "error": "no certificate"
-    },
-    {
-      "domain": "sentry.io",
+      "domain": "skype.com",
       "status": "ok",
       "protocol": "TLSv1.3",
       "chain": [
@@ -2470,48 +2426,22 @@
           "depth": 0,
           "role": "leaf",
           "key": "RSA-2048",
-          "cn": "sentry.io",
-          "not_after": "2027-02-20"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
-          "not_after": "2031-03-29"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "leaf",
-        "intermediate"
-      ]
-    },
-    {
-      "domain": "qq.com",
-      "status": "ok",
-      "protocol": "TLSv1.2",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "qq.com",
-          "not_after": "2027-05-27"
+          "cn": "videobreakdown.com",
+          "not_after": "2027-03-17"
         },
         {
           "depth": 1,
           "role": "intermediate",
           "key": "RSA-4096",
-          "cn": "DigiCert Secure Site OV G5 TLS CN RSA4096 SHA384 2022 CA1",
-          "not_after": "2033-01-11"
+          "cn": "Microsoft TLS G2 RSA CA OCSP 10",
+          "not_after": "2029-06-03"
         },
         {
           "depth": 2,
           "role": "intermediate",
           "key": "RSA-4096",
-          "cn": "DigiCert TLS RSA4096 Root G5",
-          "not_after": "2036-03-30"
+          "cn": "Microsoft TLS RSA Root G2",
+          "not_after": "2029-06-19"
         }
       ],
       "affected": true,
@@ -2582,6 +2512,154 @@
       ]
     },
     {
+      "domain": "2mdn.net",
+      "status": "error",
+      "error": "no certificate"
+    },
+    {
+      "domain": "qq.com",
+      "status": "ok",
+      "protocol": "TLSv1.2",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "qq.com",
+          "not_after": "2027-05-27"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "DigiCert Secure Site OV G5 TLS CN RSA4096 SHA384 2022 CA1",
+          "not_after": "2033-01-11"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "DigiCert TLS RSA4096 Root G5",
+          "not_after": "2036-03-30"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf"
+      ]
+    },
+    {
+      "domain": "sentry.io",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "sentry.io",
+          "not_after": "2027-02-20"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "not_after": "2031-03-29"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf",
+        "intermediate"
+      ]
+    },
+    {
+      "domain": "digicert.com",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-3072",
+          "cn": "www.digicert.com",
+          "not_after": "2027-01-26"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "DigiCert G5 TLS RSA4096 SHA384 2021 CA1",
+          "not_after": "2031-04-13"
+        },
+        {
+          "depth": 2,
+          "role": "root",
+          "key": "RSA-4096",
+          "cn": "DigiCert TLS RSA4096 Root G5",
+          "not_after": "2046-01-14"
+        },
+        {
+          "depth": 3,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "DigiCert TLS RSA4096 Root G5",
+          "not_after": "2031-11-09"
+        },
+        {
+          "depth": 4,
+          "role": "root",
+          "key": "RSA-2048",
+          "cn": "DigiCert Global Root CA",
+          "not_after": "2031-11-10"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "root"
+      ]
+    },
+    {
+      "domain": "baidu.com",
+      "status": "ok",
+      "protocol": "TLSv1.2",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "baidu.com",
+          "not_after": "2027-01-24"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "GlobalSign RSA OV SSL CA 2018",
+          "not_after": "2028-11-21"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "GlobalSign",
+          "not_after": "2028-01-28"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf",
+        "intermediate",
+        "intermediate"
+      ]
+    },
+    {
+      "domain": "gvt2.com",
+      "status": "error",
+      "error": "no certificate"
+    },
+    {
       "domain": "ui.com",
       "status": "ok",
       "protocol": "TLSv1.3",
@@ -2591,14 +2669,14 @@
           "role": "leaf",
           "key": "RSA-2048",
           "cn": "ui.com",
-          "not_after": "2027-02-10"
+          "not_after": "2027-07-14"
         },
         {
           "depth": 1,
           "role": "intermediate",
           "key": "RSA-2048",
-          "cn": "Amazon RSA 2048 M01",
-          "not_after": "2030-08-23"
+          "cn": "Amazon RSA 2048 S22",
+          "not_after": "2029-07-07"
         },
         {
           "depth": 2,
@@ -2621,9 +2699,41 @@
       "error": "no certificate"
     },
     {
-      "domain": "gvt2.com",
-      "status": "error",
-      "error": "no certificate"
+      "domain": "nginx.com",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "EC-256",
+          "cn": "*.nginx.com",
+          "not_after": "2027-03-27"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "EC-384",
+          "cn": "YE2",
+          "not_after": "2028-09-02"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "EC-384",
+          "cn": "Root YE",
+          "not_after": "2032-09-02"
+        },
+        {
+          "depth": 3,
+          "role": "intermediate",
+          "key": "EC-384",
+          "cn": "ISRG Root X2",
+          "not_after": "2032-09-02"
+        }
+      ],
+      "affected": false,
+      "weak_links": []
     },
     {
       "domain": "reddit.com",
@@ -2650,101 +2760,6 @@
         "leaf",
         "intermediate"
       ]
-    },
-    {
-      "domain": "pushy.io",
-      "status": "ok",
-      "protocol": "TLSv1.2",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "pushy.me",
-          "not_after": "2027-02-14"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "Amazon RSA 2048 M01",
-          "not_after": "2030-08-23"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "Amazon Root CA 1",
-          "not_after": "2037-12-31"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "leaf",
-        "intermediate",
-        "intermediate"
-      ]
-    },
-    {
-      "domain": "bit.ly",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "bit.ly",
-          "not_after": "2027-02-09"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "Amazon RSA 2048 M01",
-          "not_after": "2030-08-23"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "leaf",
-        "intermediate"
-      ]
-    },
-    {
-      "domain": "yandex.ru",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "EC-256",
-          "cn": "*.yandex.ru",
-          "not_after": "2027-04-29"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "EC-384",
-          "cn": "GlobalSign GCC E46 OV TLS CA 2025",
-          "not_after": "2029-06-23"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "EC-384",
-          "cn": "GlobalSign Root E46",
-          "not_after": "2029-03-18"
-        }
-      ],
-      "affected": false,
-      "weak_links": []
-    },
-    {
-      "domain": "amazon.dev",
-      "status": "error",
-      "error": "no certificate"
     },
     {
       "domain": "archive.is",
@@ -2784,39 +2799,7 @@
       "weak_links": []
     },
     {
-      "domain": "msn.com",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "*.msn.com",
-          "not_after": "2027-03-28"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "Microsoft TLS G2 RSA CA OCSP 02",
-          "not_after": "2029-06-03"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "Microsoft TLS RSA Root G2",
-          "not_after": "2029-06-19"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "leaf"
-      ]
-    },
-    {
-      "domain": "spo-msedge.net",
+      "domain": "root-servers.net",
       "status": "error",
       "error": "no certificate"
     },
@@ -2851,12 +2834,142 @@
       "weak_links": []
     },
     {
-      "domain": "root-servers.net",
+      "domain": "amazon.dev",
       "status": "error",
       "error": "no certificate"
     },
     {
+      "domain": "bit.ly",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "bit.ly",
+          "not_after": "2027-02-09"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "Amazon RSA 2048 M01",
+          "not_after": "2030-08-23"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf",
+        "intermediate"
+      ]
+    },
+    {
+      "domain": "spo-msedge.net",
+      "status": "error",
+      "error": "no certificate"
+    },
+    {
+      "domain": "msn.com",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "*.msn.com",
+          "not_after": "2027-03-28"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "Microsoft TLS G2 RSA CA OCSP 02",
+          "not_after": "2029-06-03"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "Microsoft TLS RSA Root G2",
+          "not_after": "2029-06-19"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf"
+      ]
+    },
+    {
+      "domain": "yandex.ru",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "EC-256",
+          "cn": "*.yandex.ru",
+          "not_after": "2027-04-29"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "EC-384",
+          "cn": "GlobalSign GCC E46 OV TLS CA 2025",
+          "not_after": "2029-06-23"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "EC-384",
+          "cn": "GlobalSign Root E46",
+          "not_after": "2029-03-18"
+        }
+      ],
+      "affected": false,
+      "weak_links": []
+    },
+    {
       "domain": "fastly-edge.com",
+      "status": "error",
+      "error": "no certificate"
+    },
+    {
+      "domain": "android.com",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "EC-256",
+          "cn": "*.google.com",
+          "not_after": "2027-02-22"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "WR2",
+          "not_after": "2029-02-20"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "GTS Root R1",
+          "not_after": "2028-01-28"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "intermediate"
+      ]
+    },
+    {
+      "domain": "nflxso.net",
       "status": "error",
       "error": "no certificate"
     },
@@ -2891,45 +3004,6 @@
       "weak_links": [
         "leaf",
         "intermediate"
-      ]
-    },
-    {
-      "domain": "samsung.com",
-      "status": "ok",
-      "protocol": "TLSv1.2",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "*.samsung.com",
-          "not_after": "2027-04-22"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-3072",
-          "cn": "Sectigo Public Server Authentication CA OV R36",
-          "not_after": "2036-03-21"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "Sectigo Public Server Authentication Root R46",
-          "not_after": "2038-01-18"
-        },
-        {
-          "depth": 3,
-          "role": "root",
-          "key": "RSA-4096",
-          "cn": "USERTrust RSA Certification Authority",
-          "not_after": "2038-01-18"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "leaf"
       ]
     },
     {
@@ -3003,7 +3077,7 @@
       "weak_links": []
     },
     {
-      "domain": "android.com",
+      "domain": "aliyuncs.com",
       "status": "ok",
       "protocol": "TLSv1.3",
       "chain": [
@@ -3011,21 +3085,21 @@
           "depth": 0,
           "role": "leaf",
           "key": "EC-256",
-          "cn": "*.google.com",
-          "not_after": "2027-02-22"
+          "cn": "aliyuncs.com",
+          "not_after": "2027-04-01"
         },
         {
           "depth": 1,
           "role": "intermediate",
           "key": "RSA-2048",
-          "cn": "WR2",
-          "not_after": "2029-02-20"
+          "cn": "GlobalSign GCC R46 OV TLS CA 2025",
+          "not_after": "2029-06-23"
         },
         {
           "depth": 2,
           "role": "intermediate",
           "key": "RSA-4096",
-          "cn": "GTS Root R1",
+          "cn": "GlobalSign Root R46",
           "not_after": "2028-01-28"
         }
       ],
@@ -3033,36 +3107,6 @@
       "weak_links": [
         "intermediate"
       ]
-    },
-    {
-      "domain": "workers.dev",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "EC-256",
-          "cn": "workers.dev",
-          "not_after": "2027-01-28"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "EC-256",
-          "cn": "WE1",
-          "not_after": "2029-02-20"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "EC-384",
-          "cn": "GTS Root R4",
-          "not_after": "2028-01-28"
-        }
-      ],
-      "affected": false,
-      "weak_links": []
     },
     {
       "domain": "netcraze.io",
@@ -3144,12 +3188,12 @@
       ]
     },
     {
-      "domain": "nflxso.net",
+      "domain": "akam.net",
       "status": "error",
       "error": "no certificate"
     },
     {
-      "domain": "yandex.net",
+      "domain": "dropbox.com",
       "status": "ok",
       "protocol": "TLSv1.3",
       "chain": [
@@ -3157,33 +3201,129 @@
           "depth": 0,
           "role": "leaf",
           "key": "EC-256",
-          "cn": "*.yandex.net",
-          "not_after": "2027-04-04"
+          "cn": "*.app.dropbox.com",
+          "not_after": "2027-05-22"
         },
         {
           "depth": 1,
           "role": "intermediate",
+          "key": "EC-384",
+          "cn": "DigiCert G5 TLS ECC SHA384 2021 CA1",
+          "not_after": "2031-04-13"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "EC-384",
+          "cn": "DigiCert TLS ECC P384 Root G5",
+          "not_after": "2036-03-30"
+        }
+      ],
+      "affected": false,
+      "weak_links": []
+    },
+    {
+      "domain": "samsung.com",
+      "status": "ok",
+      "protocol": "TLSv1.2",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
           "key": "RSA-2048",
-          "cn": "GlobalSign GCC R46 DV TLS CA 2025",
-          "not_after": "2029-06-23"
+          "cn": "*.samsung.com",
+          "not_after": "2027-04-22"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-3072",
+          "cn": "Sectigo Public Server Authentication CA OV R36",
+          "not_after": "2036-03-21"
         },
         {
           "depth": 2,
           "role": "intermediate",
           "key": "RSA-4096",
-          "cn": "GlobalSign Root R46",
-          "not_after": "2029-03-18"
+          "cn": "Sectigo Public Server Authentication Root R46",
+          "not_after": "2038-01-18"
+        },
+        {
+          "depth": 3,
+          "role": "root",
+          "key": "RSA-4096",
+          "cn": "USERTrust RSA Certification Authority",
+          "not_after": "2038-01-18"
         }
       ],
       "affected": true,
       "weak_links": [
+        "leaf"
+      ]
+    },
+    {
+      "domain": "duckdns.org",
+      "status": "ok",
+      "protocol": "TLSv1.2",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "duckdns.org",
+          "not_after": "2027-06-17"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "Amazon RSA 2048 M04",
+          "not_after": "2030-08-23"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "Amazon Root CA 1",
+          "not_after": "2037-12-31"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf",
+        "intermediate",
         "intermediate"
       ]
     },
     {
-      "domain": "akam.net",
-      "status": "error",
-      "error": "no certificate"
+      "domain": "workers.dev",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "EC-256",
+          "cn": "workers.dev",
+          "not_after": "2027-01-28"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "EC-256",
+          "cn": "WE1",
+          "not_after": "2029-02-20"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "EC-384",
+          "cn": "GTS Root R4",
+          "not_after": "2028-01-28"
+        }
+      ],
+      "affected": false,
+      "weak_links": []
     },
     {
       "domain": "t-online.de",
@@ -3223,101 +3363,6 @@
       "weak_links": []
     },
     {
-      "domain": "dropbox.com",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "EC-256",
-          "cn": "*.app.dropbox.com",
-          "not_after": "2027-05-22"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "EC-384",
-          "cn": "DigiCert G5 TLS ECC SHA384 2021 CA1",
-          "not_after": "2031-04-13"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "EC-384",
-          "cn": "DigiCert TLS ECC P384 Root G5",
-          "not_after": "2036-03-30"
-        }
-      ],
-      "affected": false,
-      "weak_links": []
-    },
-    {
-      "domain": "duckdns.org",
-      "status": "ok",
-      "protocol": "TLSv1.2",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "duckdns.org",
-          "not_after": "2027-06-17"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "Amazon RSA 2048 M04",
-          "not_after": "2030-08-23"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "Amazon Root CA 1",
-          "not_after": "2037-12-31"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "leaf",
-        "intermediate",
-        "intermediate"
-      ]
-    },
-    {
-      "domain": "adobe.io",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "adobe.io",
-          "not_after": "2027-05-28"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
-          "not_after": "2031-03-29"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "leaf",
-        "intermediate"
-      ]
-    },
-    {
-      "domain": "dns-parking.com",
-      "status": "error",
-      "error": "no certificate"
-    },
-    {
       "domain": "apache.org",
       "status": "ok",
       "protocol": "TLSv1.3",
@@ -3351,6 +3396,32 @@
       ]
     },
     {
+      "domain": "adobe.io",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "adobe.io",
+          "not_after": "2027-05-28"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "not_after": "2031-03-29"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf",
+        "intermediate"
+      ]
+    },
+    {
       "domain": "tm-azurefd.net",
       "status": "error",
       "error": "no certificate"
@@ -3359,6 +3430,68 @@
       "domain": "ytimg.com",
       "status": "error",
       "error": "no certificate"
+    },
+    {
+      "domain": "yandex.net",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "EC-256",
+          "cn": "*.yandex.net",
+          "not_after": "2027-04-04"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "GlobalSign GCC R46 DV TLS CA 2025",
+          "not_after": "2029-06-23"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "GlobalSign Root R46",
+          "not_after": "2029-03-18"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "intermediate"
+      ]
+    },
+    {
+      "domain": "shopify.com",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "EC-256",
+          "cn": "shopify.com",
+          "not_after": "2027-03-06"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "EC-256",
+          "cn": "WE1",
+          "not_after": "2029-02-20"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "EC-384",
+          "cn": "GTS Root R4",
+          "not_after": "2028-01-28"
+        }
+      ],
+      "affected": false,
+      "weak_links": []
     },
     {
       "domain": "cloudflare-dns.com",
@@ -3421,65 +3554,85 @@
       "weak_links": []
     },
     {
-      "domain": "shopify.com",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "EC-256",
-          "cn": "shopify.com",
-          "not_after": "2027-03-06"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "EC-256",
-          "cn": "WE1",
-          "not_after": "2029-02-20"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "EC-384",
-          "cn": "GTS Root R4",
-          "not_after": "2028-01-28"
-        }
-      ],
-      "affected": false,
-      "weak_links": []
+      "domain": "akamaized.net",
+      "status": "error",
+      "error": "no certificate"
     },
     {
-      "domain": "aliyuncs.com",
+      "domain": "azurewebsites.net",
+      "status": "error",
+      "error": "no certificate"
+    },
+    {
+      "domain": "dns-parking.com",
+      "status": "error",
+      "error": "no certificate"
+    },
+    {
+      "domain": "outlook.com",
       "status": "ok",
       "protocol": "TLSv1.3",
       "chain": [
         {
           "depth": 0,
           "role": "leaf",
-          "key": "EC-256",
-          "cn": "aliyuncs.com",
-          "not_after": "2027-04-01"
+          "key": "RSA-2048",
+          "cn": "outlook.com",
+          "not_after": "2027-07-02"
         },
         {
           "depth": 1,
           "role": "intermediate",
           "key": "RSA-2048",
-          "cn": "GlobalSign GCC R46 OV TLS CA 2025",
-          "not_after": "2029-06-23"
+          "cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "not_after": "2031-03-29"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf",
+        "intermediate"
+      ]
+    },
+    {
+      "domain": "forms.gle",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "forms.gle",
+          "not_after": "2027-03-13"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "WR3",
+          "not_after": "2029-02-20"
         },
         {
           "depth": 2,
           "role": "intermediate",
           "key": "RSA-4096",
-          "cn": "GlobalSign Root R46",
+          "cn": "GTS Root R1",
+          "not_after": "2028-01-28"
+        },
+        {
+          "depth": 3,
+          "role": "root",
+          "key": "RSA-2048",
+          "cn": "GlobalSign Root CA",
           "not_after": "2028-01-28"
         }
       ],
       "affected": true,
       "weak_links": [
-        "intermediate"
+        "leaf",
+        "intermediate",
+        "root"
       ]
     },
     {
@@ -3525,118 +3678,34 @@
       ]
     },
     {
-      "domain": "akamaized.net",
-      "status": "error",
-      "error": "no certificate"
-    },
-    {
-      "domain": "azurewebsites.net",
-      "status": "error",
-      "error": "no certificate"
-    },
-    {
-      "domain": "azure.com",
+      "domain": "cnn.com",
       "status": "ok",
       "protocol": "TLSv1.3",
       "chain": [
         {
           "depth": 0,
           "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "gamedev.microsoft.com",
-          "not_after": "2027-03-17"
+          "key": "EC-384",
+          "cn": "cnn.com",
+          "not_after": "2027-03-21"
         },
         {
           "depth": 1,
           "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "Microsoft TLS G2 RSA CA OCSP 02",
-          "not_after": "2029-06-03"
+          "key": "EC-384",
+          "cn": "GlobalSign Atlas E46 OV TLS CA 2026 Q3",
+          "not_after": "2028-04-22"
         },
         {
           "depth": 2,
           "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "Microsoft TLS RSA Root G2",
-          "not_after": "2029-06-19"
+          "key": "EC-384",
+          "cn": "GlobalSign Root E46",
+          "not_after": "2038-01-19"
         }
       ],
-      "affected": true,
-      "weak_links": [
-        "leaf"
-      ]
-    },
-    {
-      "domain": "outlook.com",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "outlook.com",
-          "not_after": "2027-07-02"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
-          "not_after": "2031-03-29"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "leaf",
-        "intermediate"
-      ]
-    },
-    {
-      "domain": "static.microsoft",
-      "status": "error",
-      "error": "no certificate"
-    },
-    {
-      "domain": "forms.gle",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "forms.gle",
-          "not_after": "2027-03-13"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "WR3",
-          "not_after": "2029-02-20"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "GTS Root R1",
-          "not_after": "2028-01-28"
-        },
-        {
-          "depth": 3,
-          "role": "root",
-          "key": "RSA-2048",
-          "cn": "GlobalSign Root CA",
-          "not_after": "2028-01-28"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "leaf",
-        "intermediate",
-        "root"
-      ]
+      "affected": false,
+      "weak_links": []
     },
     {
       "domain": "skyhigh.cloud",
@@ -3663,36 +3732,6 @@
           "key": "RSA-4096",
           "cn": "Sectigo Public Server Authentication Root R46",
           "not_after": "2046-03-21"
-        }
-      ],
-      "affected": false,
-      "weak_links": []
-    },
-    {
-      "domain": "cnn.com",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "EC-384",
-          "cn": "cnn.com",
-          "not_after": "2027-03-21"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "EC-384",
-          "cn": "GlobalSign Atlas E46 OV TLS CA 2026 Q3",
-          "not_after": "2028-04-22"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "EC-384",
-          "cn": "GlobalSign Root E46",
-          "not_after": "2038-01-19"
         }
       ],
       "affected": false,
@@ -3768,106 +3807,14 @@
       ]
     },
     {
-      "domain": "windows.com",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "surface.com",
-          "not_after": "2027-03-13"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "Microsoft TLS G2 RSA CA OCSP 10",
-          "not_after": "2029-06-03"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "Microsoft TLS RSA Root G2",
-          "not_after": "2029-06-19"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "leaf"
-      ]
-    },
-    {
       "domain": "jomodns.com",
       "status": "error",
       "error": "no certificate"
     },
     {
-      "domain": "crashlytics.com",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "EC-256",
-          "cn": "crashlytics.com",
-          "not_after": "2027-02-22"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "WR2",
-          "not_after": "2029-02-20"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "GTS Root R1",
-          "not_after": "2028-01-28"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "intermediate"
-      ]
-    },
-    {
-      "domain": "trbcdn.net",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "cdnvideo.ru",
-          "not_after": "2027-02-17"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "YR1",
-          "not_after": "2028-09-02"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "Root YR",
-          "not_after": "2032-09-02"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "leaf",
-        "intermediate"
-      ]
+      "domain": "static.microsoft",
+      "status": "error",
+      "error": "no certificate"
     },
     {
       "domain": "telegram.org",
@@ -3910,7 +3857,7 @@
       ]
     },
     {
-      "domain": "vk.com",
+      "domain": "telekom.net",
       "status": "ok",
       "protocol": "TLSv1.3",
       "chain": [
@@ -3918,22 +3865,167 @@
           "depth": 0,
           "role": "leaf",
           "key": "RSA-2048",
-          "cn": "*.vk.com",
-          "not_after": "2027-04-01"
+          "cn": "telekom.net",
+          "not_after": "2027-03-24"
         },
         {
           "depth": 1,
           "role": "intermediate",
-          "key": "RSA-3072",
-          "cn": "SSL.com TLS Issuing RSA CA R1",
-          "not_after": "2032-10-18"
+          "key": "RSA-2048",
+          "cn": "telekom.net",
+          "not_after": "2027-03-24"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "YR1",
+          "not_after": "2028-09-02"
+        },
+        {
+          "depth": 3,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "Root YR",
+          "not_after": "2032-09-02"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf",
+        "intermediate",
+        "intermediate"
+      ]
+    },
+    {
+      "domain": "crashlytics.com",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "EC-256",
+          "cn": "crashlytics.com",
+          "not_after": "2027-02-22"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "WR2",
+          "not_after": "2029-02-20"
         },
         {
           "depth": 2,
           "role": "intermediate",
           "key": "RSA-4096",
-          "cn": "SSL.com TLS RSA Root CA 2022",
-          "not_after": "2038-11-03"
+          "cn": "GTS Root R1",
+          "not_after": "2028-01-28"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "intermediate"
+      ]
+    },
+    {
+      "domain": "nic.ru",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "*.nic.ru",
+          "not_after": "2027-06-26"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "GlobalSign GCC R46 OV TLS CA 2025",
+          "not_after": "2029-06-23"
+        },
+        {
+          "depth": 2,
+          "role": "root",
+          "key": "RSA-2048",
+          "cn": "GlobalSign",
+          "not_after": "2029-03-18"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf",
+        "intermediate",
+        "root"
+      ]
+    },
+    {
+      "domain": "trbcdn.net",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "cdnvideo.ru",
+          "not_after": "2027-02-17"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "YR1",
+          "not_after": "2028-09-02"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "Root YR",
+          "not_after": "2032-09-02"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf",
+        "intermediate"
+      ]
+    },
+    {
+      "domain": "shiabank.com",
+      "status": "error",
+      "error": "no certificate"
+    },
+    {
+      "domain": "windows.com",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "surface.com",
+          "not_after": "2027-03-13"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "Microsoft TLS G2 RSA CA OCSP 10",
+          "not_after": "2029-06-03"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "Microsoft TLS RSA Root G2",
+          "not_after": "2029-06-19"
         }
       ],
       "affected": true,
@@ -3942,9 +4034,97 @@
       ]
     },
     {
-      "domain": "telekom.net",
-      "status": "error",
-      "error": "no certificate"
+      "domain": "creativecommons.org",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "EC-384",
+          "cn": "creativecommons.org",
+          "not_after": "2027-02-25"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "EC-384",
+          "cn": "WE6",
+          "not_after": "2029-10-24"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "EC-384",
+          "cn": "GTS Root R4",
+          "not_after": "2028-01-28"
+        }
+      ],
+      "affected": false,
+      "weak_links": []
+    },
+    {
+      "domain": "ubuntu.com",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "ubuntu.com",
+          "not_after": "2027-03-01"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "YR1",
+          "not_after": "2028-09-02"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "Root YR",
+          "not_after": "2032-09-02"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf",
+        "intermediate"
+      ]
+    },
+    {
+      "domain": "hcaptcha.com",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "EC-256",
+          "cn": "hcaptcha.com",
+          "not_after": "2027-03-09"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "EC-256",
+          "cn": "WE1",
+          "not_after": "2029-02-20"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "EC-384",
+          "cn": "GTS Root R4",
+          "not_after": "2028-01-28"
+        }
+      ],
+      "affected": false,
+      "weak_links": []
     },
     {
       "domain": "nytimes.com",
@@ -3973,53 +4153,57 @@
       ]
     },
     {
-      "domain": "creativecommons.org",
+      "domain": "meraki.com",
       "status": "ok",
       "protocol": "TLSv1.3",
       "chain": [
         {
           "depth": 0,
           "role": "leaf",
-          "key": "EC-256",
-          "cn": "creativecommons.org",
-          "not_after": "2027-01-27"
+          "key": "RSA-2048",
+          "cn": "meraki.com",
+          "not_after": "2027-03-14"
         },
         {
           "depth": 1,
           "role": "intermediate",
-          "key": "EC-256",
-          "cn": "WE1",
-          "not_after": "2029-02-20"
+          "key": "RSA-2048",
+          "cn": "Amazon RSA 2048 M04",
+          "not_after": "2030-08-23"
         },
         {
           "depth": 2,
           "role": "intermediate",
-          "key": "EC-384",
-          "cn": "GTS Root R4",
-          "not_after": "2028-01-28"
+          "key": "RSA-2048",
+          "cn": "Amazon Root CA 1",
+          "not_after": "2037-12-31"
         }
       ],
-      "affected": false,
-      "weak_links": []
+      "affected": true,
+      "weak_links": [
+        "leaf",
+        "intermediate",
+        "intermediate"
+      ]
     },
     {
-      "domain": "hcaptcha.com",
+      "domain": "ipify.org",
       "status": "ok",
       "protocol": "TLSv1.3",
       "chain": [
         {
           "depth": 0,
           "role": "leaf",
-          "key": "EC-256",
-          "cn": "hcaptcha.com",
-          "not_after": "2027-03-09"
+          "key": "EC-384",
+          "cn": "ipify.org",
+          "not_after": "2027-02-20"
         },
         {
           "depth": 1,
           "role": "intermediate",
-          "key": "EC-256",
-          "cn": "WE1",
-          "not_after": "2029-02-20"
+          "key": "EC-384",
+          "cn": "WE6",
+          "not_after": "2029-10-24"
         },
         {
           "depth": 2,
@@ -4093,57 +4277,28 @@
       "weak_links": []
     },
     {
-      "domain": "meraki.com",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "meraki.com",
-          "not_after": "2027-03-14"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "Amazon RSA 2048 M04",
-          "not_after": "2030-08-23"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "Amazon Root CA 1",
-          "not_after": "2037-12-31"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "leaf",
-        "intermediate",
-        "intermediate"
-      ]
+      "domain": "spov-msedge.net",
+      "status": "error",
+      "error": "no certificate"
     },
     {
-      "domain": "ipify.org",
+      "domain": "w3.org",
       "status": "ok",
       "protocol": "TLSv1.3",
       "chain": [
         {
           "depth": 0,
           "role": "leaf",
-          "key": "EC-384",
-          "cn": "ipify.org",
-          "not_after": "2027-02-20"
+          "key": "EC-256",
+          "cn": "w3.org",
+          "not_after": "2027-02-02"
         },
         {
           "depth": 1,
           "role": "intermediate",
-          "key": "EC-384",
-          "cn": "WE6",
-          "not_after": "2029-10-24"
+          "key": "EC-256",
+          "cn": "WE1",
+          "not_after": "2029-02-20"
         },
         {
           "depth": 2,
@@ -4157,7 +4312,7 @@
       "weak_links": []
     },
     {
-      "domain": "okcdn.ru",
+      "domain": "vk.com",
       "status": "ok",
       "protocol": "TLSv1.3",
       "chain": [
@@ -4165,22 +4320,22 @@
           "depth": 0,
           "role": "leaf",
           "key": "RSA-2048",
-          "cn": "*.mycdn.me",
-          "not_after": "2027-02-07"
+          "cn": "*.vk.com",
+          "not_after": "2027-04-01"
         },
         {
           "depth": 1,
           "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "HARICA DV TLS RSA",
-          "not_after": "2036-03-15"
+          "key": "RSA-3072",
+          "cn": "SSL.com TLS Issuing RSA CA R1",
+          "not_after": "2032-10-18"
         },
         {
           "depth": 2,
           "role": "intermediate",
           "key": "RSA-4096",
-          "cn": "HARICA TLS RSA Root CA 2021",
-          "not_after": "2029-08-31"
+          "cn": "SSL.com TLS RSA Root CA 2022",
+          "not_after": "2038-11-03"
         }
       ],
       "affected": true,
@@ -4215,7 +4370,7 @@
       ]
     },
     {
-      "domain": "w3.org",
+      "domain": "doi.org",
       "status": "ok",
       "protocol": "TLSv1.3",
       "chain": [
@@ -4223,8 +4378,8 @@
           "depth": 0,
           "role": "leaf",
           "key": "EC-256",
-          "cn": "w3.org",
-          "not_after": "2027-02-02"
+          "cn": "doi.org",
+          "not_after": "2027-02-10"
         },
         {
           "depth": 1,
@@ -4245,7 +4400,7 @@
       "weak_links": []
     },
     {
-      "domain": "ubuntu.com",
+      "domain": "paypal.com",
       "status": "ok",
       "protocol": "TLSv1.3",
       "chain": [
@@ -4253,22 +4408,15 @@
           "depth": 0,
           "role": "leaf",
           "key": "RSA-2048",
-          "cn": "ubuntu.com",
-          "not_after": "2027-03-01"
+          "cn": "paypal.com",
+          "not_after": "2027-04-10"
         },
         {
           "depth": 1,
           "role": "intermediate",
           "key": "RSA-2048",
-          "cn": "YR1",
-          "not_after": "2028-09-02"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "Root YR",
-          "not_after": "2032-09-02"
+          "cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "not_after": "2031-03-29"
         }
       ],
       "affected": true,
@@ -4317,33 +4465,44 @@
       ]
     },
     {
-      "domain": "paypal.com",
+      "domain": "example.com",
       "status": "ok",
       "protocol": "TLSv1.3",
       "chain": [
         {
           "depth": 0,
           "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "paypal.com",
-          "not_after": "2027-04-10"
+          "key": "EC-256",
+          "cn": "example.com",
+          "not_after": "2027-02-22"
         },
         {
           "depth": 1,
           "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
-          "not_after": "2031-03-29"
+          "key": "EC-256",
+          "cn": "Cloudflare TLS Issuing ECC CA 3",
+          "not_after": "2035-05-27"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "EC-384",
+          "cn": "SSL.com TLS Transit ECC CA R2",
+          "not_after": "2037-10-17"
+        },
+        {
+          "depth": 3,
+          "role": "intermediate",
+          "key": "EC-384",
+          "cn": "SSL.com TLS ECC Root CA 2022",
+          "not_after": "2028-12-31"
         }
       ],
-      "affected": true,
-      "weak_links": [
-        "leaf",
-        "intermediate"
-      ]
+      "affected": false,
+      "weak_links": []
     },
     {
-      "domain": "doi.org",
+      "domain": "discord.com",
       "status": "ok",
       "protocol": "TLSv1.3",
       "chain": [
@@ -4351,15 +4510,15 @@
           "depth": 0,
           "role": "leaf",
           "key": "EC-256",
-          "cn": "doi.org",
-          "not_after": "2027-02-10"
+          "cn": "discord.com",
+          "not_after": "2027-02-23"
         },
         {
           "depth": 1,
           "role": "intermediate",
-          "key": "EC-256",
-          "cn": "WE1",
-          "not_after": "2029-02-20"
+          "key": "EC-384",
+          "cn": "WE6",
+          "not_after": "2029-10-24"
         },
         {
           "depth": 2,
@@ -4371,6 +4530,38 @@
       ],
       "affected": false,
       "weak_links": []
+    },
+    {
+      "domain": "pki.goog",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "EC-256",
+          "cn": "*.pki.goog",
+          "not_after": "2027-02-22"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "WR2",
+          "not_after": "2029-02-20"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "GTS Root R1",
+          "not_after": "2028-01-28"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "intermediate"
+      ]
     },
     {
       "domain": "gravatar.com",
@@ -4410,71 +4601,38 @@
       "weak_links": []
     },
     {
-      "domain": "spov-msedge.net",
-      "status": "error",
-      "error": "no certificate"
-    },
-    {
-      "domain": "pki.goog",
+      "domain": "max.com",
       "status": "ok",
       "protocol": "TLSv1.3",
       "chain": [
         {
           "depth": 0,
           "role": "leaf",
-          "key": "EC-256",
-          "cn": "*.pki.goog",
-          "not_after": "2027-02-22"
+          "key": "RSA-2048",
+          "cn": "max.com",
+          "not_after": "2027-04-28"
         },
         {
           "depth": 1,
           "role": "intermediate",
           "key": "RSA-2048",
-          "cn": "WR2",
-          "not_after": "2029-02-20"
+          "cn": "Amazon RSA 2048 M04",
+          "not_after": "2030-08-23"
         },
         {
           "depth": 2,
           "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "GTS Root R1",
-          "not_after": "2028-01-28"
+          "key": "RSA-2048",
+          "cn": "Amazon Root CA 1",
+          "not_after": "2037-12-31"
         }
       ],
       "affected": true,
       "weak_links": [
+        "leaf",
+        "intermediate",
         "intermediate"
       ]
-    },
-    {
-      "domain": "discord.com",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "EC-256",
-          "cn": "discord.com",
-          "not_after": "2027-02-23"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "EC-384",
-          "cn": "WE6",
-          "not_after": "2029-10-24"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "EC-384",
-          "cn": "GTS Root R4",
-          "not_after": "2028-01-28"
-        }
-      ],
-      "affected": false,
-      "weak_links": []
     },
     {
       "domain": "pages.dev",
@@ -4507,6 +4665,38 @@
       "weak_links": []
     },
     {
+      "domain": "okcdn.ru",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "*.mycdn.me",
+          "not_after": "2027-02-07"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "HARICA DV TLS RSA",
+          "not_after": "2036-03-15"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "HARICA TLS RSA Root CA 2021",
+          "not_after": "2029-08-31"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf"
+      ]
+    },
+    {
       "domain": "flickr.com",
       "status": "ok",
       "protocol": "TLSv1.3",
@@ -4537,133 +4727,6 @@
       "weak_links": [
         "leaf",
         "intermediate",
-        "intermediate"
-      ]
-    },
-    {
-      "domain": "example.com",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "EC-256",
-          "cn": "example.com",
-          "not_after": "2027-02-22"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "EC-256",
-          "cn": "Cloudflare TLS Issuing ECC CA 3",
-          "not_after": "2035-05-27"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "EC-384",
-          "cn": "SSL.com TLS Transit ECC CA R2",
-          "not_after": "2037-10-17"
-        },
-        {
-          "depth": 3,
-          "role": "intermediate",
-          "key": "EC-384",
-          "cn": "SSL.com TLS ECC Root CA 2022",
-          "not_after": "2028-12-31"
-        }
-      ],
-      "affected": false,
-      "weak_links": []
-    },
-    {
-      "domain": "nic.ru",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "*.nic.ru",
-          "not_after": "2027-06-26"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "GlobalSign GCC R46 OV TLS CA 2025",
-          "not_after": "2029-06-23"
-        },
-        {
-          "depth": 2,
-          "role": "root",
-          "key": "RSA-2048",
-          "cn": "GlobalSign",
-          "not_after": "2029-03-18"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "leaf",
-        "intermediate",
-        "root"
-      ]
-    },
-    {
-      "domain": "reg.ru",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-4096",
-          "cn": "www.reg.ru",
-          "not_after": "2027-06-10"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "GlobalSign GCC R46 EV TLS CA 2025",
-          "not_after": "2029-06-23"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "GlobalSign Root R46",
-          "not_after": "2029-03-18"
-        }
-      ],
-      "affected": false,
-      "weak_links": []
-    },
-    {
-      "domain": "mts.ru",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "mts.ru",
-          "not_after": "2027-05-03"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "GlobalSign GCC R46 DV TLS CA 2025",
-          "not_after": "2029-06-23"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "leaf",
         "intermediate"
       ]
     },
@@ -4734,51 +4797,42 @@
       ]
     },
     {
-      "domain": "astrumu.io",
-      "status": "error",
-      "error": "TimeoutExpired"
-    },
-    {
-      "domain": "mobile.de",
+      "domain": "reg.ru",
       "status": "ok",
       "protocol": "TLSv1.3",
       "chain": [
         {
           "depth": 0,
           "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "mobile.de",
-          "not_after": "2027-04-21"
+          "key": "RSA-4096",
+          "cn": "www.reg.ru",
+          "not_after": "2027-06-10"
         },
         {
           "depth": 1,
           "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "Amazon RSA 2048 M01",
-          "not_after": "2030-08-23"
+          "key": "RSA-4096",
+          "cn": "GlobalSign GCC R46 EV TLS CA 2025",
+          "not_after": "2029-06-23"
         },
         {
           "depth": 2,
           "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "Amazon Root CA 1",
-          "not_after": "2037-12-31"
+          "key": "RSA-4096",
+          "cn": "GlobalSign Root R46",
+          "not_after": "2029-03-18"
         }
       ],
-      "affected": true,
-      "weak_links": [
-        "leaf",
-        "intermediate",
-        "intermediate"
-      ]
+      "affected": false,
+      "weak_links": []
     },
     {
-      "domain": "dnsowl.com",
+      "domain": "playstation.net",
       "status": "error",
       "error": "no certificate"
     },
     {
-      "domain": "playstation.net",
+      "domain": "dnsowl.com",
       "status": "error",
       "error": "no certificate"
     },
@@ -4825,19 +4879,40 @@
       "error": "no certificate"
     },
     {
-      "domain": "omtrdc.net",
-      "status": "error",
-      "error": "no certificate"
-    },
-    {
       "domain": "ksyuncdn.com",
       "status": "error",
       "error": "no certificate"
     },
     {
-      "domain": "lsrelayaccess.com",
+      "domain": "mts.ru",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "mts.ru",
+          "not_after": "2027-05-03"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "GlobalSign GCC R46 DV TLS CA 2025",
+          "not_after": "2029-06-23"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf",
+        "intermediate"
+      ]
+    },
+    {
+      "domain": "omtrdc.net",
       "status": "error",
-      "error": "TimeoutExpired"
+      "error": "no certificate"
     },
     {
       "domain": "soundcloud.com",
@@ -4874,45 +4949,6 @@
       ]
     },
     {
-      "domain": "quickconnect.to",
-      "status": "ok",
-      "protocol": "TLSv1.2",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "*.quickconnect.to",
-          "not_after": "2027-02-09"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-3072",
-          "cn": "Sectigo Public Server Authentication CA DV R36",
-          "not_after": "2036-03-21"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "Sectigo Public Server Authentication Root R46",
-          "not_after": "2038-01-18"
-        },
-        {
-          "depth": 3,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "USERTrust RSA Certification Authority",
-          "not_after": "2028-12-31"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "leaf"
-      ]
-    },
-    {
       "domain": "app-measurement.com",
       "status": "ok",
       "protocol": "TLSv1.3",
@@ -4941,6 +4977,40 @@
       ],
       "affected": true,
       "weak_links": [
+        "intermediate"
+      ]
+    },
+    {
+      "domain": "mobile.de",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "mobile.de",
+          "not_after": "2027-04-21"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "Amazon RSA 2048 M01",
+          "not_after": "2030-08-23"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "Amazon Root CA 1",
+          "not_after": "2037-12-31"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf",
+        "intermediate",
         "intermediate"
       ]
     },
@@ -5146,38 +5216,6 @@
       "weak_links": []
     },
     {
-      "domain": "google-analytics.com",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "EC-256",
-          "cn": "*.google-analytics.com",
-          "not_after": "2027-02-22"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "WR2",
-          "not_after": "2029-02-20"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "GTS Root R1",
-          "not_after": "2028-01-28"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "intermediate"
-      ]
-    },
-    {
       "domain": "googletagservices.com",
       "status": "error",
       "error": "no certificate"
@@ -5186,6 +5224,36 @@
       "domain": "ttdns2.com",
       "status": "error",
       "error": "no certificate"
+    },
+    {
+      "domain": "roku.com",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "EC-256",
+          "cn": "roku.com",
+          "not_after": "2027-02-09"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "EC-256",
+          "cn": "WE1",
+          "not_after": "2029-02-20"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "EC-384",
+          "cn": "GTS Root R4",
+          "not_after": "2028-01-28"
+        }
+      ],
+      "affected": false,
+      "weak_links": []
     },
     {
       "domain": "kaspersky.com",
@@ -5214,38 +5282,9 @@
       ]
     },
     {
-      "domain": "max.com",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "max.com",
-          "not_after": "2027-04-28"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "Amazon RSA 2048 M04",
-          "not_after": "2030-08-23"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "Amazon Root CA 1",
-          "not_after": "2037-12-31"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "leaf",
-        "intermediate",
-        "intermediate"
-      ]
+      "domain": "crcdn.pro",
+      "status": "error",
+      "error": "no certificate"
     },
     {
       "domain": "vk.ru",
@@ -5281,7 +5320,7 @@
       ]
     },
     {
-      "domain": "roku.com",
+      "domain": "google-analytics.com",
       "status": "ok",
       "protocol": "TLSv1.3",
       "chain": [
@@ -5289,31 +5328,67 @@
           "depth": 0,
           "role": "leaf",
           "key": "EC-256",
-          "cn": "roku.com",
-          "not_after": "2027-02-09"
+          "cn": "*.google-analytics.com",
+          "not_after": "2027-02-22"
         },
         {
           "depth": 1,
           "role": "intermediate",
-          "key": "EC-256",
-          "cn": "WE1",
+          "key": "RSA-2048",
+          "cn": "WR2",
           "not_after": "2029-02-20"
         },
         {
           "depth": 2,
           "role": "intermediate",
-          "key": "EC-384",
-          "cn": "GTS Root R4",
+          "key": "RSA-4096",
+          "cn": "GTS Root R1",
           "not_after": "2028-01-28"
         }
       ],
-      "affected": false,
-      "weak_links": []
+      "affected": true,
+      "weak_links": [
+        "intermediate"
+      ]
     },
     {
-      "domain": "crcdn.pro",
-      "status": "error",
-      "error": "no certificate"
+      "domain": "quickconnect.to",
+      "status": "ok",
+      "protocol": "TLSv1.2",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "*.quickconnect.to",
+          "not_after": "2027-02-09"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-3072",
+          "cn": "Sectigo Public Server Authentication CA DV R36",
+          "not_after": "2036-03-21"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "Sectigo Public Server Authentication Root R46",
+          "not_after": "2038-01-18"
+        },
+        {
+          "depth": 3,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "USERTrust RSA Certification Authority",
+          "not_after": "2028-12-31"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf"
+      ]
     },
     {
       "domain": "azureedge.net",
@@ -5321,43 +5396,41 @@
       "error": "no certificate"
     },
     {
-      "domain": "tbcache.com",
-      "status": "error",
-      "error": "TimeoutExpired"
-    },
-    {
-      "domain": "scorecardresearch.com",
+      "domain": "nist.gov",
       "status": "ok",
       "protocol": "TLSv1.3",
       "chain": [
         {
           "depth": 0,
           "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "*.scorecardresearch.com",
-          "not_after": "2027-03-20"
+          "key": "EC-256",
+          "cn": "nist.gov",
+          "not_after": "2027-03-26"
         },
         {
           "depth": 1,
           "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "Amazon RSA 2048 M04",
-          "not_after": "2030-08-23"
+          "key": "EC-384",
+          "cn": "YE2",
+          "not_after": "2028-09-02"
         },
         {
           "depth": 2,
           "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "Amazon Root CA 1",
-          "not_after": "2037-12-31"
+          "key": "EC-384",
+          "cn": "Root YE",
+          "not_after": "2032-09-02"
+        },
+        {
+          "depth": 3,
+          "role": "intermediate",
+          "key": "EC-384",
+          "cn": "ISRG Root X2",
+          "not_after": "2032-09-02"
         }
       ],
-      "affected": true,
-      "weak_links": [
-        "leaf",
-        "intermediate",
-        "intermediate"
-      ]
+      "affected": false,
+      "weak_links": []
     },
     {
       "domain": "sciencedirect.com",
@@ -5390,7 +5463,7 @@
       "weak_links": []
     },
     {
-      "domain": "nist.gov",
+      "domain": "freilassing.ru",
       "status": "ok",
       "protocol": "TLSv1.3",
       "chain": [
@@ -5398,26 +5471,38 @@
           "depth": 0,
           "role": "leaf",
           "key": "EC-256",
-          "cn": "nist.gov",
-          "not_after": "2027-02-22"
+          "cn": "freilassing.ru",
+          "not_after": "2027-03-27"
         },
         {
           "depth": 1,
           "role": "intermediate",
           "key": "EC-384",
-          "cn": "WE6",
-          "not_after": "2029-10-24"
+          "cn": "YE2",
+          "not_after": "2028-09-02"
         },
         {
           "depth": 2,
           "role": "intermediate",
           "key": "EC-384",
-          "cn": "GTS Root R4",
-          "not_after": "2028-01-28"
+          "cn": "Root YE",
+          "not_after": "2032-09-02"
+        },
+        {
+          "depth": 3,
+          "role": "intermediate",
+          "key": "EC-384",
+          "cn": "ISRG Root X2",
+          "not_after": "2032-09-02"
         }
       ],
       "affected": false,
       "weak_links": []
+    },
+    {
+      "domain": "iiko.it",
+      "status": "error",
+      "error": "no certificate"
     },
     {
       "domain": "oracle.com",
@@ -5454,99 +5539,6 @@
       ]
     },
     {
-      "domain": "bbc.com",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "www.bbc.com",
-          "not_after": "2027-01-24"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "GlobalSign GCC R46 OV TLS CA 2025",
-          "not_after": "2029-06-23"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "GlobalSign Root R46",
-          "not_after": "2029-03-18"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "leaf",
-        "intermediate"
-      ]
-    },
-    {
-      "domain": "godaddy.com",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "EC-256",
-          "cn": "godaddy.com",
-          "not_after": "2027-02-23"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "EC-384",
-          "cn": "WE6",
-          "not_after": "2029-10-24"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "EC-384",
-          "cn": "GTS Root R4",
-          "not_after": "2028-01-28"
-        }
-      ],
-      "affected": false,
-      "weak_links": []
-    },
-    {
-      "domain": "stripe.com",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "EC-256",
-          "cn": "stripe.com",
-          "not_after": "2027-05-09"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "EC-384",
-          "cn": "DigiCert G5 TLS ECC SHA384 2021 CA1",
-          "not_after": "2031-04-13"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "EC-384",
-          "cn": "DigiCert TLS ECC P384 Root G5",
-          "not_after": "2036-03-30"
-        }
-      ],
-      "affected": false,
-      "weak_links": []
-    },
-    {
       "domain": "weather.com",
       "status": "ok",
       "protocol": "TLSv1.3",
@@ -5568,111 +5560,6 @@
       ],
       "affected": false,
       "weak_links": []
-    },
-    {
-      "domain": "iiko.it",
-      "status": "error",
-      "error": "no certificate"
-    },
-    {
-      "domain": "mit.edu",
-      "status": "ok",
-      "protocol": "TLSv1.2",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "web.mit.edu",
-          "not_after": "2027-04-01"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "GeoTrust TLS RSA CA G1",
-          "not_after": "2027-11-02"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "leaf",
-        "intermediate"
-      ]
-    },
-    {
-      "domain": "manulife-sinochem.com",
-      "status": "error",
-      "error": "TimeoutExpired"
-    },
-    {
-      "domain": "forbes.com",
-      "status": "ok",
-      "protocol": "TLSv1.2",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "forbes.com",
-          "not_after": "2027-05-15"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "GlobalSign Atlas R46 DV TLS CA 2026 Q4",
-          "not_after": "2028-07-21"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "GlobalSign Root R46",
-          "not_after": "2029-03-18"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "leaf"
-      ]
-    },
-    {
-      "domain": "shiabank.com",
-      "status": "error",
-      "error": "no certificate"
-    },
-    {
-      "domain": "comcast.net",
-      "status": "ok",
-      "protocol": "TLSv1.2",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "comcast.net",
-          "not_after": "2027-06-30"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-3072",
-          "cn": "Sectigo Public Server Authentication CA OV R36",
-          "not_after": "2036-03-21"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "Sectigo Public Server Authentication Root R46",
-          "not_after": "2038-01-18"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "leaf"
-      ]
     },
     {
       "domain": "anthropic.com",
@@ -5712,14 +5599,336 @@
       "weak_links": []
     },
     {
+      "domain": "godaddy.com",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "EC-256",
+          "cn": "godaddy.com",
+          "not_after": "2027-02-23"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "EC-384",
+          "cn": "WE6",
+          "not_after": "2029-10-24"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "EC-384",
+          "cn": "GTS Root R4",
+          "not_after": "2028-01-28"
+        }
+      ],
+      "affected": false,
+      "weak_links": []
+    },
+    {
+      "domain": "myhuaweicloud.com",
+      "status": "error",
+      "error": "no certificate"
+    },
+    {
+      "domain": "bbc.com",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "www.bbc.com",
+          "not_after": "2027-01-24"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "GlobalSign GCC R46 OV TLS CA 2025",
+          "not_after": "2029-06-23"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "GlobalSign Root R46",
+          "not_after": "2029-03-18"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf",
+        "intermediate"
+      ]
+    },
+    {
+      "domain": "stripe.com",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "EC-256",
+          "cn": "stripe.com",
+          "not_after": "2027-05-09"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "EC-384",
+          "cn": "DigiCert G5 TLS ECC SHA384 2021 CA1",
+          "not_after": "2031-04-13"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "EC-384",
+          "cn": "DigiCert TLS ECC P384 Root G5",
+          "not_after": "2036-03-30"
+        }
+      ],
+      "affected": false,
+      "weak_links": []
+    },
+    {
+      "domain": "sl-reverse.com",
+      "status": "error",
+      "error": "no certificate"
+    },
+    {
+      "domain": "lsrelayaccess.com",
+      "status": "error",
+      "error": "TimeoutExpired"
+    },
+    {
+      "domain": "comcast.net",
+      "status": "ok",
+      "protocol": "TLSv1.2",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "comcast.net",
+          "not_after": "2027-06-30"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-3072",
+          "cn": "Sectigo Public Server Authentication CA OV R36",
+          "not_after": "2036-03-21"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "Sectigo Public Server Authentication Root R46",
+          "not_after": "2038-01-18"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf"
+      ]
+    },
+    {
+      "domain": "mit.edu",
+      "status": "ok",
+      "protocol": "TLSv1.2",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "web.mit.edu",
+          "not_after": "2027-04-01"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "GeoTrust TLS RSA CA G1",
+          "not_after": "2027-11-02"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf",
+        "intermediate"
+      ]
+    },
+    {
       "domain": "hichina.com",
       "status": "error",
       "error": "no certificate"
     },
     {
+      "domain": "scorecardresearch.com",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "*.scorecardresearch.com",
+          "not_after": "2027-03-20"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "Amazon RSA 2048 M04",
+          "not_after": "2030-08-23"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "Amazon Root CA 1",
+          "not_after": "2037-12-31"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf",
+        "intermediate",
+        "intermediate"
+      ]
+    },
+    {
+      "domain": "rbxcdn.com",
+      "status": "error",
+      "error": "no certificate"
+    },
+    {
+      "domain": "tbcache.com",
+      "status": "error",
+      "error": "TimeoutExpired"
+    },
+    {
+      "domain": "forbes.com",
+      "status": "ok",
+      "protocol": "TLSv1.2",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "forbes.com",
+          "not_after": "2027-05-15"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "GlobalSign Atlas R46 DV TLS CA 2026 Q4",
+          "not_after": "2028-07-21"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "GlobalSign Root R46",
+          "not_after": "2029-03-18"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf"
+      ]
+    },
+    {
+      "domain": "applovin.com",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "applovin.com",
+          "not_after": "2027-02-08"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "WR3",
+          "not_after": "2029-02-20"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "GTS Root R1",
+          "not_after": "2028-01-28"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf",
+        "intermediate"
+      ]
+    },
+    {
       "domain": "mtgglobals.com",
       "status": "error",
       "error": "no certificate"
+    },
+    {
+      "domain": "wsdvs.com",
+      "status": "error",
+      "error": "no certificate"
+    },
+    {
+      "domain": "aliyuncsslbintl.com",
+      "status": "error",
+      "error": "no certificate"
+    },
+    {
+      "domain": "twitch.tv",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "twitch.tv",
+          "not_after": "2027-04-12"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "GlobalSign Atlas R46 DV TLS CA 2026 Q3",
+          "not_after": "2028-04-22"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "GlobalSign Root R46",
+          "not_after": "2029-03-18"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf"
+      ]
+    },
+    {
+      "domain": "manulife-sinochem.com",
+      "status": "error",
+      "error": "TimeoutExpired"
     },
     {
       "domain": "cisco.com",
@@ -5788,76 +5997,6 @@
       ]
     },
     {
-      "domain": "applovin.com",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "applovin.com",
-          "not_after": "2027-02-08"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "WR3",
-          "not_after": "2029-02-20"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "GTS Root R1",
-          "not_after": "2028-01-28"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "leaf",
-        "intermediate"
-      ]
-    },
-    {
-      "domain": "twitch.tv",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "twitch.tv",
-          "not_after": "2027-04-12"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "GlobalSign Atlas R46 DV TLS CA 2026 Q3",
-          "not_after": "2028-04-22"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "GlobalSign Root R46",
-          "not_after": "2029-03-18"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "leaf"
-      ]
-    },
-    {
-      "domain": "wsdvs.com",
-      "status": "error",
-      "error": "no certificate"
-    },
-    {
       "domain": "amplitude.com",
       "status": "ok",
       "protocol": "TLSv1.3",
@@ -5897,11 +6036,6 @@
       "error": "no certificate"
     },
     {
-      "domain": "avcdn.net",
-      "status": "error",
-      "error": "no certificate"
-    },
-    {
       "domain": "bbc.co.uk",
       "status": "ok",
       "protocol": "TLSv1.3",
@@ -5935,22 +6069,7 @@
       ]
     },
     {
-      "domain": "aliyuncsslbintl.com",
-      "status": "error",
-      "error": "no certificate"
-    },
-    {
-      "domain": "shopifysvc.com",
-      "status": "error",
-      "error": "no certificate"
-    },
-    {
-      "domain": "myhuaweicloud.com",
-      "status": "error",
-      "error": "no certificate"
-    },
-    {
-      "domain": "rbxcdn.com",
+      "domain": "xcal.tv",
       "status": "error",
       "error": "no certificate"
     },
@@ -5992,66 +6111,9 @@
       "weak_links": []
     },
     {
-      "domain": "adtrafficquality.google",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "EC-256",
-          "cn": "adtrafficquality.google",
-          "not_after": "2027-02-22"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "WR2",
-          "not_after": "2029-02-20"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "GTS Root R1",
-          "not_after": "2028-01-28"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "intermediate"
-      ]
-    },
-    {
-      "domain": "researchgate.net",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "EC-256",
-          "cn": "researchgate.net",
-          "not_after": "2027-02-10"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "EC-256",
-          "cn": "WE1",
-          "not_after": "2029-02-20"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "EC-384",
-          "cn": "GTS Root R4",
-          "not_after": "2028-01-28"
-        }
-      ],
-      "affected": false,
-      "weak_links": []
+      "domain": "shopifysvc.com",
+      "status": "error",
+      "error": "no certificate"
     },
     {
       "domain": "googleblog.com",
@@ -6084,11 +6146,6 @@
       "weak_links": [
         "intermediate"
       ]
-    },
-    {
-      "domain": "xcal.tv",
-      "status": "error",
-      "error": "no certificate"
     },
     {
       "domain": "xiaomi.com",
@@ -6131,6 +6188,73 @@
       ]
     },
     {
+      "domain": "researchgate.net",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "EC-256",
+          "cn": "researchgate.net",
+          "not_after": "2027-02-10"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "EC-256",
+          "cn": "WE1",
+          "not_after": "2029-02-20"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "EC-384",
+          "cn": "GTS Root R4",
+          "not_after": "2028-01-28"
+        }
+      ],
+      "affected": false,
+      "weak_links": []
+    },
+    {
+      "domain": "avcdn.net",
+      "status": "error",
+      "error": "no certificate"
+    },
+    {
+      "domain": "adtrafficquality.google",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "EC-256",
+          "cn": "adtrafficquality.google",
+          "not_after": "2027-02-22"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "WR2",
+          "not_after": "2029-02-20"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "GTS Root R1",
+          "not_after": "2028-01-28"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "intermediate"
+      ]
+    },
+    {
       "domain": "namecheap.com",
       "status": "ok",
       "protocol": "TLSv1.3",
@@ -6161,9 +6285,29 @@
       "weak_links": []
     },
     {
+      "domain": "visa.cn",
+      "status": "error",
+      "error": "no certificate"
+    },
+    {
       "domain": "bytefcdn-oversea.com",
       "status": "error",
       "error": "no certificate"
+    },
+    {
+      "domain": "yandexcloud.net",
+      "status": "error",
+      "error": "no certificate"
+    },
+    {
+      "domain": "alibabadns.com",
+      "status": "error",
+      "error": "no certificate"
+    },
+    {
+      "domain": "nflximg.com",
+      "status": "error",
+      "error": "TimeoutExpired"
     },
     {
       "domain": "t.co",
@@ -6201,88 +6345,6 @@
       ],
       "affected": false,
       "weak_links": []
-    },
-    {
-      "domain": "ttvnw.net",
-      "status": "error",
-      "error": "no certificate"
-    },
-    {
-      "domain": "who.int",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "EC-256",
-          "cn": "who.int",
-          "not_after": "2027-02-24"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "EC-256",
-          "cn": "WE1",
-          "not_after": "2029-02-20"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "EC-384",
-          "cn": "GTS Root R4",
-          "not_after": "2028-01-28"
-        }
-      ],
-      "affected": false,
-      "weak_links": []
-    },
-    {
-      "domain": "yandexcloud.net",
-      "status": "error",
-      "error": "no certificate"
-    },
-    {
-      "domain": "freilassing.ru",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "EC-256",
-          "cn": "freilassing.ru",
-          "not_after": "2027-01-26"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "EC-384",
-          "cn": "YE1",
-          "not_after": "2028-09-02"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "EC-384",
-          "cn": "Root YE",
-          "not_after": "2032-09-02"
-        },
-        {
-          "depth": 3,
-          "role": "intermediate",
-          "key": "EC-384",
-          "cn": "ISRG Root X2",
-          "not_after": "2032-09-02"
-        }
-      ],
-      "affected": false,
-      "weak_links": []
-    },
-    {
-      "domain": "alibabadns.com",
-      "status": "error",
-      "error": "no certificate"
     },
     {
       "domain": "cpanel.net",
@@ -6351,38 +6413,39 @@
       ]
     },
     {
-      "domain": "onelink.me",
+      "domain": "who.int",
       "status": "ok",
       "protocol": "TLSv1.3",
       "chain": [
         {
           "depth": 0,
           "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "onelink.me",
-          "not_after": "2027-07-07"
+          "key": "EC-256",
+          "cn": "who.int",
+          "not_after": "2027-02-24"
         },
         {
           "depth": 1,
           "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "Amazon RSA 2048 S21",
-          "not_after": "2029-07-07"
+          "key": "EC-256",
+          "cn": "WE1",
+          "not_after": "2029-02-20"
         },
         {
           "depth": 2,
           "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "Amazon Root CA 1",
-          "not_after": "2037-12-31"
+          "key": "EC-384",
+          "cn": "GTS Root R4",
+          "not_after": "2028-01-28"
         }
       ],
-      "affected": true,
-      "weak_links": [
-        "leaf",
-        "intermediate",
-        "intermediate"
-      ]
+      "affected": false,
+      "weak_links": []
+    },
+    {
+      "domain": "amazon-adsystem.com",
+      "status": "error",
+      "error": "TimeoutExpired"
     },
     {
       "domain": "dnsmadeeasy.com",
@@ -6431,7 +6494,7 @@
       ]
     },
     {
-      "domain": "sl-reverse.com",
+      "domain": "ttvnw.net",
       "status": "error",
       "error": "no certificate"
     },
@@ -6445,13 +6508,13 @@
           "role": "leaf",
           "key": "RSA-2048",
           "cn": "linktr.ee",
-          "not_after": "2027-01-26"
+          "not_after": "2027-03-26"
         },
         {
           "depth": 1,
           "role": "intermediate",
           "key": "RSA-2048",
-          "cn": "YR1",
+          "cn": "YR2",
           "not_after": "2028-09-02"
         },
         {
@@ -6469,9 +6532,48 @@
       ]
     },
     {
+      "domain": "macromedia.com",
+      "status": "error",
+      "error": "TimeoutExpired"
+    },
+    {
       "domain": "online-metrix.net",
       "status": "error",
       "error": "no certificate"
+    },
+    {
+      "domain": "onelink.me",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "onelink.me",
+          "not_after": "2027-07-07"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "Amazon RSA 2048 S21",
+          "not_after": "2029-07-07"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "Amazon Root CA 1",
+          "not_after": "2037-12-31"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf",
+        "intermediate",
+        "intermediate"
+      ]
     },
     {
       "domain": "imdb.com",
@@ -6518,16 +6620,16 @@
       "error": "no certificate"
     },
     {
-      "domain": "salesforce.com",
+      "domain": "datadoghq.com",
       "status": "ok",
       "protocol": "TLSv1.3",
       "chain": [
         {
           "depth": 0,
           "role": "leaf",
-          "key": "EC-256",
-          "cn": "salesforce.com",
-          "not_after": "2027-04-09"
+          "key": "RSA-2048",
+          "cn": "*.datadoghq.com",
+          "not_after": "2027-03-25"
         },
         {
           "depth": 1,
@@ -6539,38 +6641,7 @@
       ],
       "affected": true,
       "weak_links": [
-        "intermediate"
-      ]
-    },
-    {
-      "domain": "alidns.com",
-      "status": "ok",
-      "protocol": "TLSv1.2",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "EC-256",
-          "cn": "*.alibaba.com",
-          "not_after": "2027-03-26"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "GlobalSign GCC R46 OV TLS CA 2025",
-          "not_after": "2029-06-23"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "GlobalSign Root R46",
-          "not_after": "2028-01-28"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
+        "leaf",
         "intermediate"
       ]
     },
@@ -6612,130 +6683,6 @@
       "weak_links": []
     },
     {
-      "domain": "canva.com",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "",
-          "not_after": "2027-01-29"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "YR1",
-          "not_after": "2028-09-02"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "Root YR",
-          "not_after": "2032-09-02"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "leaf",
-        "intermediate"
-      ]
-    },
-    {
-      "domain": "datadoghq.com",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "*.datadoghq.com",
-          "not_after": "2027-03-25"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-2048",
-          "cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
-          "not_after": "2031-03-29"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "leaf",
-        "intermediate"
-      ]
-    },
-    {
-      "domain": "telecid.ru",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "EC-256",
-          "cn": "cmediahub.ru",
-          "not_after": "2026-12-31"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "EC-384",
-          "cn": "YE1",
-          "not_after": "2028-09-02"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "EC-384",
-          "cn": "Root YE",
-          "not_after": "2032-09-02"
-        },
-        {
-          "depth": 3,
-          "role": "intermediate",
-          "key": "EC-384",
-          "cn": "ISRG Root X2",
-          "not_after": "2032-09-02"
-        }
-      ],
-      "affected": false,
-      "weak_links": []
-    },
-    {
-      "domain": "demdex.net",
-      "status": "error",
-      "error": "no certificate"
-    },
-    {
-      "domain": "ibm.com",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "EC-256",
-          "cn": "ibm.com",
-          "not_after": "2027-04-25"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "EC-384",
-          "cn": "DigiCert Global G3 TLS ECC SHA384 2020 CA1",
-          "not_after": "2031-04-13"
-        }
-      ],
-      "affected": false,
-      "weak_links": []
-    },
-    {
       "domain": "nature.com",
       "status": "ok",
       "protocol": "TLSv1.3",
@@ -6769,17 +6716,7 @@
       ]
     },
     {
-      "domain": "amazon-adsystem.com",
-      "status": "error",
-      "error": "TimeoutExpired"
-    },
-    {
-      "domain": "cdn-apple.com",
-      "status": "error",
-      "error": "no certificate"
-    },
-    {
-      "domain": "slack.com",
+      "domain": "canva.com",
       "status": "ok",
       "protocol": "TLSv1.3",
       "chain": [
@@ -6787,14 +6724,14 @@
           "depth": 0,
           "role": "leaf",
           "key": "RSA-2048",
-          "cn": "slack.com",
-          "not_after": "2027-03-10"
+          "cn": "",
+          "not_after": "2027-01-29"
         },
         {
           "depth": 1,
           "role": "intermediate",
           "key": "RSA-2048",
-          "cn": "YR2",
+          "cn": "YR1",
           "not_after": "2028-09-02"
         },
         {
@@ -6812,14 +6749,37 @@
       ]
     },
     {
-      "domain": "vercel-dns-016.com",
+      "domain": "ibm.com",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "EC-256",
+          "cn": "ibm.com",
+          "not_after": "2027-04-25"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "EC-384",
+          "cn": "DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+          "not_after": "2031-04-13"
+        }
+      ],
+      "affected": false,
+      "weak_links": []
+    },
+    {
+      "domain": "cdn-apple.com",
       "status": "error",
       "error": "no certificate"
     },
     {
-      "domain": "nflximg.com",
+      "domain": "vercel-dns-016.com",
       "status": "error",
-      "error": "TimeoutExpired"
+      "error": "no certificate"
     },
     {
       "domain": "www.gov.uk",
@@ -6851,6 +6811,31 @@
       "affected": true,
       "weak_links": [
         "leaf"
+      ]
+    },
+    {
+      "domain": "salesforce.com",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "EC-256",
+          "cn": "salesforce.com",
+          "not_after": "2027-04-09"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "not_after": "2031-03-29"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "intermediate"
       ]
     },
     {
@@ -6891,14 +6876,79 @@
       "weak_links": []
     },
     {
-      "domain": "sfx.ms",
+      "domain": "slack.com",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "slack.com",
+          "not_after": "2027-03-10"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-2048",
+          "cn": "YR2",
+          "not_after": "2028-09-02"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "Root YR",
+          "not_after": "2032-09-02"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf",
+        "intermediate"
+      ]
+    },
+    {
+      "domain": "demdex.net",
       "status": "error",
       "error": "no certificate"
     },
     {
-      "domain": "visa.cn",
-      "status": "error",
-      "error": "no certificate"
+      "domain": "telecid.ru",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "EC-256",
+          "cn": "cmediahub.ru",
+          "not_after": "2026-12-31"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "EC-384",
+          "cn": "YE1",
+          "not_after": "2028-09-02"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "EC-384",
+          "cn": "Root YE",
+          "not_after": "2032-09-02"
+        },
+        {
+          "depth": 3,
+          "role": "intermediate",
+          "key": "EC-384",
+          "cn": "ISRG Root X2",
+          "not_after": "2032-09-02"
+        }
+      ],
+      "affected": false,
+      "weak_links": []
     },
     {
       "domain": "steampowered.com",
@@ -6931,38 +6981,6 @@
       "weak_links": [
         "leaf",
         "intermediate"
-      ]
-    },
-    {
-      "domain": "avast.com",
-      "status": "ok",
-      "protocol": "TLSv1.3",
-      "chain": [
-        {
-          "depth": 0,
-          "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "www.avast.com",
-          "not_after": "2027-02-03"
-        },
-        {
-          "depth": 1,
-          "role": "intermediate",
-          "key": "RSA-3072",
-          "cn": "Sectigo Public Server Authentication CA OV R36",
-          "not_after": "2036-03-21"
-        },
-        {
-          "depth": 2,
-          "role": "intermediate",
-          "key": "RSA-4096",
-          "cn": "Sectigo Public Server Authentication Root R46",
-          "not_after": "2038-01-18"
-        }
-      ],
-      "affected": true,
-      "weak_links": [
-        "leaf"
       ]
     },
     {
@@ -7000,9 +7018,78 @@
       ]
     },
     {
-      "domain": "macromedia.com",
+      "domain": "reuters.com",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "thomsonreuters.com",
+          "not_after": "2027-06-26"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-3072",
+          "cn": "Sectigo Public Server Authentication CA OV R40",
+          "not_after": "2040-05-13"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "Sectigo Public Server Authentication Root R46",
+          "not_after": "2038-01-18"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf"
+      ]
+    },
+    {
+      "domain": "sfx.ms",
       "status": "error",
-      "error": "TimeoutExpired"
+      "error": "no certificate"
+    },
+    {
+      "domain": "plex.direct",
+      "status": "error",
+      "error": "no certificate"
+    },
+    {
+      "domain": "avast.com",
+      "status": "ok",
+      "protocol": "TLSv1.3",
+      "chain": [
+        {
+          "depth": 0,
+          "role": "leaf",
+          "key": "RSA-2048",
+          "cn": "www.avast.com",
+          "not_after": "2027-02-03"
+        },
+        {
+          "depth": 1,
+          "role": "intermediate",
+          "key": "RSA-3072",
+          "cn": "Sectigo Public Server Authentication CA OV R36",
+          "not_after": "2036-03-21"
+        },
+        {
+          "depth": 2,
+          "role": "intermediate",
+          "key": "RSA-4096",
+          "cn": "Sectigo Public Server Authentication Root R46",
+          "not_after": "2038-01-18"
+        }
+      ],
+      "affected": true,
+      "weak_links": [
+        "leaf"
+      ]
     },
     {
       "domain": "ozon.ru",
@@ -7045,41 +7132,36 @@
       ]
     },
     {
-      "domain": "reuters.com",
+      "domain": "alidns.com",
       "status": "ok",
-      "protocol": "TLSv1.3",
+      "protocol": "TLSv1.2",
       "chain": [
         {
           "depth": 0,
           "role": "leaf",
-          "key": "RSA-2048",
-          "cn": "thomsonreuters.com",
-          "not_after": "2027-06-26"
+          "key": "EC-256",
+          "cn": "*.alibaba.com",
+          "not_after": "2027-03-26"
         },
         {
           "depth": 1,
           "role": "intermediate",
-          "key": "RSA-3072",
-          "cn": "Sectigo Public Server Authentication CA OV R40",
-          "not_after": "2040-05-13"
+          "key": "RSA-2048",
+          "cn": "GlobalSign GCC R46 OV TLS CA 2025",
+          "not_after": "2029-06-23"
         },
         {
           "depth": 2,
           "role": "intermediate",
           "key": "RSA-4096",
-          "cn": "Sectigo Public Server Authentication Root R46",
-          "not_after": "2038-01-18"
+          "cn": "GlobalSign Root R46",
+          "not_after": "2028-01-28"
         }
       ],
       "affected": true,
       "weak_links": [
-        "leaf"
+        "intermediate"
       ]
-    },
-    {
-      "domain": "yccdn.ru",
-      "status": "error",
-      "error": "no certificate"
     },
     {
       "domain": "msedge.net",
@@ -7092,12 +7174,12 @@
       "error": "TimeoutExpired"
     },
     {
-      "domain": "shifen.com",
+      "domain": "chinamobile.com",
       "status": "error",
       "error": "TimeoutExpired"
     },
     {
-      "domain": "chinamobile.com",
+      "domain": "shifen.com",
       "status": "error",
       "error": "TimeoutExpired"
     }

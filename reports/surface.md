@@ -1,31 +1,31 @@
 # RSA-2048 dependency surface — measured rows
 
-Generated 2026-12-25 13:35 UTC. Map and reasoning: [surface/SURFACE.md](../surface/SURFACE.md).
+Generated 2026-12-28 16:29 UTC. Map and reasoning: [surface/SURFACE.md](../surface/SURFACE.md).
 
 ## TLS fleet
 
-- domains requested: 300, reachable: 205, failed: 95
-- **142 (69.3%) serve a chain containing RSA≤2048**
-- leaf only: 31 · via intermediate: 105 · via root: 17
-- protocols: {'TLSv1.3': 183, 'TLSv1.2': 22}
+- domains requested: 300, reachable: 207, failed: 93
+- **143 (69.1%) serve a chain containing RSA≤2048**
+- leaf only: 31 · via intermediate: 106 · via root: 17
+- protocols: {'TLSv1.3': 185, 'TLSv1.2': 22}
 
 | domain | weak links | chain |
 |--------|-----------|-------|
-| facebook.com | intermediate | EC-256 → RSA-2048 |
 | google.com | intermediate | EC-256 → RSA-2048 → RSA-4096 |
 | googleapis.com | intermediate | EC-256 → RSA-2048 → RSA-4096 |
-| fbcdn.net | leaf, intermediate | RSA-2048 → RSA-2048 |
 | youtube.com | intermediate | EC-256 → RSA-2048 → RSA-4096 |
-| gstatic.com | intermediate | EC-256 → RSA-2048 → RSA-4096 |
-| instagram.com | intermediate | EC-256 → RSA-2048 |
-| microsoft.com | leaf, root | RSA-2048 → RSA-4096 → RSA-4096 → RSA-2048 |
-| linkedin.com | leaf, intermediate, root | RSA-2048 → RSA-2048 → RSA-2048 |
-| twitter.com | leaf, intermediate | RSA-2048 → RSA-2048 → RSA-4096 |
-| appsflyersdk.com | leaf, intermediate, intermediate | RSA-2048 → RSA-2048 → RSA-2048 |
+| fbcdn.net | leaf, intermediate | RSA-2048 → RSA-2048 |
 | amazonaws.com | leaf, intermediate, intermediate | RSA-2048 → RSA-2048 → RSA-2048 |
-| googletagmanager.com | intermediate | EC-256 → RSA-2048 → RSA-4096 |
+| facebook.com | intermediate | EC-256 → RSA-2048 |
+| microsoft.com | leaf, root | RSA-2048 → RSA-4096 → RSA-4096 → RSA-2048 |
+| gstatic.com | intermediate | EC-256 → RSA-2048 → RSA-4096 |
+| twitter.com | leaf, intermediate | RSA-2048 → RSA-2048 → RSA-4096 |
+| instagram.com | intermediate | EC-256 → RSA-2048 |
+| appsflyersdk.com | leaf, intermediate, intermediate | RSA-2048 → RSA-2048 → RSA-2048 |
+| linkedin.com | leaf, intermediate, root | RSA-2048 → RSA-2048 → RSA-2048 |
 | googlevideo.com | leaf, intermediate | RSA-2048 → RSA-2048 → RSA-4096 |
-| sharepoint.com | leaf | RSA-2048 → RSA-4096 → RSA-4096 |
+| googletagmanager.com | intermediate | EC-256 → RSA-2048 → RSA-4096 |
+| amazon.com | leaf, intermediate, intermediate | RSA-2048 → RSA-2048 → RSA-2048 |
 
 ## DNSSEC
 

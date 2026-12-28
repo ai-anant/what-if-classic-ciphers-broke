@@ -1,6 +1,6 @@
 {
   "schema": "oidc-audit/v1",
-  "generated_at": "2026-12-25T13:35:05+00:00",
+  "generated_at": "2026-12-28T16:29:04+00:00",
   "issuers_probed": 18,
   "issuers_readable": 12,
   "issuers_with_rsa2048": 9,
@@ -37,13 +37,6 @@
       "issuer": "https://login.microsoftonline.com/common/v2.0",
       "status": "ok",
       "keys": [
-        {
-          "kid": "Xqtg30yHerhLh5UO",
-          "kty": "RSA",
-          "alg": null,
-          "use": "sig",
-          "bits": 2048
-        },
         {
           "kid": "xH9DJH3N086Ags8J",
           "kty": "RSA",
@@ -106,13 +99,20 @@
       ],
       "discovery": true,
       "severity": "high",
-      "note": "9 RSA-2048 signing key(s)"
+      "note": "8 RSA-2048 signing key(s)"
     },
     {
       "name": "Apple",
       "issuer": "https://appleid.apple.com",
       "status": "ok",
       "keys": [
+        {
+          "kid": "GNCf4J83Oh",
+          "kty": "RSA",
+          "alg": "RS256",
+          "use": "sig",
+          "bits": 2048
+        },
         {
           "kid": "nP41CGTvOz",
           "kty": "RSA",
@@ -122,13 +122,6 @@
         },
         {
           "kid": "8nTlO3M2Bk",
-          "kty": "RSA",
-          "alg": "RS256",
-          "use": "sig",
-          "bits": 2048
-        },
-        {
-          "kid": "GNCf4J83Oh",
           "kty": "RSA",
           "alg": "RS256",
           "use": "sig",
@@ -222,6 +215,13 @@
       "status": "ok",
       "keys": [
         {
+          "kid": "266",
+          "kty": "RSA",
+          "alg": "RS256",
+          "use": "sig",
+          "bits": 4096
+        },
+        {
           "kid": "264",
           "kty": "RSA",
           "alg": "RS256",
@@ -230,13 +230,6 @@
         },
         {
           "kid": "262",
-          "kty": "RSA",
-          "alg": "RS256",
-          "use": "sig",
-          "bits": 4096
-        },
-        {
-          "kid": "266",
           "kty": "RSA",
           "alg": "RS256",
           "use": "sig",
