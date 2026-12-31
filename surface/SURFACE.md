@@ -102,7 +102,7 @@ trusts the issuer. No password, no session, no phishing.
 
 Useful for scoping the blast radius, these do not break when RSA-2048 does:
 
-- **WireGuard**, **Ed25519 SSH keys**, **ECDSA/EdDSA certificates and tokens**.
+- **WireGuard**, **Ed25519 SSH keys**, **ECDSA/EdDSA certificates and tokens** are untouched by an RSA-only break, but NIST deprecated every curve below 384 bits on 30 December 2026, so they belong to scenario 2 rather than outside the scenarios.
 - **AES-GCM/ChaCha20** confidentiality, symmetric keys are not derived from RSA in
   TLS 1.3 (only authentication uses signatures).
 - **TOTP/HOTP**: HMAC-SHA1, no RSA. (SHA-1 there is a separate, much smaller issue.)

@@ -380,11 +380,11 @@ SHA-2 schemes over the same key type.
 ```sshconfig
 # /etc/ssh/sshd_config
 HostKey                  /etc/ssh/ssh_host_mldsa_key
-HostKey                  /etc/ssh/ssh_host_ed25519_key
 HostKey                  /etc/ssh/ssh_host_rsa4096_key
+HostKey                  /etc/ssh/ssh_host_ed25519_key   # deprecated by NIST, 30 Dec 2026
 
-HostKeyAlgorithms        ssh-mldsa44-ed25519,ssh-ed25519,rsa-sha2-512,rsa-sha2-256
-PubkeyAcceptedAlgorithms ssh-mldsa44-ed25519,ssh-ed25519,rsa-sha2-512,rsa-sha2-256
+HostKeyAlgorithms        ssh-mldsa44-ed25519,rsa-sha2-512,rsa-sha2-256,ssh-ed25519
+PubkeyAcceptedAlgorithms ssh-mldsa44-ed25519,rsa-sha2-512,rsa-sha2-256,ssh-ed25519
 KexAlgorithms            mlkem768x25519-sha256,sntrup761x25519-sha512,curve25519-sha256
 Ciphers                  chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com
 MACs                     hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com

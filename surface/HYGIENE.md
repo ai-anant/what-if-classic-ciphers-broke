@@ -52,9 +52,10 @@ KexAlgorithms           -diffie-hellman-group1-sha1,diffie-hellman-group14-sha1
 Ciphers                 -3des-cbc,arcfour*
 ```
 
-A 3072- or 4096-bit RSA user key over `rsa-sha2-512` is fine; an Ed25519 key is better
-because it is cheap and has no size parameter to get wrong. The failure mode to avoid is
-an RSA-2048 *host* key: that is what an attacker forges to MITM first connections.
+A 3072- or 4096-bit RSA user key over `rsa-sha2-512` is the interim. Ed25519 is cheap but NIST
+deprecated it on 30 December 2026 along with every curve below 384 bits, so the destination is
+`ssh-mldsa44-ed25519`. The failure mode to avoid is an RSA-2048 *host* key: that is what an
+attacker forges to MITM first connections.
 
 ---
 
