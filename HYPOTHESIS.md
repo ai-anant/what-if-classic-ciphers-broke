@@ -12,8 +12,12 @@ scenarios worth planning against separately.
 | **S2** | 256-bit elliptic curves: P-256, X25519, Ed25519 | an elliptic-curve discrete-log advance at that size |
 | **S3** | all classical public-key cryptography, factoring and elliptic curves at any deployed size | both of the above, or a quantum machine |
 
-S2 is on the table because the December 2026 advisory, read by Valsorda, points at 256-bit
-elliptic curves as the likelier weakness rather than RSA. S3 is included because a migration
+S2 is no longer a reading of an advisory. On 30 December 2026 the US government (ODNI, ONCD,
+NSA, CISA and NIST) said that mathematical discoveries by frontier labs pose a risk to some
+traditional public-key cryptography, and named prime-field elliptic curves other than P-384
+and P-521, including P-256 and Ed25519, for accelerated migration [[R34]](references.html#r34).
+NIST's transition page the same day deprecated every curve below 384 bits and disallowed them
+after 31 December 2027 [[R33]](references.html#r33). S3 is included because a migration
 plan that survives S1 and S2 and collapses under S3 is not a plan, it is a delay.
 
 The three scenarios share one property that matters for measurement: each is falsifiable, and

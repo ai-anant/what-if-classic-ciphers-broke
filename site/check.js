@@ -256,7 +256,7 @@
       if (/P-?384|P-?521|NISTP384|NISTP521|ED448/.test(up) || bits === 384 || bits === 456 || bits === 521)
         return ["ok", `${r.alg}: survives S1 and S2; exposed under S3`];
       if (/P-?256|NISTP256|NISTP256|ED25519|X25519|PRIME256V1/.test(up) || bits === 256)
-        return ["high", `${r.alg}: exposed under S2 (256-bit elliptic curves) and S3`];
+        return ["high", `${r.alg}: exposed under S2 (256-bit elliptic curves) and S3; NIST deprecated this size on 30 Dec 2026 and disallows it after 31 Dec 2027`];
       return ["medium", `${r.alg}: curve not determined`];
     }
     return ["ok", `${r.alg}${bits ? "-" + bits : ""}: no classical public-key exposure measured`];

@@ -644,6 +644,8 @@ the top-300 sample <b>{len(p256_ca_hosts)} of {len(fleet_ok)} hosts</b> chain to
 
 <h2>Deadlines</h2>
 <table><thead><tr><th>who</th><th>what</th><th>date</th><th>status</th></tr></thead><tbody>
+<tr><td>NIST</td><td>P-256 and every curve below 384 bits deprecated now, disallowed after 31 Dec 2027</td><td>30 Dec 2026</td><td>published [R33]</td></tr>
+<tr><td>US joint (ODNI, NSA, CISA, NIST)</td><td>P-256 and Ed25519 named for accelerated migration; P-384 and P-521 are the interim</td><td>30 Dec 2026</td><td>published [R34]</td></tr>
 <tr><td>Chrome</td><td>stops trusting CA keys on ECDSA P-256; interstitial for affected sites</td><td>15 Mar 2027</td><td>announced [R23]</td></tr>
 <tr><td>Edge</td><td>same, including WebView2 apps</td><td>15 Mar 2027</td><td>announced [R26]</td></tr>
 <tr><td>Google Trust Services</td><td>ECDSA issuance paused; all P-256 intermediates revoked within 90 days</td><td>by early Mar 2027</td><td>announced [R30]</td></tr>
@@ -690,7 +692,14 @@ at least one widely deployed public-key system, and was not told which.</li>
 <li>Vendors moved within days: Chrome and Edge distrust P-256 CA keys from 15 March 2027, Cloudflare
 is fully post-quantum in 2027, Google Trust Services revokes P-256 intermediates within 90 days,
 and Let's Encrypt aims at ML-DSA certificates in February 2027.</li>
-<li>No factoring or discrete-log result has been published, and no algorithm has been named.</li>
+<li>On 30 December 2026 the US government said the discoveries pose a risk to <b>some traditional
+public-key cryptography</b> and named DSA, deprecated DH groups, pairing-based cryptography and
+prime-field EC other than P-384 or P-521 (so P-256 and Ed25519) for accelerated migration. P-384
+and P-521 are the approved interim.</li>
+<li>NIST, the same day, deprecated every elliptic curve below 384 bits and disallowed them after
+31 December 2027, deprecated RSA and P-384 and larger after 31 December 2028, and disallowed all
+quantum-vulnerable public-key algorithms after 31 December 2032.</li>
+<li>No factoring or discrete-log result has been published, and no exact algorithm has been named.</li>
 </ul>
 
 <h2>What you can do this week</h2>

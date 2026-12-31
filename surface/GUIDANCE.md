@@ -185,7 +185,8 @@ the tempo, and none of them changes the technical blockers above.
 
 | who | document | algorithms | timeline | hybrid |
 |-----|----------|------------|----------|--------|
-| US, civil | NIST IR 8547 [[R16]](references.html#r16) (draft, Nov 2024) | ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205), plus LMS and XMSS for firmware | classical signatures and key establishment disallowed after 2035, with the 112-bit parameter sets deprecated after 2030 | not mandated, left to the protocol |
+| US, civil | NIST transition timelines [[R33]](references.html#r33), 30 Dec 2026, superseding IR 8547 | ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205), plus LMS and XMSS for firmware | **now**: curves below 384 bits (P-256, Ed25519, P-224 and the binary curves) deprecated; finite-field DH and MQV disallowed. After 31 Dec 2027 those curves disallowed. After 31 Dec 2028 RSA and P-384 or larger deprecated. After 31 Dec 2032 all quantum-vulnerable public-key disallowed | not mandated, left to the protocol |
+| US, joint (ODNI, ONCD, NSA, CISA, NIST) | USG follow-up joint statement [[R34]](references.html#r34), 30 Dec 2026 | the same ML-KEM, ML-DSA, SLH-DSA | accelerated migration: DSA, deprecated DH groups (IKE 22, 23, 24), pairing-based cryptography, and prime-field EC other than P-384 or P-521, which includes P-256 and Ed25519 | P-384 and P-521 are the approved interim |
 | UK | NCSC PQC migration timelines [[R4]](references.html#r4) | the same NIST set | 2028 define goals and complete discovery, 2031 complete the highest-priority migration and refine the plan, 2035 complete | expects hybrid key exchange, and notes no industrial standard for it yet |
 | Germany | BSI TR-02102-2 [[R5]](references.html#r5) v2026-01 | hybrid ML-KEM groups | recommends hybrid now, ahead of any deadline | `SecP256r1MLKEM768` and `SecP384r1MLKEM1024` recommended, `X25519MLKEM768` also usable |
 | EU | Commission Recommendation, April 2024 [[R6]](references.html#r6) and the roadmap, June 2025 [[R7]](references.html#r7) | the NIST set | a coordinated Member State timetable, with the milestones in the roadmap document | coordination rather than algorithm choice |
@@ -194,8 +195,9 @@ The US national security track, CNSA 2.0, is stricter than all four and applies 
 security systems rather than to commercial estates, so it is not compared here.
 
 **Where they agree.** ML-KEM and ML-DSA are the destination, SLH-DSA is the conservative
-alternative for signatures, classical public-key algorithms have a deprecation window that
-ends in the mid-2030s, and hybrid deployment is the expected transition path.
+alternative for signatures, and hybrid deployment is the expected transition path. The dates
+used to end in the mid-2030s. From 30 December 2026 the US dates end in 2027 for curves below
+384 bits and in 2032 for everything classical, which is the sharpest shift in the table.
 
 **Where they differ.** Germany recommends specific hybrid groups now, the UK sets three
 milestones with discovery first, NIST keeps hybrid as a protocol decision, and the EU legislates
@@ -398,8 +400,10 @@ ssh-keygen -t rsa -b 4096 -f /etc/ssh/ssh_host_rsa4096_key -N "" -C host-rsa4096
 Add the new host key before removing the old one. Removing first locks you out of hosts you
 administer with an RSA key.
 
-Ed25519 closes scenario 1 and does nothing for scenario 2. If you plan for both, keep the RSA-4096
-host key and move user authentication to `ssh-mldsa44-ed25519` rather than to Ed25519 alone.
+Ed25519 closes scenario 1 and does nothing for scenario 2. It is also now deprecated policy:
+NIST lists Ed25519 among the curves below 384 bits to move off immediately [[R33]](references.html#r33).
+For a host identity that leaves RSA-4096 or P-384 as the interim, and `ssh-mldsa44-ed25519` as
+the destination.
 
 **Validate.**
 
