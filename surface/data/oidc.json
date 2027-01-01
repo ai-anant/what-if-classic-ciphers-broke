@@ -1,6 +1,6 @@
 {
   "schema": "oidc-audit/v1",
-  "generated_at": "2026-12-31T15:01:47+00:00",
+  "generated_at": "2027-01-01T13:17:46+00:00",
   "issuers_probed": 18,
   "issuers_readable": 12,
   "issuers_with_rsa2048": 9,
@@ -215,6 +215,13 @@
       "status": "ok",
       "keys": [
         {
+          "kid": "262",
+          "kty": "RSA",
+          "alg": "RS256",
+          "use": "sig",
+          "bits": 4096
+        },
+        {
           "kid": "264",
           "kty": "RSA",
           "alg": "RS256",
@@ -223,13 +230,6 @@
         },
         {
           "kid": "266",
-          "kty": "RSA",
-          "alg": "RS256",
-          "use": "sig",
-          "bits": 4096
-        },
-        {
-          "kid": "262",
           "kty": "RSA",
           "alg": "RS256",
           "use": "sig",
@@ -279,14 +279,14 @@
       "status": "ok",
       "keys": [
         {
-          "kid": "60bd7462-927f-45",
+          "kid": "a8963b95-b9b9-4d",
           "kty": "RSA",
           "alg": "RS256",
           "use": "sig",
           "bits": 4096
         },
         {
-          "kid": "a8963b95-b9b9-4d",
+          "kid": "60bd7462-927f-45",
           "kty": "RSA",
           "alg": "RS256",
           "use": "sig",
